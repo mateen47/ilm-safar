@@ -156,3 +156,6 @@ code { background: rgba(255,255,255,.08); padding: 1px 5px; border-radius: 4px; 
   .lanes button { font-size: 11px; padding: 6px 4px; }
   .me { display: none; }
 }
+
+.src { font-size: 12px; color: var(--dim); }
+.src a { color: var(--c); }

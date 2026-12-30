@@ -29,13 +29,35 @@ Controls: ← → / A D to steer · 1–4 jump to a lane · hold Space (or the F
 
 ## Keeping content up to date
 
-All questions are JSON in `public/content/` (`manifest.json` plus `packs/*.json`). Nothing is hard-coded in the game.
+All questions are JSON in `public/content/` (`manifest.json` plus `packs/*.json`). The game is published to GitHub Pages, and each copy of the game checks the hosted `manifest.json` on launch. When its version is higher, the game downloads the new packs and caches them for offline play. Students never need an app update.
 
-1. Edit or add a pack and bump `version` in `manifest.json`.
-2. Run `npm run validate` to check ids, answer indexes and duplicate options.
-3. Host the `content/` folder anywhere static (GitHub Pages, a CDN). Then set its URL in **Settings → Content updates**, or at build time with `VITE_CONTENT_URL=https://…/content/ npm run build`.
+### Automatic pipeline (GitHub Actions)
 
-On every launch the game fetches the newest manifest and caches it for offline play. Corrections and new current affairs reach every player without an app update. Each pack has a `reviewed` date, which is shown to players. Re-check Current Affairs facts before each exam cycle.
+| Workflow | When | What it does |
+|---|---|---|
+| **Deploy to GitHub Pages** | every push to `master` | validates content, builds the game, publishes it with the packs |
+| **Weekly current affairs** | Mondays 08:00 PKT, or run by hand | reads the week's headlines from the feeds in `scripts/news-sources.json` (Dawn, APP, The News, Tribune, Business Recorder), drafts original MCQs grounded in those items with a source link on each, and opens a **pull request** |
+| **Grow question bank** | run by hand (Actions → Grow question bank) | walks the topics in `scripts/syllabus.json` for a subject and drafts N questions per topic, then opens a **pull request** |
+
+Nothing reaches students until someone reviews and merges the PR. Check each answer (open the source link for current affairs) and delete weak questions. Merging deploys automatically.
+
+One-time setup: add the API key as a repository secret.
+
+```bash
+gh secret set ANTHROPIC_API_KEY --repo <owner>/ilm-safar
+```
+
+### Running locally
+
+```bash
+export ANTHROPIC_API_KEY=...                     # needed for drafting only
+npm run news -- --dry                            # preview this week's current-affairs drafts
+npm run bank -- --pack mdcat-biology --per-topic 10
+npm run bank -- --pack pak-affairs --topics "Kashmir,1973"
+npm run validate                                 # always run before committing
+```
+
+Every draft is checked before it is saved: it needs exactly one correct answer, four distinct options and an explanation, it must not duplicate an existing question, and current-affairs questions must cite a link that was in the week's feeds. To add a subject or topic, edit `scripts/syllabus.json`. To add a news source, edit `scripts/news-sources.json`.
 
 ## Roadmap
 

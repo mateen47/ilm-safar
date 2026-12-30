@@ -8,6 +8,10 @@ export interface Question {
   /** Optional one-line memory hook shown with the explanation. */
   hook?: string;
   difficulty?: 1 | 2 | 3;
+  /** Link to the news item a current-affairs question was written from. */
+  source?: string;
+  /** Date the fact was true (current affairs go stale). */
+  asOf?: string;
 }
 
 export interface Pack {

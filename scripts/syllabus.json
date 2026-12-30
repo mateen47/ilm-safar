@@ -1,0 +1,153 @@
+{
+  "pak-affairs": {
+    "exam": "PMS / CSS", "subject": "Pakistan Affairs",
+    "topics": [
+      "Muslim reform movements: Shah Waliullah, Syed Ahmad Shaheed, Aligarh, Deoband",
+      "Formation of the Muslim League and early demands (1906-1919)",
+      "Khilafat movement and Hindu-Muslim relations (1919-1928)",
+      "Nehru Report, Fourteen Points and Round Table Conferences",
+      "Allahabad Address, 1937 elections and Congress ministries",
+      "Lahore Resolution, Cripps Mission, Cabinet Mission and the 1946 elections",
+      "Partition plan, Radcliffe Award and early problems of Pakistan",
+      "Constitution-making 1947-1956 and the 1956 Constitution",
+      "Ayub Khan era and the 1962 Constitution",
+      "1971 and the separation of East Pakistan",
+      "The 1973 Constitution and its major amendments",
+      "Zia era, Islamisation and Afghan war",
+      "Democratic decade 1988-1999 and Musharraf era",
+      "Foreign policy: China, USA, Afghanistan, Iran, Saudi Arabia, India",
+      "Kashmir dispute and Indo-Pak wars and agreements",
+      "Geography: rivers, mountains, passes, deserts, climate",
+      "Economy: agriculture, industry, energy, dams and CPEC",
+      "Provinces, culture, languages and important personalities"
+    ]
+  },
+  "islamiat": {
+    "exam": "PMS / CSS", "subject": "Islamic Studies",
+    "topics": [
+      "Quran: revelation, compilation, surahs and key verses",
+      "Hadith and Sunnah: collections and compilers",
+      "Life of the Prophet (PBUH) in Makkah",
+      "Life of the Prophet (PBUH) in Madinah: battles and treaties",
+      "The Rightly Guided Caliphs",
+      "Pillars of Islam: Salah, Zakat, Sawm, Hajj",
+      "Islamic beliefs: Tawheed, Risalat, Akhirah",
+      "Islamic law: sources of Shariah, Ijma, Qiyas, Ijtihad",
+      "Islamic economic, social and political systems",
+      "Human rights and women's rights in Islam",
+      "Prophets mentioned in the Quran",
+      "Islam in the subcontinent and Islamic provisions of Pakistan's constitution"
+    ]
+  },
+  "everyday-science": {
+    "exam": "PMS / CSS", "subject": "General and Everyday Science",
+    "topics": [
+      "Human body systems and diseases",
+      "Vitamins, minerals and nutrition",
+      "Basic physics in daily life: light, sound, heat, electricity",
+      "Chemistry in daily life: acids, bases, common compounds",
+      "Astronomy and the solar system",
+      "Earth sciences: atmosphere, earthquakes, rocks",
+      "Environment, pollution and climate change",
+      "Computers, internet and information technology basics",
+      "Inventions and discoveries",
+      "Energy resources: renewable and non-renewable"
+    ]
+  },
+  "english": {
+    "exam": "PMS / CSS / MDCAT", "subject": "English",
+    "topics": [
+      "Synonyms of advanced vocabulary",
+      "Antonyms of advanced vocabulary",
+      "Idioms and phrases",
+      "One-word substitutions",
+      "Prepositions and collocations",
+      "Subject-verb agreement and tenses",
+      "Active and passive voice",
+      "Direct and indirect speech",
+      "Commonly confused words and spelling",
+      "Sentence correction: articles, pronouns, modifiers"
+    ]
+  },
+  "mdcat-biology": {
+    "exam": "MDCAT", "subject": "Biology",
+    "topics": [
+      "Biological molecules: carbohydrates, proteins, lipids, nucleic acids",
+      "Enzymes",
+      "Cell structure and function",
+      "Bioenergetics: photosynthesis and respiration",
+      "Acellular life: viruses",
+      "Prokaryotes and kingdom diversity",
+      "Human digestive system",
+      "Human respiratory system",
+      "Human circulatory system and blood",
+      "Immunity",
+      "Excretion and homeostasis",
+      "Nervous system and coordination",
+      "Endocrine system and hormones",
+      "Support and movement: skeleton and muscles",
+      "Reproduction in humans",
+      "Cell cycle: mitosis and meiosis",
+      "Inheritance: Mendelian genetics, sex linkage, blood groups",
+      "Chromosomes, DNA replication and protein synthesis",
+      "Biotechnology and genetic engineering",
+      "Evolution"
+    ]
+  },
+  "mdcat-chemistry": {
+    "exam": "MDCAT", "subject": "Chemistry",
+    "topics": [
+      "Fundamental concepts: mole and stoichiometry",
+      "Atomic structure and quantum numbers",
+      "Chemical bonding and molecular shapes (VSEPR, hybridisation)",
+      "States of matter: gases, liquids, solids",
+      "Chemical energetics and thermochemistry",
+      "Chemical equilibrium and Le Chatelier's principle",
+      "Acids, bases and pH",
+      "Reaction kinetics",
+      "Electrochemistry and redox",
+      "Periodic table and periodicity",
+      "s- and p-block elements",
+      "Transition elements",
+      "Hydrocarbons: alkanes, alkenes, alkynes, benzene",
+      "Alkyl halides and alcohols",
+      "Aldehydes, ketones and carboxylic acids",
+      "Macromolecules and biochemistry basics"
+    ]
+  },
+  "mdcat-physics": {
+    "exam": "MDCAT", "subject": "Physics",
+    "topics": [
+      "Measurements, units and dimensions",
+      "Vectors and equilibrium",
+      "Motion: kinematics and projectile motion",
+      "Newton's laws, momentum and impulse",
+      "Work, energy and power",
+      "Circular motion and gravitation",
+      "Oscillations and simple harmonic motion",
+      "Waves and sound",
+      "Light: reflection, refraction, optical instruments",
+      "Thermodynamics",
+      "Electrostatics and capacitors",
+      "Current electricity and circuits",
+      "Magnetism and electromagnetic induction",
+      "Alternating current",
+      "Electronics: semiconductors and diodes",
+      "Modern physics: photoelectric effect, atomic spectra",
+      "Nuclear physics and radioactivity"
+    ]
+  },
+  "mdcat-reasoning": {
+    "exam": "MDCAT", "subject": "Logical Reasoning",
+    "topics": [
+      "Number and letter series",
+      "Syllogisms and deductive reasoning",
+      "Blood relations",
+      "Coding and decoding",
+      "Direction sense",
+      "Odd one out and classification",
+      "Clocks, calendars and seating arrangements",
+      "Cause and effect, assumptions and conclusions"
+    ]
+  }
+}

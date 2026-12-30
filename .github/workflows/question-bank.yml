@@ -1,0 +1,53 @@
+# Run by hand: grow a subject's question bank from the syllabus topics and
+# open a pull request for review.
+name: Grow question bank
+on:
+  workflow_dispatch:
+    inputs:
+      pack:
+        description: 'Pack id (e.g. mdcat-biology, pak-affairs) or "all"'
+        required: true
+        default: mdcat-biology
+      per_topic:
+        description: 'Questions per syllabus topic (max 15)'
+        default: '8'
+      topics:
+        description: 'Optional: comma-separated topic keywords to limit to'
+        default: ''
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Generate
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PACK: ${{ inputs.pack }}
+          PER_TOPIC: ${{ inputs.per_topic }}
+          TOPICS: ${{ inputs.topics }}
+        run: |
+          if [ "$PACK" = "all" ]; then target="--all"; else target="--pack $PACK"; fi
+          npx tsx scripts/generate-bank.ts $target --per-topic "$PER_TOPIC" ${TOPICS:+--topics "$TOPICS"}
+      - run: npm run validate
+      - name: Open review PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACK: ${{ inputs.pack }}
+        run: |
+          git diff --quiet && { echo "Nothing generated."; exit 0; }
+          branch="content/bank-$PACK-$(date +%Y%m%d-%H%M)"
+          git config user.name "ilm-safar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git commit -am "Question bank: new drafts for $PACK"
+          git push -u origin "$branch"
+          gh pr create --title "Question bank drafts: $PACK" --body "AI-drafted questions from the syllabus topics in scripts/syllabus.json.
+
+          Please spot-check facts, answer keys and explanations before merging (a subject teacher is ideal). Merging publishes them to every player."

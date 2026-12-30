@@ -1,0 +1,11 @@
+{
+  "note": "RSS feeds the weekly current-affairs job reads. Only headlines and short summaries are used, as facts to write original questions from.",
+  "feeds": [
+    { "name": "Dawn (Pakistan)", "url": "https://www.dawn.com/feeds/pakistan" },
+    { "name": "Dawn (Home)", "url": "https://www.dawn.com/feeds/home" },
+    { "name": "APP", "url": "https://www.app.com.pk/feed/" },
+    { "name": "The News", "url": "https://www.thenews.com.pk/rss/1/1" },
+    { "name": "Express Tribune", "url": "https://tribune.com.pk/feed/home" },
+    { "name": "Business Recorder", "url": "https://www.brecorder.com/feeds/latest-news" }
+  ]
+}

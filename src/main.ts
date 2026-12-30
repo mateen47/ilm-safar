@@ -10,6 +10,13 @@ import {
 const $ = <T extends HTMLElement = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector(sel) as T;
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 const LETTERS = ['A', 'B', 'C', 'D'];
+function sourceLine(q: Question): string {
+  if (!q.source) return '';
+  let host = q.source;
+  try { host = new URL(q.source).hostname.replace(/^www\./, ''); } catch { /* keep raw */ }
+  const safe = /^https?:\/\//.test(q.source) ? q.source : '#';
+  return `<p class="src">Source: <a href="${esc(safe)}" target="_blank" rel="noopener noreferrer">${esc(host)}</a>${q.asOf ? ` · as of ${esc(q.asOf)}` : ''}</p>`;
+}
 const RUN_LEN = 10;
 
 const ui = $('#ui');
@@ -195,6 +202,7 @@ function startRun(o: { title: string; color: string; pool: Question[]; fixed?: Q
             <div class="ins-row good">Answer: <b>${esc(q.options[q.answer])}</b></div>
             <p class="ins-why">${esc(q.explain)}</p>
             ${q.hook ? `<p class="ins-hook">💡 ${esc(q.hook)}</p>` : ''}
+            ${sourceLine(q)}
             <div class="ins-foot">This one will come back in your Revision Run.</div>
             <button class="primary" id="cont">${st.hearts > 0 ? 'Got it, continue' : 'See results'} <small>(Enter)</small></button>
           </div>`;
@@ -269,6 +277,7 @@ function results(st: RunStats, cleared: boolean) {
             <div class="ins-row good">Answer: ${esc(a.q.options[a.q.answer])}</div>
             <p>${esc(a.q.explain)}</p>
             ${a.q.hook ? `<p class="ins-hook">💡 ${esc(a.q.hook)}</p>` : ''}
+            ${sourceLine(a.q)}
             <small>${esc(packOfQuestion(a.q.id)?.title ?? '')}</small>
           </details>`).join('')}
       </div>

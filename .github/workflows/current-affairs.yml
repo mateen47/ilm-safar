@@ -1,0 +1,47 @@
+# Every Monday: draft new Current Affairs questions from the week's news and
+# open a pull request. Nothing reaches students until someone merges it.
+name: Weekly current affairs
+on:
+  schedule:
+    - cron: '0 3 * * 1' # Mondays 08:00 Pakistan time
+  workflow_dispatch:
+    inputs:
+      count: { description: 'Max questions to draft', default: '12' }
+      days: { description: 'Look back this many days', default: '8' }
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx tsx scripts/current-affairs.ts --count "${{ inputs.count || '12' }}" --days "${{ inputs.days || '8' }}"
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - run: npm run validate
+      - name: Open review PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && { echo "No new questions this week."; exit 0; }
+          branch="content/current-affairs-$(date +%Y-%m-%d)"
+          git config user.name "ilm-safar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git commit -am "Current affairs: drafts for week of $(date +%Y-%m-%d)"
+          git push -u origin "$branch"
+          gh pr create --title "Current affairs drafts: $(date +%Y-%m-%d)" --body "$(cat <<'BODY'
+          New Current Affairs questions drafted from this week's news feeds.
+
+          **Before merging, check each question:**
+          - Open its source link and confirm the answer matches the article.
+          - The three wrong options must be clearly wrong.
+          - Delete any question that is trivial, local or likely to change soon.
+
+          Merging publishes them to every player on their next launch.
+          BODY
+          )"
