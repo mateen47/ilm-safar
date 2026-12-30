@@ -96,6 +96,18 @@ npm run reports -- --dismiss 14
 
 **Local development:** `cd worker && npm run db:local && npm run dev` starts the API on port 8799. `.env.development` points the dev game at it.
 
+## Android app
+
+```bash
+npm run android:build       # → ilm-safar-debug.apk in the project folder
+```
+
+Needs JDK 21 and the Android SDK (both come with Android Studio). The script builds the game with the live content and API addresses, syncs it into `android/` (Capacitor) and runs Gradle. The app reads new questions from GitHub Pages like the website does. The Android back button closes dialogs and steps back through screens.
+
+Install on a phone: copy the APK across and open it (allow "install unknown apps"), or `adb install -r ilm-safar-debug.apk`.
+
+Icon and splash: `npm run icon` redraws `assets/`, then run `npx capacitor-assets generate --android --assetPath assets`.
+
 ## Roadmap
 
 - **More exams**: ECAT (Physics, Chemistry, Maths) and NTS/PPSC GK. Grow MDCAT towards the full PMDC syllabus. Also numeric questions where the gates hold computed values.
@@ -105,4 +117,4 @@ npm run reports -- --dismiss 14
   - an AI board that asks follow-up questions like a PPSC/FPSC panel;
   - **Meetups**: matching students with similar exam and subject goals for peer mock interviews and study circles. This needs accounts, matching, scheduling, reporting and moderation, and safety controls such as no public personal contact details.
 - **Accounts and cloud sync** so progress follows the student across devices, plus leaderboards for the Daily Gauntlet.
-- **Android build** with Capacitor, the same setup as the other games in `projects/`.
+- **Play Store release**: a signed release bundle (.aab), store listing and screenshots.

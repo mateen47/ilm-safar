@@ -1,4 +1,4 @@
-package com.example.app;
+package com.revolvinggames.ilmsafar;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

@@ -2,6 +2,8 @@ import './style.css';
 import { Runner, type RunStats } from './game/runner';
 import { loadContent, getSource, setSource, type LoadedContent } from './content/loader';
 import type { ExamDef, Pack, Question } from './content/types';
+import { Capacitor } from '@capacitor/core';
+import { App as NativeApp } from '@capacitor/app';
 import { apiEnabled, sendReport, queueAnswer, flushAnswers, fetchStats, type QStat, type ReportReason } from './net/api';
 import {
   loadProfile, saveProfile, record, mastery, dueCount, pickRun, pickDaily, today, finishDaily, rankFor, ladderFor,
@@ -418,6 +420,17 @@ ui.addEventListener('pointerdown', (e) => {
 window.addEventListener('pointermove', (e) => { if (dragging) steer(e); });
 window.addEventListener('pointerup', () => (dragging = false));
 view.addEventListener('contextmenu', (e) => e.preventDefault());
+
+// Android back button: close a dialog, else press the screen's own back/quit button, else leave the app.
+if (Capacitor.isNativePlatform()) {
+  void NativeApp.addListener('backButton', () => {
+    const modal = document.querySelector('.report-modal');
+    if (modal) return modal.remove();
+    const btn = document.querySelector<HTMLButtonElement>('#quit, #back, #menu');
+    if (btn) return btn.click();
+    void NativeApp.exitApp();
+  });
+}
 
 // ---------------- boot ----------------
 (async () => {
