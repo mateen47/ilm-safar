@@ -1,0 +1,26 @@
+{
+  "id": "mdcat-reasoning",
+  "title": "Logical Reasoning",
+  "icon": "🧩",
+  "color": "#b388ff",
+  "reviewed": "2026-12-30",
+  "questions": [
+    { "id": "mr-001", "q": "Find the next number: 2, 6, 12, 20, 30, ?", "options": ["42", "40", "36", "44"], "answer": 0,
+      "explain": "The gaps are 4, 6, 8, 10, so the next gap is 12: 30 + 12 = 42. Equivalently each term is n(n+1): 1×2, 2×3, 3×4… 6×7 = 42." },
+    { "id": "mr-002", "q": "Find the next number: 3, 9, 27, 81, ?", "options": ["243", "162", "324", "108"], "answer": 0,
+      "explain": "Each term is multiplied by 3 (powers of 3: 3¹ to 3⁵). 81 × 3 = 243. If the gaps keep growing fast, try multiplication before addition." },
+    { "id": "mr-003", "q": "All doctors are graduates. Some graduates are athletes. Which conclusion definitely follows?", "options": ["None of these", "Some doctors are athletes", "All athletes are graduates", "No doctor is an athlete"], "answer": 0,
+      "explain": "The athletes might be only among the graduates who are not doctors, so 'some doctors are athletes' is possible but not certain. 'All athletes are graduates' and 'no doctor is an athlete' aren't supported either. Draw a Venn diagram: if a conclusion can fail even once, it doesn't follow.",
+      "hook": "'Some' in the middle term breaks the chain." },
+    { "id": "mr-004", "q": "A is B's brother. B is C's mother. How is A related to C?", "options": ["Maternal uncle", "Father", "Grandfather", "Cousin"], "answer": 0,
+      "explain": "B is C's mother and A is her brother, so A is the brother of C's mother: C's maternal uncle (mamoon). Draw a quick family tree with generations as rows." },
+    { "id": "mr-005", "q": "If CAT is coded as DBU, how is DOG coded?", "options": ["EPH", "CNF", "EPG", "FQI"], "answer": 0,
+      "explain": "Each letter moves one place forward: C→D, A→B, T→U. So D→E, O→P, G→H gives EPH." },
+    { "id": "mr-006", "q": "Which is the odd one out?", "options": ["Neuron", "Mitochondrion", "Ribosome", "Golgi body"], "answer": 0,
+      "explain": "Mitochondria, ribosomes and Golgi bodies are organelles, parts inside a cell. A neuron is a whole cell. Odd-one-out questions test the category, not surface features." },
+    { "id": "mr-007", "q": "What is the angle between the hour and minute hands at 3:00?", "options": ["90°", "180°", "45°", "60°"], "answer": 0,
+      "explain": "Each hour mark is 360° ÷ 12 = 30° apart. At 3:00 the hands are 3 marks apart: 3 × 30° = 90°. General formula: |30H − 5.5M|." },
+    { "id": "mr-008", "q": "You face north, turn right, turn right again, then turn left. Which way are you facing?", "options": ["East", "West", "North", "South"], "answer": 0,
+      "explain": "North → right → East → right → South → left → East. Two rights make a U-turn; the final left from South points East." }
+  ]
+}

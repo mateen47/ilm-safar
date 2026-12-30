@@ -1,0 +1,349 @@
+import './style.css';
+import { Runner, type RunStats } from './game/runner';
+import { loadContent, getSource, setSource, type LoadedContent } from './content/loader';
+import type { ExamDef, Pack, Question } from './content/types';
+import {
+  loadProfile, saveProfile, record, mastery, dueCount, pickRun, pickDaily, today, finishDaily, rankFor, ladderFor,
+  type Profile,
+} from './learn/progress';
+
+const $ = <T extends HTMLElement = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector(sel) as T;
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+const LETTERS = ['A', 'B', 'C', 'D'];
+const RUN_LEN = 10;
+
+const ui = $('#ui');
+const runner = new Runner($<HTMLCanvasElement>('#view'), $('#flash'));
+let content: LoadedContent;
+let profile: Profile = loadProfile();
+let exam: ExamDef | null = null;
+
+interface Answered { q: Question; chosen: number; correct: boolean }
+interface RunCtx { title: string; color: string; questions: Question[]; answered: Answered[]; daily: boolean; again: () => void }
+let run: RunCtx | null = null;
+
+function packsOf(e: ExamDef): Pack[] {
+  return e.packs.map((id) => content.packs.get(id)).filter((p): p is Pack => !!p);
+}
+function packOfQuestion(qid: string): Pack | undefined {
+  for (const p of content.packs.values()) if (p.questions.some((q) => q.id === qid)) return p;
+}
+
+// ---------------- screens ----------------
+function show(html: string, cls = '') {
+  ui.className = cls;
+  ui.innerHTML = html;
+}
+
+function ring(pct: number, color: string) {
+  const r = 26, c = 2 * Math.PI * r;
+  return `<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" stroke="rgba(255,255,255,.12)" />
+    <circle cx="32" cy="32" r="${r}" stroke="${color}" stroke-dasharray="${c * pct} ${c}" transform="rotate(-90 32 32)" />
+    <text x="32" y="37">${Math.round(pct * 100)}%</text></svg>`;
+}
+
+function header() {
+  const rk = rankFor(profile.xp, ladderFor(exam?.id));
+  const pct = rk.next > profile.xp ? Math.min(1, profile.xp / rk.next) : 1;
+  return `<header class="top">
+    <div class="brand"><span class="logo">◆</span> Ilm <b>Safar</b></div>
+    <div class="me">
+      <div class="rank">${esc(rk.name)} · ${profile.xp} XP</div>
+      <div class="xpbar"><i style="width:${pct * 100}%"></i></div>
+    </div>
+    <div class="streak" title="Daily Gauntlet streak">🔥 ${profile.streak}</div>
+    <button class="icon" id="settings" title="Settings">⚙</button>
+  </header>`;
+}
+
+function home() {
+  runner.stop();
+  runner.setAccent('#38e1ff');
+  show(`${header()}
+    <main class="home">
+      <h1>Run through knowledge.</h1>
+      <p class="lead">Every question is a set of gates rushing at you. Steer into the right answer. Miss, and time freezes to show you <i>why</i>. What you miss comes back until you own it.</p>
+      <div class="exams">
+        ${content.manifest.exams.map((e) => `
+          <button class="exam ${e.status}" data-exam="${e.id}" ${e.status === 'soon' ? 'disabled' : ''}>
+            <div class="et">${esc(e.title)}</div>
+            <div class="es">${esc(e.subtitle)}</div>
+            ${e.status === 'soon' ? '<span class="tag">Coming soon</span>' : `<span class="tag live">${packsOf(e).reduce((n, p) => n + p.questions.length, 0)} questions</span>`}
+          </button>`).join('')}
+      </div>
+      <p class="fine">Content ${esc(content.manifest.updated)} · v${content.manifest.version} · ${content.origin === 'remote' ? 'synced online' : content.origin === 'cache' ? 'offline copy' : 'built-in'}</p>
+    </main>`, 'menu');
+  ui.querySelectorAll<HTMLButtonElement>('[data-exam]').forEach((b) =>
+    b.addEventListener('click', () => { exam = content.manifest.exams.find((e) => e.id === b.dataset.exam)!; examScreen(); }));
+  $('#settings').addEventListener('click', settings);
+}
+
+function examScreen() {
+  const e = exam!;
+  runner.stop();
+  runner.setAccent('#38e1ff');
+  const packs = packsOf(e);
+  const all = packs.flatMap((p) => p.questions);
+  const due = dueCount(profile, all);
+  const dailyDone = profile.lastDaily === today();
+  show(`${header()}
+    <main class="exam-screen">
+      <button class="back" id="back">← Exams</button>
+      <h1>${esc(e.title)}</h1>
+      <div class="modes">
+        <button class="mode daily" id="daily" ${dailyDone ? 'disabled' : ''}>
+          <b>Daily Gauntlet</b><span>${dailyDone ? 'Done for today. Come back tomorrow.' : '10 mixed questions, same for everyone today. Keeps your streak.'}</span></button>
+        <button class="mode" id="mixed"><b>Mixed Sprint</b><span>All subjects, weakest first.</span></button>
+        <button class="mode" id="revise" ${due ? '' : 'disabled'}><b>Revision Run${due ? ` · ${due}` : ''}</b><span>${due ? 'Questions due for review.' : 'Nothing due. Play more to fill this.'}</span></button>
+      </div>
+      <h2>Subjects</h2>
+      <div class="planets">
+        ${packs.map((p) => `
+          <button class="planet" data-pack="${p.id}" style="--c:${p.color}">
+            <div class="pi">${p.icon}</div>
+            <div class="pt">${esc(p.title)}</div>
+            <div class="ps">${p.questions.length} Qs · checked ${esc(p.reviewed)}</div>
+            ${ring(mastery(profile, p), p.color)}
+          </button>`).join('')}
+      </div>
+    </main>`, 'menu');
+  $('#back').addEventListener('click', home);
+  $('#settings').addEventListener('click', settings);
+  $('#mixed').addEventListener('click', () => startRun({ title: `${e.title} · Mixed Sprint`, color: '#b388ff', pool: all }));
+  $('#revise').addEventListener('click', () => {
+    const now = Date.now();
+    startRun({ title: 'Revision Run', color: '#ffd166', pool: all.filter((q) => profile.cards[q.id] && profile.cards[q.id].due <= now) });
+  });
+  $('#daily').addEventListener('click', () =>
+    startRun({ title: 'Daily Gauntlet', color: '#ff7a59', pool: all, fixed: pickDaily(all, today(), RUN_LEN), daily: true }));
+  ui.querySelectorAll<HTMLButtonElement>('[data-pack]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const p = content.packs.get(b.dataset.pack!)!;
+      startRun({ title: p.title, color: p.color, pool: p.questions });
+    }));
+}
+
+// ---------------- run ----------------
+function shuffleOptions(q: Question): Question {
+  const order = q.options.map((_, i) => i).sort(() => Math.random() - 0.5);
+  return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
+}
+
+function startRun(o: { title: string; color: string; pool: Question[]; fixed?: Question[]; daily?: boolean }) {
+  const qs = (o.fixed ?? pickRun(profile, o.pool, RUN_LEN)).map(shuffleOptions);
+  if (!qs.length) return;
+  run = { title: o.title, color: o.color, questions: qs, answered: [], daily: !!o.daily, again: () => startRun(o) };
+  runner.setAccent(o.color);
+  show(`
+    <div class="hud" style="--c:${o.color}">
+      <div class="hud-top">
+        <button class="icon" id="quit" title="Quit">✕</button>
+        <div class="hearts" id="hearts"></div>
+        <div class="count" id="count"></div>
+        <div class="score"><b id="score">0</b><span id="combo"></span></div>
+      </div>
+      <div class="qcard" id="qcard"><div class="qtitle">${esc(o.title)}</div><div class="qtext" id="qtext">Get ready…</div>
+        <div class="qbar"><i id="qbar"></i></div></div>
+      <div class="toast" id="toast"></div>
+      <div class="bottom">
+        <div class="lanes" id="lanes"></div>
+        <div class="focus">
+          <button id="focusBtn">⏳ Hold to Focus</button>
+          <div class="fmeter"><i id="fmeter"></i></div>
+        </div>
+        <div class="hint">← → or A/D to steer · 1–4 jump to lane · hold Space to slow time · tap a lane on phone</div>
+      </div>
+      <div class="insight hidden" id="insight"></div>
+    </div>`, 'playing');
+
+  $('#quit').addEventListener('click', () => { runner.stop(); exam ? examScreen() : home(); });
+  const fb = $('#focusBtn');
+  const on = (e: Event) => { e.preventDefault(); runner.setFocus(true); };
+  const off = () => runner.setFocus(false);
+  fb.addEventListener('pointerdown', on);
+  fb.addEventListener('pointerup', off);
+  fb.addEventListener('pointerleave', off);
+
+  runner.start(qs, {
+    onQuestion(q) {
+      $('#qtext').textContent = q.q;
+      $('#lanes').innerHTML = q.options.map((op, i) => `<button data-lane="${i}"><b>${LETTERS[i]}</b>${esc(op)}</button>`).join('');
+      $('#lanes').querySelectorAll<HTMLButtonElement>('button').forEach((b) =>
+        b.addEventListener('pointerdown', (e) => { e.stopPropagation(); runner.setLane(Number(b.dataset.lane)); }));
+    },
+    onHud: hud,
+    onAnswer(q, chosen, correct, st) {
+      hud(st);
+      run!.answered.push({ q, chosen, correct });
+      record(profile, q.id, correct);
+      saveProfile(profile);
+      $('#lanes').innerHTML = '';
+      if (correct) {
+        const t = $('#toast');
+        t.innerHTML = `<b>✓ Correct${st.combo > 1 ? ` · ${st.combo}× combo` : ''}</b><span>${esc(q.explain)}</span>`;
+        t.className = 'toast show good';
+        clearTimeout((t as any)._h);
+        (t as any)._h = setTimeout(() => (t.className = 'toast'), 4200);
+      } else {
+        $('#toast').className = 'toast';
+        const ins = $('#insight');
+        ins.innerHTML = `
+          <div class="ins-card">
+            <div class="ins-k">Time freeze · Insight</div>
+            <div class="ins-q">${esc(q.q)}</div>
+            <div class="ins-row bad">You chose: <b>${esc(q.options[chosen])}</b></div>
+            <div class="ins-row good">Answer: <b>${esc(q.options[q.answer])}</b></div>
+            <p class="ins-why">${esc(q.explain)}</p>
+            ${q.hook ? `<p class="ins-hook">💡 ${esc(q.hook)}</p>` : ''}
+            <div class="ins-foot">This one will come back in your Revision Run.</div>
+            <button class="primary" id="cont">${st.hearts > 0 ? 'Got it, continue' : 'See results'} <small>(Enter)</small></button>
+          </div>`;
+        ins.classList.remove('hidden');
+        $('#cont').addEventListener('click', cont);
+      }
+    },
+    onEnd(st, cleared) { results(st, cleared); },
+  });
+}
+
+function cont() {
+  const ins = document.getElementById('insight');
+  if (!ins || ins.classList.contains('hidden')) return;
+  ins.classList.add('hidden');
+  runner.resume();
+}
+
+let lastHud = '';
+function hud(st: RunStats) {
+  const key = `${st.hearts}|${st.score}|${st.combo}|${st.index}`;
+  if (key !== lastHud) {
+    lastHud = key;
+    $('#hearts').innerHTML = [0, 1, 2].map((i) => `<span class="${i < st.hearts ? '' : 'lost'}">♥</span>`).join('');
+    $('#count').textContent = `${Math.min(st.index + 1, st.total)} / ${st.total}`;
+    $('#score').textContent = String(st.score);
+    $('#combo').textContent = st.combo > 1 ? `${st.combo}×` : '';
+  }
+  const bar = document.getElementById('qbar');
+  if (bar) bar.style.width = `${Math.max(0, Math.min(1, st.progress)) * 100}%`;
+  const fm = document.getElementById('fmeter');
+  if (fm) fm.style.width = `${st.focus * 100}%`;
+  document.querySelector('.hud')?.classList.toggle('focusing', st.focusing);
+}
+
+function results(st: RunStats, cleared: boolean) {
+  const r = run!;
+  const acc = st.index ? st.correct / st.index : 0;
+  const stars = !cleared ? 0 : acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1;
+  const xp = Math.round(st.score / 4) + (r.daily && cleared ? 150 : 0);
+  const prevRank = rankFor(profile.xp, ladderFor(exam?.id)).name;
+  profile.xp += xp;
+  profile.bestScore = Math.max(profile.bestScore, st.score);
+  if (r.daily) finishDaily(profile);
+  saveProfile(profile);
+  const newRank = rankFor(profile.xp, ladderFor(exam?.id)).name;
+  show(`
+    <main class="results" style="--c:${r.color}">
+      <div class="res-card">
+        <div class="stars">${[0, 1, 2].map((i) => `<span class="${i < stars ? 'on' : ''}">★</span>`).join('')}</div>
+        <h1>${cleared ? 'Stage cleared' : 'Out of hearts'}</h1>
+        <div class="res-sub">${esc(r.title)}</div>
+        <div class="res-stats">
+          <div><b>${st.score}</b><span>score</span></div>
+          <div><b>${Math.round(acc * 100)}%</b><span>accuracy</span></div>
+          <div><b>${st.bestCombo}×</b><span>best combo</span></div>
+          <div><b>+${xp}</b><span>XP</span></div>
+        </div>
+        ${newRank !== prevRank ? `<div class="promo">Promoted to <b>${esc(newRank)}</b></div>` : ''}
+        ${r.daily ? `<div class="promo">🔥 Streak: ${profile.streak} day${profile.streak === 1 ? '' : 's'}</div>` : ''}
+        <div class="res-actions">
+          ${r.daily ? '' : '<button class="primary" id="again">Run again</button>'}
+          <button id="menu">Back to subjects</button>
+        </div>
+      </div>
+      <h2>Review</h2>
+      <div class="review">
+        ${r.answered.map((a) => `
+          <details class="rv ${a.correct ? 'ok' : 'no'}" ${a.correct ? '' : 'open'}>
+            <summary><span>${a.correct ? '✓' : '✕'}</span>${esc(a.q.q)}</summary>
+            ${a.correct ? '' : `<div class="ins-row bad">You: ${esc(a.q.options[a.chosen])}</div>`}
+            <div class="ins-row good">Answer: ${esc(a.q.options[a.q.answer])}</div>
+            <p>${esc(a.q.explain)}</p>
+            ${a.q.hook ? `<p class="ins-hook">💡 ${esc(a.q.hook)}</p>` : ''}
+            <small>${esc(packOfQuestion(a.q.id)?.title ?? '')}</small>
+          </details>`).join('')}
+      </div>
+    </main>`, 'menu');
+  document.getElementById('again')?.addEventListener('click', r.again);
+  $('#menu').addEventListener('click', () => (exam ? examScreen() : home()));
+}
+
+function settings() {
+  show(`${header()}
+    <main class="settings">
+      <button class="back" id="back">← Back</button>
+      <h1>Settings</h1>
+      <section>
+        <h2>Content updates</h2>
+        <p>Questions live in JSON packs. Point this at a folder that has a <code>manifest.json</code> (for example a GitHub Pages or raw URL) and the game pulls new and corrected questions on every launch, with no app update needed. Leave it empty to use the built-in packs.</p>
+        <input id="src" placeholder="https://example.com/ilm-content/" value="${esc(getSource())}" />
+        <div class="row"><button class="primary" id="save">Save & check now</button><span id="status"></span></div>
+      </section>
+      <section>
+        <h2>Progress</h2>
+        <p>${Object.keys(profile.cards).length} questions seen · best score ${profile.bestScore}</p>
+        <button class="danger" id="reset">Reset all progress</button>
+      </section>
+    </main>`, 'menu');
+  $('#back').addEventListener('click', () => (exam ? examScreen() : home()));
+  $('#save').addEventListener('click', async () => {
+    setSource($<HTMLInputElement>('#src').value);
+    $('#status').textContent = 'Checking…';
+    try {
+      content = await loadContent();
+      $('#status').textContent = `Loaded v${content.manifest.version} (${content.origin}).`;
+    } catch {
+      $('#status').textContent = 'Could not load content.';
+    }
+  });
+  $('#reset').addEventListener('click', () => {
+    if (!confirm('Erase XP, streak and all learning history on this device?')) return;
+    localStorage.removeItem('ilm.progress.v1');
+    profile = loadProfile();
+    settings();
+  });
+}
+
+// ---------------- input ----------------
+window.addEventListener('keydown', (e) => {
+  if (ui.className !== 'playing') return;
+  if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') runner.nudge(-1);
+  else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') runner.nudge(1);
+  else if (e.key >= '1' && e.key <= '4') runner.setLane(Number(e.key) - 1);
+  else if (e.key === ' ') { e.preventDefault(); runner.setFocus(true); }
+  else if (e.key === 'Enter') cont();
+});
+window.addEventListener('keyup', (e) => { if (e.key === ' ') runner.setFocus(false); });
+
+// Tap / drag on the 3D view steers to the lane under your finger.
+const view = $('#view');
+let dragging = false;
+const steer = (e: PointerEvent) => runner.setLane(runner.laneFromScreen(e.clientX / window.innerWidth));
+ui.addEventListener('pointerdown', (e) => {
+  if (ui.className !== 'playing' || (e.target as HTMLElement).closest('button, .insight, .qcard')) return;
+  dragging = true;
+  steer(e);
+});
+window.addEventListener('pointermove', (e) => { if (dragging) steer(e); });
+window.addEventListener('pointerup', () => (dragging = false));
+view.addEventListener('contextmenu', (e) => e.preventDefault());
+
+// ---------------- boot ----------------
+(async () => {
+  show('<div class="loading">Loading knowledge packs…</div>', 'menu');
+  try {
+    content = await loadContent();
+    home();
+  } catch (e) {
+    show(`<div class="loading">Could not load content.<br><small>${esc(String(e))}</small></div>`, 'menu');
+  }
+})();

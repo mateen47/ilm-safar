@@ -1,0 +1,106 @@
+{
+  "version": 2,
+  "updated": "2026-12-30",
+  "exams": [
+    {
+      "id": "pms",
+      "title": "PMS",
+      "subtitle": "Provincial Management Service (PPSC, SPSC, KPPSC, BPSC): compulsory subjects",
+      "status": "live",
+      "packs": [
+        "pak-affairs",
+        "current-affairs",
+        "islamiat",
+        "everyday-science",
+        "english"
+      ]
+    },
+    {
+      "id": "css",
+      "title": "CSS",
+      "subtitle": "FPSC Central Superior Services: compulsory papers",
+      "status": "live",
+      "packs": [
+        "pak-affairs",
+        "current-affairs",
+        "islamiat",
+        "everyday-science",
+        "english"
+      ]
+    },
+    {
+      "id": "mdcat",
+      "title": "MDCAT",
+      "subtitle": "PMDC medical & dental entry test: Biology, Chemistry, Physics, English, Logical Reasoning",
+      "status": "live",
+      "packs": [
+        "mdcat-biology",
+        "mdcat-chemistry",
+        "mdcat-physics",
+        "english",
+        "mdcat-reasoning"
+      ]
+    },
+    {
+      "id": "ecat",
+      "title": "ECAT",
+      "subtitle": "UET Engineering College Admission Test: Physics, Chemistry, Maths",
+      "status": "soon",
+      "packs": []
+    },
+    {
+      "id": "nts",
+      "title": "NTS / PPSC GK",
+      "subtitle": "General knowledge for one-paper jobs tests",
+      "status": "soon",
+      "packs": []
+    }
+  ],
+  "packs": [
+    {
+      "id": "pak-affairs",
+      "file": "packs/pak-affairs.json",
+      "version": 1
+    },
+    {
+      "id": "current-affairs",
+      "file": "packs/current-affairs.json",
+      "version": 1
+    },
+    {
+      "id": "islamiat",
+      "file": "packs/islamiat.json",
+      "version": 1
+    },
+    {
+      "id": "everyday-science",
+      "file": "packs/everyday-science.json",
+      "version": 1
+    },
+    {
+      "id": "english",
+      "file": "packs/english.json",
+      "version": 1
+    },
+    {
+      "id": "mdcat-biology",
+      "file": "packs/mdcat-biology.json",
+      "version": 1
+    },
+    {
+      "id": "mdcat-chemistry",
+      "file": "packs/mdcat-chemistry.json",
+      "version": 1
+    },
+    {
+      "id": "mdcat-physics",
+      "file": "packs/mdcat-physics.json",
+      "version": 1
+    },
+    {
+      "id": "mdcat-reasoning",
+      "file": "packs/mdcat-reasoning.json",
+      "version": 1
+    }
+  ]
+}
