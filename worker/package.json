@@ -1,0 +1,17 @@
+{
+  "name": "ilm-safar-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8799",
+    "db:local": "wrangler d1 execute ilm-safar --local --file schema.sql",
+    "db:remote": "wrangler d1 execute ilm-safar --remote --file schema.sql",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261227.1",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

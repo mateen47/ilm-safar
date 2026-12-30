@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ilm-safar-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "vars": {
+    // Sites allowed to call the API from a browser.
+    "ALLOWED_ORIGINS": "https://mateen47.github.io,http://localhost:5200"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ilm-safar",
+      // Replace with the id printed by: npx wrangler d1 create ilm-safar
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ]
+  // Secrets (set with `npx wrangler secret put NAME`, never committed):
+  //   ADMIN_TOKEN  - lets the triage script list and resolve reports
+  //   SALT         - random string used to hash client IPs for rate limits
+}

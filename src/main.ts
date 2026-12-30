@@ -2,6 +2,7 @@ import './style.css';
 import { Runner, type RunStats } from './game/runner';
 import { loadContent, getSource, setSource, type LoadedContent } from './content/loader';
 import type { ExamDef, Pack, Question } from './content/types';
+import { apiEnabled, sendReport, queueAnswer, flushAnswers, fetchStats, type QStat, type ReportReason } from './net/api';
 import {
   loadProfile, saveProfile, record, mastery, dueCount, pickRun, pickDaily, today, finishDaily, rankFor, ladderFor,
   type Profile,
@@ -10,6 +11,72 @@ import {
 const $ = <T extends HTMLElement = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector(sel) as T;
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 const LETTERS = ['A', 'B', 'C', 'D'];
+let stats: Record<string, QStat> = {};
+
+/** "71% of players got this right", once enough people have answered it. */
+function statLine(q: Question): string {
+  const s = stats[q.id];
+  if (!s || s.seen < 10) return '';
+  return `<p class="stat">👥 ${Math.round((s.correct / s.seen) * 100)}% of ${s.seen} players got this right</p>`;
+}
+
+function reportBtn(q: Question, chosen?: number): string {
+  if (!apiEnabled) return '';
+  return `<button class="report-btn" data-report="${esc(q.id)}" data-chosen="${chosen ?? ''}">⚑ Report a problem</button>`;
+}
+
+const REASONS: [ReportReason, string][] = [
+  ['wrong-answer', 'The answer is wrong'],
+  ['outdated', 'Out of date'],
+  ['confusing', 'Question is confusing'],
+  ['typo', 'Spelling or typo'],
+  ['other', 'Something else'],
+];
+
+function openReport(q: Question, chosen?: number) {
+  document.querySelector('.report-modal')?.remove();
+  const m = document.createElement('div');
+  m.className = 'report-modal';
+  m.innerHTML = `
+    <form class="rp-card">
+      <div class="ins-k">Report a problem</div>
+      <div class="rp-q">${esc(q.q)}</div>
+      <div class="rp-reasons">
+        ${REASONS.map(([v, label], i) => `<label><input type="radio" name="reason" value="${v}" ${i === 0 ? 'checked' : ''}/> ${label}</label>`).join('')}
+      </div>
+      <textarea name="note" maxlength="500" rows="3" placeholder="What's wrong? e.g. the correct answer is 1957, see the 1956 Constitution. Please don't include personal details."></textarea>
+      <div class="rp-actions"><button type="button" class="rp-cancel">Cancel</button><button class="primary" type="submit">Send report</button></div>
+      <div class="rp-status"></div>
+    </form>`;
+  document.body.appendChild(m);
+  const form = m.querySelector('form')!;
+  const close = () => m.remove();
+  m.querySelector('.rp-cancel')!.addEventListener('click', close);
+  m.addEventListener('pointerdown', (e) => { if (e.target === m) close(); });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    btn.disabled = true;
+    const ok = await sendReport({
+      qid: q.id, reason: fd.get('reason') as ReportReason, note: String(fd.get('note') ?? ''),
+      chosen: chosen !== undefined ? q.options[chosen] : undefined, version: content.manifest.version,
+    });
+    form.querySelector('.rp-status')!.textContent = ok ? 'Thanks! We will check it.' : 'Could not send. Try again when online.';
+    if (ok) setTimeout(close, 1200);
+    else btn.disabled = false;
+  });
+  form.querySelector('textarea')!.focus();
+}
+
+// One listener for every report button the screens render.
+document.addEventListener('click', (e) => {
+  const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-report]');
+  if (!b) return;
+  e.preventDefault();
+  const q = run?.questions.find((x) => x.id === b.dataset.report) ?? [...content.packs.values()].flatMap((p) => p.questions).find((x) => x.id === b.dataset.report);
+  if (q) openReport(q, b.dataset.chosen ? Number(b.dataset.chosen) : undefined);
+});
 function sourceLine(q: Question): string {
   if (!q.source) return '';
   let host = q.source;
@@ -140,6 +207,8 @@ function startRun(o: { title: string; color: string; pool: Question[]; fixed?: Q
   const qs = (o.fixed ?? pickRun(profile, o.pool, RUN_LEN)).map(shuffleOptions);
   if (!qs.length) return;
   run = { title: o.title, color: o.color, questions: qs, answered: [], daily: !!o.daily, again: () => startRun(o) };
+  stats = {};
+  fetchStats(qs.map((q) => q.id)).then((s) => (stats = s));
   runner.setAccent(o.color);
   show(`
     <div class="hud" style="--c:${o.color}">
@@ -184,6 +253,7 @@ function startRun(o: { title: string; color: string; pool: Question[]; fixed?: Q
       run!.answered.push({ q, chosen, correct });
       record(profile, q.id, correct);
       saveProfile(profile);
+      queueAnswer(q.id, correct);
       $('#lanes').innerHTML = '';
       if (correct) {
         const t = $('#toast');
@@ -203,7 +273,8 @@ function startRun(o: { title: string; color: string; pool: Question[]; fixed?: Q
             <p class="ins-why">${esc(q.explain)}</p>
             ${q.hook ? `<p class="ins-hook">💡 ${esc(q.hook)}</p>` : ''}
             ${sourceLine(q)}
-            <div class="ins-foot">This one will come back in your Revision Run.</div>
+            ${statLine(q)}
+            <div class="ins-foot">This one will come back in your Revision Run. ${reportBtn(q, chosen)}</div>
             <button class="primary" id="cont">${st.hearts > 0 ? 'Got it, continue' : 'See results'} <small>(Enter)</small></button>
           </div>`;
         ins.classList.remove('hidden');
@@ -249,6 +320,7 @@ function results(st: RunStats, cleared: boolean) {
   if (r.daily) finishDaily(profile);
   saveProfile(profile);
   const newRank = rankFor(profile.xp, ladderFor(exam?.id)).name;
+  void flushAnswers();
   show(`
     <main class="results" style="--c:${r.color}">
       <div class="res-card">
@@ -278,7 +350,8 @@ function results(st: RunStats, cleared: boolean) {
             <p>${esc(a.q.explain)}</p>
             ${a.q.hook ? `<p class="ins-hook">💡 ${esc(a.q.hook)}</p>` : ''}
             ${sourceLine(a.q)}
-            <small>${esc(packOfQuestion(a.q.id)?.title ?? '')}</small>
+            ${statLine(a.q)}
+            <div class="rv-foot"><small>${esc(packOfQuestion(a.q.id)?.title ?? '')}</small>${reportBtn(a.q, a.chosen)}</div>
           </details>`).join('')}
       </div>
     </main>`, 'menu');
@@ -324,7 +397,7 @@ function settings() {
 
 // ---------------- input ----------------
 window.addEventListener('keydown', (e) => {
-  if (ui.className !== 'playing') return;
+  if (ui.className !== 'playing' || document.querySelector('.report-modal')) return;
   if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') runner.nudge(-1);
   else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') runner.nudge(1);
   else if (e.key >= '1' && e.key <= '4') runner.setLane(Number(e.key) - 1);
@@ -352,6 +425,7 @@ view.addEventListener('contextmenu', (e) => e.preventDefault());
   try {
     content = await loadContent();
     home();
+    void flushAnswers();
   } catch (e) {
     show(`<div class="loading">Could not load content.<br><small>${esc(String(e))}</small></div>`, 'menu');
   }

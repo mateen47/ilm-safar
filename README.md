@@ -59,6 +59,41 @@ npm run validate                                 # always run before committing
 
 Every draft is checked before it is saved: it needs exactly one correct answer, four distinct options and an explanation, it must not duplicate an existing question, and current-affairs questions must cite a link that was in the week's feeds. To add a subject or topic, edit `scripts/syllabus.json`. To add a news source, edit `scripts/news-sources.json`.
 
+## Player reports and stats (Cloudflare Worker)
+
+`worker/` is a small API on Cloudflare's free plan (Workers + D1 database):
+
+- **⚑ Report a problem**: on every explanation card and in the results review. Players pick a reason (wrong answer, out of date, confusing, typo) and can add a note.
+- **"71% of players got this right"**: anonymous answer counts, shown once 10+ players have answered a question.
+- No accounts and no personal data. Abuse limits use a salted, daily-changing hash of the IP.
+
+If `VITE_API_URL` isn't set, the game hides these features and works as before.
+
+**Deploy once** (needs a free Cloudflare account):
+
+```bash
+cd worker && npm install
+npx wrangler login                       # opens the browser
+npx wrangler d1 create ilm-safar         # paste the printed database_id into wrangler.jsonc
+npm run db:remote                        # create the tables
+npx wrangler secret put ADMIN_TOKEN      # any long random string; keep it for triage
+npx wrangler secret put SALT             # another random string
+npm run deploy                           # prints https://ilm-safar-api.<you>.workers.dev
+gh variable set API_URL --repo mateen47/ilm-safar --body https://ilm-safar-api.<you>.workers.dev
+```
+
+The next Pages deploy builds the game with the API turned on.
+
+**Review reports:**
+
+```bash
+ILM_API_URL=https://ilm-safar-api.<you>.workers.dev ILM_ADMIN_TOKEN=... npm run reports
+npm run reports -- --fixed 12 13         # after correcting the pack
+npm run reports -- --dismiss 14
+```
+
+**Local development:** `cd worker && npm run db:local && npm run dev` starts the API on port 8799. `.env.development` points the dev game at it.
+
 ## Roadmap
 
 - **More exams**: ECAT (Physics, Chemistry, Maths) and NTS/PPSC GK. Grow MDCAT towards the full PMDC syllabus. Also numeric questions where the gates hold computed values.

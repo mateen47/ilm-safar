@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "validate": "node scripts/validate-content.mjs",
     "news": "tsx scripts/current-affairs.ts",
-    "bank": "tsx scripts/generate-bank.ts"
+    "bank": "tsx scripts/generate-bank.ts",
+    "reports": "tsx scripts/reports.ts"
   },
   "dependencies": {
     "three": "^0.186.1"
