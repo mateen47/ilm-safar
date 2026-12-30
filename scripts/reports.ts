@@ -1,12 +1,25 @@
 // Review what players reported, grouped by question, next to the question itself.
 //
-//   ILM_API_URL=https://ilm-safar-api.<you>.workers.dev ILM_ADMIN_TOKEN=... npm run reports
+//   npm run reports                       live reports (token from ~/.config/ilm-safar/admin.env)
+//   npm run reports -- --local            the local dev Worker
 //   npm run reports -- --fixed 12 13      mark reports as fixed after editing the pack
 //   npm run reports -- --dismiss 14       mark reports as not a real problem
+import { existsSync, readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import path from 'node:path';
 import { readJson, type Pack } from './lib/ai';
 
-const API = (process.env.ILM_API_URL ?? 'http://localhost:8799').replace(/\/+$/, '');
-const TOKEN = process.env.ILM_ADMIN_TOKEN ?? 'dev-admin';
+// The deploy step saved the admin token here (readable only by you).
+const saved = path.join(homedir(), '.config/ilm-safar/admin.env');
+if (existsSync(saved)) {
+  for (const line of readFileSync(saved, 'utf8').split('\n')) {
+    const m = line.match(/^(\w+)=(.*)$/);
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[2];
+  }
+}
+const LOCAL = process.argv.includes('--local');
+const API = (LOCAL ? 'http://localhost:8799' : process.env.ILM_API_URL ?? 'https://ilm-safar-api.mateen47.workers.dev').replace(/\/+$/, '');
+const TOKEN = LOCAL ? 'dev-admin' : process.env.ILM_ADMIN_TOKEN ?? '';
 const auth = { authorization: `Bearer ${TOKEN}`, 'content-type': 'application/json' };
 
 interface Report { id: number; qid: string; reason: string; note: string | null; chosen: string | null; version: number | null; created: string }

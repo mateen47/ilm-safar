@@ -69,7 +69,9 @@ Every draft is checked before it is saved: it needs exactly one correct answer, 
 
 If `VITE_API_URL` isn't set, the game hides these features and works as before.
 
-**Deploy once** (needs a free Cloudflare account):
+Live at `https://ilm-safar-api.mateen47.workers.dev`. To redeploy after changing `worker/src`: `cd worker && npm run deploy`.
+
+**Setting it up from scratch** (needs a free Cloudflare account):
 
 ```bash
 cd worker && npm install
@@ -87,7 +89,7 @@ The next Pages deploy builds the game with the API turned on.
 **Review reports:**
 
 ```bash
-ILM_API_URL=https://ilm-safar-api.<you>.workers.dev ILM_ADMIN_TOKEN=... npm run reports
+npm run reports                          # reads the token saved in ~/.config/ilm-safar/admin.env
 npm run reports -- --fixed 12 13         # after correcting the pack
 npm run reports -- --dismiss 14
 ```

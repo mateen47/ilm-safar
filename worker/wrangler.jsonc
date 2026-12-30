@@ -4,6 +4,8 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
+  "workers_dev": true,
+  "preview_urls": false,
   "vars": {
     // Sites allowed to call the API from a browser.
     "ALLOWED_ORIGINS": "https://mateen47.github.io,http://localhost:5200"
@@ -12,8 +14,7 @@
     {
       "binding": "DB",
       "database_name": "ilm-safar",
-      // Replace with the id printed by: npx wrangler d1 create ilm-safar
-      "database_id": "00000000-0000-0000-0000-000000000000"
+      "database_id": "1c32df5d-0993-4c9d-b03e-acbbc7552355"
     }
   ]
   // Secrets (set with `npx wrangler secret put NAME`, never committed):
