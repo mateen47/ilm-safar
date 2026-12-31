@@ -87,16 +87,16 @@ export function pickDaily(qs: Question[], day: string, n: number): Question[] {
   return shuffle([...qs].sort((a, b) => a.id.localeCompare(b.id)), seeded(seed)).slice(0, n);
 }
 
+/** The Daily Gauntlet day, in Pakistan time (UTC+5) so everyone on the leaderboard gets the same questions. */
+const pkDate = (ms: number) => new Date(ms + 5 * 3600_000).toISOString().slice(0, 10);
 export function today(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  return pkDate(Date.now());
 }
 
 export function finishDaily(p: Profile) {
   const t = today();
   if (p.lastDaily === t) return;
-  const y = new Date(Date.now() - DAY);
-  const yStr = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`;
+  const yStr = pkDate(Date.now() - DAY);
   p.streak = p.lastDaily === yStr ? p.streak + 1 : 1;
   p.lastDaily = t;
 }

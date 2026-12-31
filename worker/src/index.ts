@@ -7,8 +7,10 @@
 //   POST /v1/reports/:id     admin: { status: fixed|dismissed }
 //
 // Leaderboards (opt-in, one board per exam and game mode, weekly and all time):
-//   POST /v1/score           { player, name, exam, kind, score, correct, answered } -> { week, all } ranks
-//   GET  /v1/leaderboard?exam=&kind=&period=week|all&player=   -> top 50 (+ your rank)
+//   POST /v1/score           { player, name, exam, kind, score, correct, answered, day? } -> { week, all } ranks
+//   GET  /v1/leaderboard?exam=&kind=&period=week|all|day&player=   -> top 50 (+ your rank)
+// The Daily Gauntlet (kind "daily") is different: everyone gets the same 10 questions, only the
+// first run of the day counts (period = that day), and "week" adds up the days of the week.
 //   POST /v1/player          { player, name }   rename
 //   POST /v1/player/delete   { player }         remove every score and the nickname
 //   GET  /v1/admin/scores?exam=&kind=&period=   admin: top 100 with player ids
@@ -31,13 +33,14 @@ const LIMITS = { report: 30, answers: 300, score: 200, player: 20 }; // per clie
 // ---------------- leaderboards ----------------
 const PLAYER = /^[a-f0-9]{32}$/;
 const EXAM = /^[a-z0-9-]{2,20}$/;
-const KINDS = new Set(['blitz', 'survival', 'fof', 'boss']);
+const KINDS = new Set(['blitz', 'survival', 'fof', 'boss', 'daily']);
 /** Most questions a run of each mode can have, and how many of them can be right. */
 const RUN_CAP: Record<string, { answered: number; correct: number }> = {
   blitz: { answered: 120, correct: 120 },
   survival: { answered: 400, correct: 400 },
   fof: { answered: 15, correct: 15 },
   boss: { answered: 10, correct: 8 },
+  daily: { answered: 10, correct: 10 },
 };
 // Each right answer scores at most 300 (100 + 8 combo steps of 25) and each question
 // has 3 orbs worth 10, so anything above this was not played.
@@ -67,7 +70,10 @@ function cleanName(raw: unknown): string | null {
   return BLOCKED_KEYS.some((w) => f.includes(w)) ? null : name;
 }
 
-/** The Monday (Pakistan time, UTC+5) that starts the current week, as YYYY-MM-DD. */
+/** Today in Pakistan time (UTC+5), as YYYY-MM-DD. */
+const dayOf = (d = new Date()) => new Date(d.getTime() + 5 * 3600_000).toISOString().slice(0, 10);
+
+/** The Monday (Pakistan time) that starts the week of `d`, as YYYY-MM-DD. */
 function weekOf(d = new Date()) {
   const pk = new Date(d.getTime() + 5 * 3600_000);
   pk.setUTCDate(pk.getUTCDate() - ((pk.getUTCDay() + 6) % 7));
@@ -94,8 +100,11 @@ async function boardSize(env: Env, board: string, period: string) {
 
 function boardParams(url: URL) {
   const exam = url.searchParams.get('exam') ?? '', kind = url.searchParams.get('kind') ?? '';
-  const period = url.searchParams.get('period') === 'all' ? 'all' : weekOf();
+  const want = url.searchParams.get('period');
   if (!EXAM.test(exam) || !KINDS.has(kind)) return null;
+  const period = kind === 'daily'
+    ? (want === 'week' ? weekOf() : want === 'yesterday' ? dayOf(new Date(Date.now() - 86_400_000)) : dayOf())
+    : want === 'all' ? 'all' : weekOf();
   return { board: `${exam}:${kind}`, period };
 }
 
@@ -197,15 +206,42 @@ export default {
         }
         if (!(await allow(req, env, 'score'))) return json({ error: 'too many scores today' }, 429, h);
         const player = b.player!, board = `${b.exam}:${b.kind}`, now = new Date().toISOString(), week = weekOf();
+        const savePlayer = env.DB.prepare(
+          `INSERT INTO players (player, name, created) VALUES (?1, ?2, ?3) ON CONFLICT(player) DO UPDATE SET name = excluded.name`,
+        ).bind(player, name, now);
+
+        if (b.kind === 'daily') {
+          // The run is for the day its questions were picked (sent by the app), which may be
+          // yesterday if it was played across midnight. Only the first run of a day counts.
+          const day = (b as { day?: string }).day ?? dayOf();
+          const at = Date.parse(`${day}T12:00:00Z`);
+          if (![dayOf(), dayOf(new Date(Date.now() - 86_400_000))].includes(day)) return json({ error: 'bad day' }, 400, h);
+          const first = await env.DB.batch([
+            savePlayer,
+            env.DB.prepare(
+              `INSERT INTO scores (board, period, player, score, correct, created) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
+               ON CONFLICT(board, period, player) DO NOTHING RETURNING player`,
+            ).bind(board, day, player, score, correct, now),
+          ]);
+          const dayWeek = weekOf(new Date(at - 5 * 3600_000));
+          if (first[1].results.length) {
+            await env.DB.prepare(
+              `INSERT INTO scores (board, period, player, score, correct, created) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
+               ON CONFLICT(board, period, player) DO UPDATE SET score = score + excluded.score, correct = correct + excluded.correct,
+               created = excluded.created`,
+            ).bind(board, dayWeek, player, score, correct, now).run();
+          }
+          const [d, w] = await Promise.all([rankOf(env, board, day, player), rankOf(env, board, dayWeek, player)]);
+          return json({ day: d, week: w, counted: first[1].results.length > 0 }, 200, h);
+        }
+
         const up = env.DB.prepare(
           `INSERT INTO scores (board, period, player, score, correct, created) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
            ON CONFLICT(board, period, player) DO UPDATE SET score = excluded.score, correct = excluded.correct, created = excluded.created
            WHERE excluded.score > scores.score`,
         );
         await env.DB.batch([
-          env.DB.prepare(
-            `INSERT INTO players (player, name, created) VALUES (?1, ?2, ?3) ON CONFLICT(player) DO UPDATE SET name = excluded.name`,
-          ).bind(player, name, now),
+          savePlayer,
           ...(score > 0 ? [up.bind(board, week, player, score, correct, now), up.bind(board, 'all', player, score, correct, now)] : []),
         ]);
         const [w, a] = await Promise.all([rankOf(env, board, week, player), rankOf(env, board, 'all', player)]);

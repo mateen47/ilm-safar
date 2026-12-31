@@ -211,7 +211,8 @@ code { background: rgba(255,255,255,.08); padding: 1px 5px; border-radius: 4px; 
 .lb-btn:hover { background: rgba(255,209,102,.22); }
 .boards { max-width: 640px; margin: 0 auto; }
 .boards h1 { font-size: 26px; }
-.boards .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.boards .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 560px) { .boards .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -14px; padding-right: 14px; } .boards .tabs::-webkit-scrollbar { display: none; } }
 .boards .tabs button { flex: 0 0 auto; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; white-space: nowrap; }
 .boards .tabs button.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 22%, transparent); font-weight: 700; }
 .boards .seg { display: inline-flex; margin: 14px 0 4px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }

@@ -63,11 +63,14 @@ const PLAYER_KEY = 'ilm.player';
 const NICK_KEY = 'ilm.nick';
 const SCORE_QUEUE = 'ilm.scoreQueue';
 
-export type BoardKind = 'blitz' | 'survival' | 'fof' | 'boss';
+export type BoardKind = 'daily' | 'blitz' | 'survival' | 'fof' | 'boss';
+export type Period = 'day' | 'yesterday' | 'week' | 'all';
 export interface Rank { rank: number; score: number }
 export interface BoardRow { rank: number; name: string; score: number; correct: number; me?: boolean }
 export interface Board { period: string; total: number; top: BoardRow[]; me: Rank | null }
-interface PendingScore { exam: string; kind: BoardKind; score: number; correct: number; answered: number }
+interface PendingScore { exam: string; kind: BoardKind; score: number; correct: number; answered: number; day?: string }
+/** Ranks after posting. Game modes fill week and all; the Daily Gauntlet fills day and week. */
+export interface Posted { day?: Rank | null; week: Rank | null; all?: Rank | null; counted?: boolean }
 
 function playerId() {
   let id = localStorage.getItem(PLAYER_KEY);
@@ -115,7 +118,7 @@ export async function leaveBoards(): Promise<boolean> {
   return true;
 }
 
-async function postScore(s: PendingScore): Promise<{ week: Rank | null; all: Rank | null } | 'retry' | 'drop'> {
+async function postScore(s: PendingScore): Promise<Posted | 'retry' | 'drop'> {
   try {
     const res = await fetch(`${API}/v1/score`, {
       method: 'POST', headers: { 'content-type': 'application/json' },
@@ -123,7 +126,7 @@ async function postScore(s: PendingScore): Promise<{ week: Rank | null; all: Ran
     });
     if (res.status === 400) return 'drop';
     if (!res.ok) return 'retry';
-    return (await res.json()) as { week: Rank | null; all: Rank | null };
+    return (await res.json()) as Posted;
   } catch {
     return 'retry';
   }
@@ -153,7 +156,7 @@ export async function flushScores() {
   }
 }
 
-export async function fetchBoard(exam: string, kind: BoardKind, period: 'week' | 'all'): Promise<Board | null> {
+export async function fetchBoard(exam: string, kind: BoardKind, period: Period): Promise<Board | null> {
   if (!API) return null;
   try {
     const p = new URLSearchParams({ exam, kind, period });

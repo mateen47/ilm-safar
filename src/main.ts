@@ -6,7 +6,7 @@ import { Capacitor } from '@capacitor/core';
 import { App as NativeApp } from '@capacitor/app';
 import {
   apiEnabled, sendReport, queueAnswer, flushAnswers, fetchStats, getNick, setNick, nickLooksOk, leaveBoards, submitScore,
-  flushScores, fetchBoard, type QStat, type ReportReason, type BoardKind, type Rank,
+  flushScores, fetchBoard, type QStat, type ReportReason, type BoardKind, type Rank, type Period,
 } from './net/api';
 import {
   loadProfile, saveProfile, record, mastery, dueCount, pickRun, pickDaily, today, finishDaily, rankFor, ladderFor,
@@ -120,7 +120,7 @@ let profile: Profile = loadProfile();
 let exam: ExamDef | null = null;
 
 interface Answered { q: Question; chosen: number; correct: boolean }
-interface RunCtx { title: string; color: string; answered: Answered[]; daily: boolean; kind: Kind; mode: RunMode; again: () => void }
+interface RunCtx { title: string; color: string; answered: Answered[]; daily: boolean; day?: string; kind: Kind; mode: RunMode; again: () => void }
 
 // ---------------- game variants ----------------
 type Kind = 'normal' | 'blitz' | 'survival' | 'fof' | 'boss';
@@ -238,7 +238,7 @@ function examScreen() {
       <h1>${esc(e.title)}</h1>
       <div class="modes">
         <button class="mode daily" id="daily" ${dailyDone ? 'disabled' : ''}>
-          <b>Daily Gauntlet</b><span>${dailyDone ? 'Done for today. Come back tomorrow.' : '10 mixed questions, same for everyone today. Keeps your streak.'}</span></button>
+          <b>Daily Gauntlet</b><span>${dailyDone ? 'Done for today. Come back tomorrow.' : `10 mixed questions, same for everyone today. Keeps your streak${apiEnabled ? ' and ranks you against everyone' : ''}.`}</span></button>
         <button class="mode" id="mixed"><b>Mixed Sprint</b><span>All subjects, weakest first.</span></button>
         <button class="mode" id="revise" ${due ? '' : 'disabled'}><b>Revision Run${due ? ` · ${due}` : ''}</b><span>${due ? 'Questions due for review.' : 'Nothing due. Play more to fill this.'}</span></button>
       </div>
@@ -264,7 +264,7 @@ function examScreen() {
     </main>`, 'menu');
   $('#back').addEventListener('click', home);
   $('#settings').addEventListener('click', settings);
-  document.getElementById('boards')?.addEventListener('click', () => leaderboard('blitz', 'week', examScreen));
+  document.getElementById('boards')?.addEventListener('click', () => leaderboard('daily', 'day', examScreen));
   $('#mixed').addEventListener('click', () => startRun({ title: `${e.title} · Mixed Sprint`, color: '#b388ff', pool: all }));
   $('#revise').addEventListener('click', () => {
     const now = Date.now();
@@ -305,7 +305,7 @@ function startRun(o: { title: string; color: string; pool: Question[]; fixed?: Q
     source = preview = (o.fixed ?? pickRun(profile, o.pool, RUN_LEN)).map(shuffleOptions);
   }
   if (!preview.length) return;
-  run = { title: o.title, color: o.color, answered: [], daily: !!o.daily, kind, mode, again: () => startRun(o) };
+  run = { title: o.title, color: o.color, answered: [], daily: !!o.daily, ...(o.daily ? { day: today() } : {}), kind, mode, again: () => startRun(o) };
   stats = {};
   if (kind !== 'fof') fetchStats(preview.map((q) => q.id)).then((s) => (stats = s));
   runner.setAccent(o.color);
@@ -466,7 +466,7 @@ function results(st: RunStats, cleared: boolean) {
           <div><b>+${xp}</b><span>XP</span></div>
         </div>
         ${newBest ? `<div class="promo">🏆 New personal best${prevBest ? ` (was ${prevBest})` : ''}</div>` : r.kind !== 'normal' && prevBest ? `<div class="promo dim">Best: ${prevBest}</div>` : ''}
-        ${r.kind !== 'normal' && apiEnabled && st.score > 0 ? '<div id="lbres"></div>' : ''}
+        ${apiEnabled && (r.daily || (r.kind !== 'normal' && st.score > 0)) ? '<div id="lbres"></div>' : ''}
         ${newRank !== prevRank ? `<div class="promo">Promoted to <b>${esc(newRank)}</b></div>` : ''}
         ${r.daily ? `<div class="promo">🔥 Streak: ${profile.streak} day${profile.streak === 1 ? '' : 's'}</div>` : ''}
         <div class="res-actions">
@@ -490,12 +490,18 @@ function results(st: RunStats, cleared: boolean) {
       </div>
     </main>`, 'menu');
   document.getElementById('again')?.addEventListener('click', r.again);
-  if (r.kind !== 'normal' && apiEnabled && st.score > 0) resultsBoard(r.kind, st);
+  if (apiEnabled && r.daily) resultsBoard('daily', st, r.day);
+  else if (apiEnabled && r.kind !== 'normal' && st.score > 0) resultsBoard(r.kind, st);
   $('#menu').addEventListener('click', () => (exam ? examScreen() : home()));
 }
 
 // ---------------- leaderboards ----------------
-const BOARD_KINDS = Object.keys(VARIANTS) as BoardKind[];
+const BOARD_KINDS: BoardKind[] = ['daily', ...(Object.keys(VARIANTS) as BoardKind[])];
+const DAILY_TAB = { title: 'Daily Gauntlet', icon: '📅', color: '#ff7a59' };
+const boardInfo = (k: BoardKind) => (k === 'daily' ? DAILY_TAB : VARIANTS[k]);
+/** The two periods each board shows. */
+const periodsOf = (k: BoardKind): [Period, string][] =>
+  k === 'daily' ? [['day', 'Today'], ['yesterday', 'Yesterday'], ['week', 'This week']] : [['week', 'This week'], ['all', 'All time']];
 /** "#3 of 41" */
 const rankText = (r: Rank, total?: number) => `#${r.rank}${total ? ` of ${total}` : ''}`;
 
@@ -506,59 +512,72 @@ function weekLabel(monday: string) {
   return `${f(d)} – ${f(end)}`;
 }
 
-function leaderboard(kind: BoardKind, period: 'week' | 'all', back: () => void) {
+const dayLabel = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+function leaderboard(kind: BoardKind, period: Period, back: () => void) {
   const e = exam!;
-  const v = VARIANTS[kind];
+  const v = boardInfo(kind);
+  if (!periodsOf(kind).some(([p]) => p === period)) period = periodsOf(kind)[0][0];
+  const dailyDone = profile.lastDaily === today();
   runner.setAccent(v.color);
   show(`${header()}
     <main class="boards" style="--c:${v.color}">
       <button class="back" id="back">← Back</button>
       <h1>🏆 ${esc(e.title)} leaderboards</h1>
-      <div class="tabs">${BOARD_KINDS.map((k) => `<button data-k="${k}" class="${k === kind ? 'on' : ''}" style="--c:${VARIANTS[k].color}">${VARIANTS[k].icon} ${VARIANTS[k].title}</button>`).join('')}</div>
-      <div class="seg"><button data-p="week" class="${period === 'week' ? 'on' : ''}">This week</button><button data-p="all" class="${period === 'all' ? 'on' : ''}">All time</button></div>
+      <div class="tabs">${BOARD_KINDS.map((k) => `<button data-k="${k}" class="${k === kind ? 'on' : ''}" style="--c:${boardInfo(k).color}">${boardInfo(k).icon} ${boardInfo(k).title}</button>`).join('')}</div>
+      <div class="seg">${periodsOf(kind).map(([p, label]) => `<button data-p="${p}" class="${p === period ? 'on' : ''}">${label}</button>`).join('')}</div>
       <div id="board"><p class="fine">Loading…</p></div>
       ${getNick() ? `<p class="fine">You play as <b>${esc(getNick())}</b>. Change it in Settings.</p>`
         : '<p class="fine">Finish a game mode run to put your own score here.</p>'}
-      <button class="primary" id="play">Play ${v.icon} ${v.title}</button>
+      ${kind === 'daily' && dailyDone ? '<p class="fine">You\'ve played today\'s Gauntlet. New questions at midnight, Pakistan time.</p>'
+        : `<button class="primary" id="play">Play ${v.icon} ${v.title}</button>`}
     </main>`, 'menu');
   $('#back').addEventListener('click', back);
   $('#settings').addEventListener('click', settings);
   ui.querySelectorAll<HTMLButtonElement>('[data-k]').forEach((b) => b.addEventListener('click', () => leaderboard(b.dataset.k as BoardKind, period, back)));
-  ui.querySelectorAll<HTMLButtonElement>('[data-p]').forEach((b) => b.addEventListener('click', () => leaderboard(kind, b.dataset.p as 'week' | 'all', back)));
-  $('#play').addEventListener('click', () =>
-    startRun({ title: `${e.title} · ${v.title}`, color: v.color, pool: packsOf(e).flatMap((p) => p.questions), kind }));
+  ui.querySelectorAll<HTMLButtonElement>('[data-p]').forEach((b) => b.addEventListener('click', () => leaderboard(kind, b.dataset.p as Period, back)));
+  document.getElementById('play')?.addEventListener('click', () => {
+    const all = packsOf(e).flatMap((p) => p.questions);
+    if (kind === 'daily') startRun({ title: 'Daily Gauntlet', color: DAILY_TAB.color, pool: all, fixed: pickDaily(all, today(), RUN_LEN), daily: true });
+    else startRun({ title: `${e.title} · ${v.title}`, color: v.color, pool: all, kind });
+  });
   void fetchBoard(e.id, kind, period).then((b) => {
     const el = document.getElementById('board');
     if (!el || !ui.querySelector('.boards')) return;
     if (!b) { el.innerHTML = '<p class="fine">Can\'t reach the leaderboard. Check your connection.</p>'; return; }
-    const sub = `${period === 'week' ? `Week of ${weekLabel(b.period)} · resets Monday` : 'All time'} · ${b.total} player${b.total === 1 ? '' : 's'}`;
+    const when = kind === 'daily'
+      ? period === 'week' ? `Week of ${weekLabel(b.period)} · total of each day's score` : `${dayLabel(b.period)} · same 10 questions for everyone, first try counts`
+      : period === 'week' ? `Week of ${weekLabel(b.period)} · resets Monday` : 'All time';
+    const sub = `${when} · ${b.total} player${b.total === 1 ? '' : 's'}`;
     el.innerHTML = `<p class="fine">${sub}</p>${b.top.length ? `<ol class="lb">${b.top.map((r) => `
       <li class="${r.me ? 'me' : ''}${r.rank <= 3 ? ` p${r.rank}` : ''}"><span class="rk">${r.rank <= 3 ? ['🥇', '🥈', '🥉'][r.rank - 1] : r.rank}</span>
         <span class="nm" dir="auto">${esc(r.name)}</span><span class="cr">${r.correct} ✓</span><b>${r.score}</b></li>`).join('')}</ol>
       ${b.me ? `<p class="lb-me">You: ${rankText(b.me, b.total)} · ${b.me.score}</p>` : ''}`
-      : `<p class="empty">No scores yet${period === 'week' ? ' this week' : ''}. Be the first.</p>`}`;
+      : `<p class="empty">No scores yet${period === 'week' ? ' this week' : period === 'day' ? ' today' : ''}.${period === 'yesterday' ? '' : ' Be the first.'}</p>`}`;
   });
 }
 
 /** The leaderboard part of the results card for game modes: rank, or an invite to join. */
-function resultsBoard(kind: BoardKind, st: RunStats) {
+function resultsBoard(kind: BoardKind, st: RunStats, day?: string) {
   const el = document.getElementById('lbres');
   if (!el || !exam) return;
   const e = exam;
-  const entry = { exam: e.id, kind, score: st.score, correct: st.correct, answered: st.index };
+  const entry = { exam: e.id, kind, score: st.score, correct: st.correct, answered: st.index, ...(day ? { day } : {}) };
   const send = async () => {
     el.innerHTML = '<p class="fine">Posting your score…</p>';
     const r = await submitScore(entry);
     if (!document.getElementById('lbres')) return;
-    el.innerHTML = `${r && (r.week || r.all)
-      ? `<div class="promo">🏆 Best this week: <b>${r.week ? rankText(r.week) : '–'}</b> · all time: <b>${r.all ? rankText(r.all) : '–'}</b></div>`
-      : '<p class="fine">Saved. Your score will go up when you\'re back online.</p>'}
-      <button class="lb-btn" id="lbopen">See leaderboard</button>`;
-    $('#lbopen').addEventListener('click', () => leaderboard(kind, 'week', () => (exam ? examScreen() : home())));
+    const line = !r ? '<p class="fine">Saved. Your score will go up when you\'re back online.</p>'
+      : kind === 'daily'
+        ? r.counted === false ? '<p class="fine">Only your first Gauntlet of the day counts, so this run wasn\'t added.</p>'
+          : `<div class="promo">🏆 Today: <b>${r.day ? rankText(r.day) : '–'}</b> · this week: <b>${r.week ? rankText(r.week) : '–'}</b></div>`
+        : r.week || r.all ? `<div class="promo">🏆 Best this week: <b>${r.week ? rankText(r.week) : '–'}</b> · all time: <b>${r.all ? rankText(r.all) : '–'}</b></div>` : '';
+    el.innerHTML = `${line}<button class="lb-btn" id="lbopen">See leaderboard</button>`;
+    $('#lbopen').addEventListener('click', () => leaderboard(kind, kind === 'daily' ? 'day' : 'week', () => (exam ? examScreen() : home())));
   };
   if (getNick()) { void send(); return; }
   el.innerHTML = `<form class="join">
-      <b>Put this score on the ${esc(e.title)} leaderboard?</b>
+      <b>Put this score on the ${esc(e.title)} ${kind === 'daily' ? 'Daily Gauntlet ' : ''}leaderboard?</b>
       <span>Pick a nickname. It's shown publicly next to your scores, so don't use your full name or phone number.</span>
       <div class="row"><input name="nick" maxlength="16" placeholder="Nickname (3–16 letters)" dir="auto" autocomplete="off" />
         <button class="primary">Join</button></div>
@@ -601,7 +620,7 @@ function settings() {
         ${getNick() ? `<p>You appear on leaderboards as <b dir="auto">${esc(getNick())}</b>.</p>
           <div class="row"><input id="nick" maxlength="16" value="${esc(getNick())}" dir="auto" autocomplete="off" /><button id="nicksave">Rename</button></div>
           <div class="row"><button class="danger" id="leave">Remove me from leaderboards</button></div>`
-          : '<p>You\'re not on any leaderboard. Finish a Blitz, Survival, Fact or Fake or Boss Battle run to join with a nickname.</p>'}
+          : '<p>You\'re not on any leaderboard. Finish a Daily Gauntlet or a Blitz, Survival, Fact or Fake or Boss Battle run to join with a nickname.</p>'}
         <span id="nickst" class="fine"></span>
       </section>` : ''}
       <section>

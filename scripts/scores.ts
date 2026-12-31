@@ -3,6 +3,7 @@
 //
 //   npm run scores -- css blitz            this week's CSS Blitz board
 //   npm run scores -- css boss --all       all time
+//   npm run scores -- css daily            today's Daily Gauntlet (--week for the week total)
 //   npm run scores -- --ban <player id>    hide a player everywhere (offensive name, impossible scores)
 //   npm run scores -- --unban <player id>
 //   add --local to use the local dev Worker
@@ -34,8 +35,8 @@ async function main() {
     return console.log(`${flag.slice(2)} ${player}: ${res.ok ? 'ok' : res.status}`);
   }
   const [exam, kind] = args.filter((a) => !a.startsWith('--'));
-  if (!exam || !kind) return console.log('Usage: npm run scores -- <exam> <blitz|survival|fof|boss> [--all]');
-  const period = args.includes('--all') ? 'all' : 'week';
+  if (!exam || !kind) return console.log('Usage: npm run scores -- <exam> <daily|blitz|survival|fof|boss> [--all]');
+  const period = args.includes('--all') ? 'all' : kind === 'daily' && !args.includes('--week') ? 'day' : 'week';
   const res = await fetch(`${API}/v1/admin/scores?${new URLSearchParams({ exam, kind, period })}`, { headers: auth });
   if (!res.ok) throw new Error(`API ${res.status}: check ILM_API_URL and ILM_ADMIN_TOKEN`);
   const rows = (await res.json()) as Row[];

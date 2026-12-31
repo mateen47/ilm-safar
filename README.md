@@ -24,7 +24,7 @@ Controls: ← → / A D to steer · 1–4 jump to a lane · hold Space (or the F
 - **Focus**: slows time while you think. Refill it by collecting gold knowledge orbs on the track.
 - **Insight freeze**: on a wrong answer you see your choice, the right answer, the reasoning and a memory hook.
 - **Spaced repetition**: Leitner boxes (0, 1, 3, 7, 16, 35 days). Runs serve due questions first, then new ones. **Revision Run** plays only due questions.
-- **Daily Gauntlet**: the same 10 questions for everyone that day, with a streak.
+- **Daily Gauntlet**: the same 10 questions for everyone that day (the day follows Pakistan time), with a streak and a leaderboard.
 - **Game modes**, each with a personal best per exam and a **leaderboard** (see below):
   - ⚡ **Blitz**: 60 seconds, no hearts and no freeze. Right +2 s, wrong −5 s and the answer flashes up; explanations wait for the results.
   - 🔥 **Survival**: one heart, endless questions, faster and with less reading time on every streak.
@@ -73,6 +73,7 @@ Every draft is checked before it is saved: it needs exactly one correct answer, 
 - **⚑ Report a problem**: on every explanation card and in the results review. Players pick a reason (wrong answer, out of date, confusing, typo) and can add a note.
 - **"71% of players got this right"**: anonymous answer counts, shown once 10+ players have answered a question.
 - **🏆 Leaderboards**: one per exam and game mode (Blitz, Survival, Fact or Fake, Boss Battle), *This week* (resets Monday, Pakistan time) and *All time*. Opt-in: after a game-mode run the results card offers to join with a nickname; nothing is sent before that. Each player is a random id made on the device, so there are no accounts. The server keeps each player's best per board.
+  - **Daily Gauntlet board**: *Today*, *Yesterday* and *This week* (the sum of each day's score). Everyone gets the same questions, and only the first run of the day counts. A run started before midnight still counts for the day it began. Questions can differ for a player whose app hasn't loaded a content update made that day.
   - **Cheating**: scores are checked against what a run can produce (at most 300 per right answer plus orbs, and a cap on questions per mode), but a determined cheater can still post a plausible fake score. `npm run scores -- css blitz` lists a board with player ids, and `npm run scores -- --ban <id>` hides a player everywhere.
   - **Names**: 3–16 letters (Urdu too), no phone numbers, and a blocklist of English and Urdu/Punjabi insults that also catches look-alikes ("b1tch", "ch0tiya"). Extend `BLOCKED` in `worker/src/index.ts` as needed.
   - **Removal**: *Settings → Leaderboards* has Rename and *Remove me from leaderboards*, which deletes the player's rows.
@@ -168,5 +169,5 @@ Privacy policy URL for the listing: https://mateen47.github.io/ilm-safar/privacy
 - **Interview practice** (needs a backend):
   - an AI board that asks follow-up questions like a PPSC/FPSC panel;
   - **Meetups**: matching students with similar exam and subject goals for peer mock interviews and study circles. This needs accounts, matching, scheduling, reporting and moderation, and safety controls such as no public personal contact details.
-- **Accounts and cloud sync** so progress follows the student across devices, plus a leaderboard for the Daily Gauntlet (the fairest one, since everyone gets the same questions).
+- **Accounts and cloud sync** so progress follows the student across devices.
 - **Play Store release**: a signed release bundle (.aab), store listing and screenshots.
