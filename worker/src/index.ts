@@ -6,6 +6,14 @@
 //   GET  /v1/reports         admin: open reports           (Bearer ADMIN_TOKEN)
 //   POST /v1/reports/:id     admin: { status: fixed|dismissed }
 //
+// Leaderboards (opt-in, one board per exam and game mode, weekly and all time):
+//   POST /v1/score           { player, name, exam, kind, score, correct, answered } -> { week, all } ranks
+//   GET  /v1/leaderboard?exam=&kind=&period=week|all&player=   -> top 50 (+ your rank)
+//   POST /v1/player          { player, name }   rename
+//   POST /v1/player/delete   { player }         remove every score and the nickname
+//   GET  /v1/admin/scores?exam=&kind=&period=   admin: top 100 with player ids
+//   POST /v1/admin/ban       admin: { player, banned: true|false }
+//
 // No accounts and no personal data: clients are only rate-limited by a
 // salted hash of their IP that changes every day.
 
@@ -18,7 +26,78 @@ interface Env {
 
 const REASONS = new Set(['wrong-answer', 'confusing', 'outdated', 'typo', 'other']);
 const QID = /^[a-z0-9-]{3,40}$/;
-const LIMITS = { report: 30, answers: 300 }; // per client per day
+const LIMITS = { report: 30, answers: 300, score: 200, player: 20 }; // per client per day
+
+// ---------------- leaderboards ----------------
+const PLAYER = /^[a-f0-9]{32}$/;
+const EXAM = /^[a-z0-9-]{2,20}$/;
+const KINDS = new Set(['blitz', 'survival', 'fof', 'boss']);
+/** Most questions a run of each mode can have, and how many of them can be right. */
+const RUN_CAP: Record<string, { answered: number; correct: number }> = {
+  blitz: { answered: 120, correct: 120 },
+  survival: { answered: 400, correct: 400 },
+  fof: { answered: 15, correct: 15 },
+  boss: { answered: 10, correct: 8 },
+};
+// Each right answer scores at most 300 (100 + 8 combo steps of 25) and each question
+// has 3 orbs worth 10, so anything above this was not played.
+const maxScore = (correct: number, answered: number) => correct * 300 + answered * 30;
+
+// Names are checked after folding look-alike characters, so "b4d", "B.A.D" and "baaad" match "bad".
+// Kept short on purpose; extend it as reports come in. Admins can also ban a player.
+const BLOCKED = [
+  'fuck', 'shit', 'bitch', 'cunt', 'dick', 'pussy', 'whore', 'slut', 'bastard', 'asshole', 'nigg', 'fag', 'porn', 'sex',
+  'nazi', 'hitler', 'kutta', 'kutti', 'kamina', 'kameena', 'harami', 'haramzada', 'gandu', 'chutiya', 'chutia', 'bhenchod',
+  'behenchod', 'madarchod', 'maderchod', 'lund', 'randi', 'gashti', 'kanjar', 'bhosdi', 'khanzir', 'admin',
+  'moderator', 'ilmsafar',
+];
+const fold = (s: string) => s.toLowerCase()
+  .replace(/[0@4]/g, (c) => ({ '0': 'o', '@': 'a', '4': 'a' })[c]!).replace(/[1!|]/g, 'i').replace(/3/g, 'e').replace(/[5$]/g, 's')
+  .replace(/7/g, 't').replace(/[^\p{L}]/gu, '')
+  .replace(/(.)\1+/gu, '$1').replace(/o/g, 'u'); // "fuuuck" -> "fuck", "chotiya" -> "chutiya"
+const BLOCKED_KEYS = BLOCKED.map(fold);
+
+/** A tidy nickname, or null if it is not allowed. */
+function cleanName(raw: unknown): string | null {
+  if (typeof raw !== 'string') return null;
+  const name = raw.normalize('NFC').replace(/\s+/g, ' ').trim();
+  // Six or more digits looks like a phone number.
+  if (!/^[\p{L}\p{M}\p{N} _.-]{3,16}$/u.test(name) || (name.match(/\d/g) ?? []).length >= 6) return null;
+  const f = fold(name);
+  return BLOCKED_KEYS.some((w) => f.includes(w)) ? null : name;
+}
+
+/** The Monday (Pakistan time, UTC+5) that starts the current week, as YYYY-MM-DD. */
+function weekOf(d = new Date()) {
+  const pk = new Date(d.getTime() + 5 * 3600_000);
+  pk.setUTCDate(pk.getUTCDate() - ((pk.getUTCDay() + 6) % 7));
+  return pk.toISOString().slice(0, 10);
+}
+
+async function rankOf(env: Env, board: string, period: string, player: string) {
+  const mine = await env.DB.prepare('SELECT score, created FROM scores WHERE board = ?1 AND period = ?2 AND player = ?3')
+    .bind(board, period, player).first<{ score: number; created: string }>();
+  if (!mine) return null;
+  const r = await env.DB.prepare(
+    `SELECT COUNT(*) AS n FROM scores s JOIN players p ON p.player = s.player
+     WHERE s.board = ?1 AND s.period = ?2 AND p.banned = 0 AND (s.score > ?3 OR (s.score = ?3 AND s.created < ?4))`,
+  ).bind(board, period, mine.score, mine.created).first<{ n: number }>();
+  return { rank: (r?.n ?? 0) + 1, score: mine.score };
+}
+
+async function boardSize(env: Env, board: string, period: string) {
+  const r = await env.DB.prepare(
+    'SELECT COUNT(*) AS n FROM scores s JOIN players p ON p.player = s.player WHERE s.board = ?1 AND s.period = ?2 AND p.banned = 0',
+  ).bind(board, period).first<{ n: number }>();
+  return r?.n ?? 0;
+}
+
+function boardParams(url: URL) {
+  const exam = url.searchParams.get('exam') ?? '', kind = url.searchParams.get('kind') ?? '';
+  const period = url.searchParams.get('period') === 'all' ? 'all' : weekOf();
+  if (!EXAM.test(exam) || !KINDS.has(kind)) return null;
+  return { board: `${exam}:${kind}`, period };
+}
 
 function cors(req: Request, env: Env): Record<string, string> {
   const origin = req.headers.get('origin') ?? '';
@@ -103,6 +182,88 @@ export default {
         const out: Record<string, { seen: number; correct: number }> = {};
         for (const r of results) out[r.qid] = { seen: r.seen, correct: r.correct };
         return json(out, 200, { ...h, 'cache-control': 'public, max-age=300' });
+      }
+
+      if (req.method === 'POST' && path === '/v1/score') {
+        const b = await body<{ player?: string; name?: string; exam?: string; kind?: string; score?: number; correct?: number; answered?: number }>(req);
+        const name = cleanName(b?.name);
+        if (!b || !PLAYER.test(b.player ?? '') || !EXAM.test(b.exam ?? '') || !KINDS.has(b.kind ?? '')) return json({ error: 'bad request' }, 400, h);
+        if (!name) return json({ error: 'name' }, 400, h);
+        const { score, correct, answered } = b as { score: number; correct: number; answered: number };
+        const cap = RUN_CAP[b.kind!];
+        if (![score, correct, answered].every((n) => Number.isInteger(n) && n >= 0) || correct > answered
+          || answered > cap.answered || correct > cap.correct || score > maxScore(correct, answered)) {
+          return json({ error: 'bad score' }, 400, h);
+        }
+        if (!(await allow(req, env, 'score'))) return json({ error: 'too many scores today' }, 429, h);
+        const player = b.player!, board = `${b.exam}:${b.kind}`, now = new Date().toISOString(), week = weekOf();
+        const up = env.DB.prepare(
+          `INSERT INTO scores (board, period, player, score, correct, created) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
+           ON CONFLICT(board, period, player) DO UPDATE SET score = excluded.score, correct = excluded.correct, created = excluded.created
+           WHERE excluded.score > scores.score`,
+        );
+        await env.DB.batch([
+          env.DB.prepare(
+            `INSERT INTO players (player, name, created) VALUES (?1, ?2, ?3) ON CONFLICT(player) DO UPDATE SET name = excluded.name`,
+          ).bind(player, name, now),
+          ...(score > 0 ? [up.bind(board, week, player, score, correct, now), up.bind(board, 'all', player, score, correct, now)] : []),
+        ]);
+        const [w, a] = await Promise.all([rankOf(env, board, week, player), rankOf(env, board, 'all', player)]);
+        return json({ week: w, all: a }, 200, h);
+      }
+
+      if (req.method === 'GET' && path === '/v1/leaderboard') {
+        const p = boardParams(url);
+        if (!p) return json({ error: 'bad request' }, 400, h);
+        const { results } = await env.DB.prepare(
+          `SELECT p.name, s.score, s.correct, s.player FROM scores s JOIN players p ON p.player = s.player
+           WHERE s.board = ?1 AND s.period = ?2 AND p.banned = 0 ORDER BY s.score DESC, s.created LIMIT 50`,
+        ).bind(p.board, p.period).all<{ name: string; score: number; correct: number; player: string }>();
+        const me = url.searchParams.get('player') ?? '';
+        const top = results.map((r, i) => ({ rank: i + 1, name: r.name, score: r.score, correct: r.correct, ...(r.player === me ? { me: true } : {}) }));
+        const mine = PLAYER.test(me) && !top.some((r) => r.me) ? await rankOf(env, p.board, p.period, me) : null;
+        return json({ period: p.period, total: await boardSize(env, p.board, p.period), top, me: mine }, 200, h);
+      }
+
+      if (req.method === 'POST' && path === '/v1/player') {
+        const b = await body<{ player?: string; name?: string }>(req);
+        if (!b || !PLAYER.test(b.player ?? '')) return json({ error: 'bad request' }, 400, h);
+        const name = cleanName(b.name);
+        if (!name) return json({ error: 'name' }, 400, h);
+        if (!(await allow(req, env, 'player'))) return json({ error: 'too many changes today' }, 429, h);
+        await env.DB.prepare('INSERT INTO players (player, name, created) VALUES (?1, ?2, ?3) ON CONFLICT(player) DO UPDATE SET name = excluded.name')
+          .bind(b.player, name, new Date().toISOString()).run();
+        return json({ ok: true, name }, 200, h);
+      }
+
+      if (req.method === 'POST' && path === '/v1/player/delete') {
+        const b = await body<{ player?: string }>(req);
+        if (!b || !PLAYER.test(b.player ?? '')) return json({ error: 'bad request' }, 400, h);
+        // A banned player stays on record (without scores) so the ban holds if they rejoin.
+        await env.DB.batch([
+          env.DB.prepare('DELETE FROM scores WHERE player = ?1').bind(b.player),
+          env.DB.prepare('DELETE FROM players WHERE player = ?1 AND banned = 0').bind(b.player),
+        ]);
+        return json({ ok: true }, 200, h);
+      }
+
+      if (req.method === 'GET' && path === '/v1/admin/scores') {
+        if (!isAdmin(req, env)) return json({ error: 'unauthorized' }, 401, h);
+        const p = boardParams(url);
+        if (!p) return json({ error: 'bad request' }, 400, h);
+        const { results } = await env.DB.prepare(
+          `SELECT s.player, p.name, p.banned, s.score, s.correct, s.created FROM scores s JOIN players p ON p.player = s.player
+           WHERE s.board = ?1 AND s.period = ?2 ORDER BY s.score DESC LIMIT 100`,
+        ).bind(p.board, p.period).all();
+        return json(results, 200, h);
+      }
+
+      if (req.method === 'POST' && path === '/v1/admin/ban') {
+        if (!isAdmin(req, env)) return json({ error: 'unauthorized' }, 401, h);
+        const b = await body<{ player?: string; banned?: boolean }>(req);
+        if (!b || !PLAYER.test(b.player ?? '')) return json({ error: 'bad request' }, 400, h);
+        await env.DB.prepare('UPDATE players SET banned = ?1 WHERE player = ?2').bind(b.banned === false ? 0 : 1, b.player).run();
+        return json({ ok: true }, 200, h);
       }
 
       if (path === '/v1/reports' && req.method === 'GET') {

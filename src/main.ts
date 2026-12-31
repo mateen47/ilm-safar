@@ -4,7 +4,10 @@ import { loadContent, getSource, setSource, type LoadedContent } from './content
 import type { ExamDef, Pack, Question } from './content/types';
 import { Capacitor } from '@capacitor/core';
 import { App as NativeApp } from '@capacitor/app';
-import { apiEnabled, sendReport, queueAnswer, flushAnswers, fetchStats, type QStat, type ReportReason } from './net/api';
+import {
+  apiEnabled, sendReport, queueAnswer, flushAnswers, fetchStats, getNick, setNick, nickLooksOk, leaveBoards, submitScore,
+  flushScores, fetchBoard, type QStat, type ReportReason, type BoardKind, type Rank,
+} from './net/api';
 import {
   loadProfile, saveProfile, record, mastery, dueCount, pickRun, pickDaily, today, finishDaily, rankFor, ladderFor,
   type Profile,
@@ -239,7 +242,7 @@ function examScreen() {
         <button class="mode" id="mixed"><b>Mixed Sprint</b><span>All subjects, weakest first.</span></button>
         <button class="mode" id="revise" ${due ? '' : 'disabled'}><b>Revision Run${due ? ` · ${due}` : ''}</b><span>${due ? 'Questions due for review.' : 'Nothing due. Play more to fill this.'}</span></button>
       </div>
-      <h2>Game modes</h2>
+      <div class="h2row"><h2>Game modes</h2>${apiEnabled ? '<button class="lb-btn" id="boards">🏆 Leaderboards</button>' : ''}</div>
       <div class="modes variants">
         ${(Object.keys(VARIANTS) as (keyof typeof VARIANTS)[]).map((k) => {
           const v = VARIANTS[k];
@@ -261,6 +264,7 @@ function examScreen() {
     </main>`, 'menu');
   $('#back').addEventListener('click', home);
   $('#settings').addEventListener('click', settings);
+  document.getElementById('boards')?.addEventListener('click', () => leaderboard('blitz', 'week', examScreen));
   $('#mixed').addEventListener('click', () => startRun({ title: `${e.title} · Mixed Sprint`, color: '#b388ff', pool: all }));
   $('#revise').addEventListener('click', () => {
     const now = Date.now();
@@ -462,6 +466,7 @@ function results(st: RunStats, cleared: boolean) {
           <div><b>+${xp}</b><span>XP</span></div>
         </div>
         ${newBest ? `<div class="promo">🏆 New personal best${prevBest ? ` (was ${prevBest})` : ''}</div>` : r.kind !== 'normal' && prevBest ? `<div class="promo dim">Best: ${prevBest}</div>` : ''}
+        ${r.kind !== 'normal' && apiEnabled && st.score > 0 ? '<div id="lbres"></div>' : ''}
         ${newRank !== prevRank ? `<div class="promo">Promoted to <b>${esc(newRank)}</b></div>` : ''}
         ${r.daily ? `<div class="promo">🔥 Streak: ${profile.streak} day${profile.streak === 1 ? '' : 's'}</div>` : ''}
         <div class="res-actions">
@@ -485,7 +490,94 @@ function results(st: RunStats, cleared: boolean) {
       </div>
     </main>`, 'menu');
   document.getElementById('again')?.addEventListener('click', r.again);
+  if (r.kind !== 'normal' && apiEnabled && st.score > 0) resultsBoard(r.kind, st);
   $('#menu').addEventListener('click', () => (exam ? examScreen() : home()));
+}
+
+// ---------------- leaderboards ----------------
+const BOARD_KINDS = Object.keys(VARIANTS) as BoardKind[];
+/** "#3 of 41" */
+const rankText = (r: Rank, total?: number) => `#${r.rank}${total ? ` of ${total}` : ''}`;
+
+function weekLabel(monday: string) {
+  const d = new Date(`${monday}T00:00:00Z`);
+  const end = new Date(d.getTime() + 6 * 86400_000);
+  const f = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  return `${f(d)} – ${f(end)}`;
+}
+
+function leaderboard(kind: BoardKind, period: 'week' | 'all', back: () => void) {
+  const e = exam!;
+  const v = VARIANTS[kind];
+  runner.setAccent(v.color);
+  show(`${header()}
+    <main class="boards" style="--c:${v.color}">
+      <button class="back" id="back">← Back</button>
+      <h1>🏆 ${esc(e.title)} leaderboards</h1>
+      <div class="tabs">${BOARD_KINDS.map((k) => `<button data-k="${k}" class="${k === kind ? 'on' : ''}" style="--c:${VARIANTS[k].color}">${VARIANTS[k].icon} ${VARIANTS[k].title}</button>`).join('')}</div>
+      <div class="seg"><button data-p="week" class="${period === 'week' ? 'on' : ''}">This week</button><button data-p="all" class="${period === 'all' ? 'on' : ''}">All time</button></div>
+      <div id="board"><p class="fine">Loading…</p></div>
+      ${getNick() ? `<p class="fine">You play as <b>${esc(getNick())}</b>. Change it in Settings.</p>`
+        : '<p class="fine">Finish a game mode run to put your own score here.</p>'}
+      <button class="primary" id="play">Play ${v.icon} ${v.title}</button>
+    </main>`, 'menu');
+  $('#back').addEventListener('click', back);
+  $('#settings').addEventListener('click', settings);
+  ui.querySelectorAll<HTMLButtonElement>('[data-k]').forEach((b) => b.addEventListener('click', () => leaderboard(b.dataset.k as BoardKind, period, back)));
+  ui.querySelectorAll<HTMLButtonElement>('[data-p]').forEach((b) => b.addEventListener('click', () => leaderboard(kind, b.dataset.p as 'week' | 'all', back)));
+  $('#play').addEventListener('click', () =>
+    startRun({ title: `${e.title} · ${v.title}`, color: v.color, pool: packsOf(e).flatMap((p) => p.questions), kind }));
+  void fetchBoard(e.id, kind, period).then((b) => {
+    const el = document.getElementById('board');
+    if (!el || !ui.querySelector('.boards')) return;
+    if (!b) { el.innerHTML = '<p class="fine">Can\'t reach the leaderboard. Check your connection.</p>'; return; }
+    const sub = `${period === 'week' ? `Week of ${weekLabel(b.period)} · resets Monday` : 'All time'} · ${b.total} player${b.total === 1 ? '' : 's'}`;
+    el.innerHTML = `<p class="fine">${sub}</p>${b.top.length ? `<ol class="lb">${b.top.map((r) => `
+      <li class="${r.me ? 'me' : ''}${r.rank <= 3 ? ` p${r.rank}` : ''}"><span class="rk">${r.rank <= 3 ? ['🥇', '🥈', '🥉'][r.rank - 1] : r.rank}</span>
+        <span class="nm" dir="auto">${esc(r.name)}</span><span class="cr">${r.correct} ✓</span><b>${r.score}</b></li>`).join('')}</ol>
+      ${b.me ? `<p class="lb-me">You: ${rankText(b.me, b.total)} · ${b.me.score}</p>` : ''}`
+      : `<p class="empty">No scores yet${period === 'week' ? ' this week' : ''}. Be the first.</p>`}`;
+  });
+}
+
+/** The leaderboard part of the results card for game modes: rank, or an invite to join. */
+function resultsBoard(kind: BoardKind, st: RunStats) {
+  const el = document.getElementById('lbres');
+  if (!el || !exam) return;
+  const e = exam;
+  const entry = { exam: e.id, kind, score: st.score, correct: st.correct, answered: st.index };
+  const send = async () => {
+    el.innerHTML = '<p class="fine">Posting your score…</p>';
+    const r = await submitScore(entry);
+    if (!document.getElementById('lbres')) return;
+    el.innerHTML = `${r && (r.week || r.all)
+      ? `<div class="promo">🏆 Best this week: <b>${r.week ? rankText(r.week) : '–'}</b> · all time: <b>${r.all ? rankText(r.all) : '–'}</b></div>`
+      : '<p class="fine">Saved. Your score will go up when you\'re back online.</p>'}
+      <button class="lb-btn" id="lbopen">See leaderboard</button>`;
+    $('#lbopen').addEventListener('click', () => leaderboard(kind, 'week', () => (exam ? examScreen() : home())));
+  };
+  if (getNick()) { void send(); return; }
+  el.innerHTML = `<form class="join">
+      <b>Put this score on the ${esc(e.title)} leaderboard?</b>
+      <span>Pick a nickname. It's shown publicly next to your scores, so don't use your full name or phone number.</span>
+      <div class="row"><input name="nick" maxlength="16" placeholder="Nickname (3–16 letters)" dir="auto" autocomplete="off" />
+        <button class="primary">Join</button></div>
+      <div class="join-st"></div>
+      <button type="button" class="link" id="nothanks">Not now</button>
+    </form>`;
+  const form = el.querySelector('form')!;
+  $('#nothanks').addEventListener('click', () => (el.innerHTML = ''));
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const name = (new FormData(form).get('nick') as string).trim();
+    const status = form.querySelector('.join-st')!;
+    if (!nickLooksOk(name)) { status.textContent = 'Use 3–16 letters, numbers, spaces, dots or dashes.'; return; }
+    status.textContent = 'Checking…';
+    const r = await setNick(name);
+    if (r === 'name') status.textContent = 'That nickname isn\'t allowed. Try another.';
+    else if (r === 'offline') status.textContent = 'Can\'t reach the leaderboard right now. Try again later.';
+    else void send();
+  });
 }
 
 function settings() {
@@ -504,6 +596,14 @@ function settings() {
         <p>${Object.keys(profile.cards).length} questions seen · best score ${profile.bestScore}</p>
         <button class="danger" id="reset">Reset all progress</button>
       </section>
+      ${apiEnabled ? `<section>
+        <h2>Leaderboards</h2>
+        ${getNick() ? `<p>You appear on leaderboards as <b dir="auto">${esc(getNick())}</b>.</p>
+          <div class="row"><input id="nick" maxlength="16" value="${esc(getNick())}" dir="auto" autocomplete="off" /><button id="nicksave">Rename</button></div>
+          <div class="row"><button class="danger" id="leave">Remove me from leaderboards</button></div>`
+          : '<p>You\'re not on any leaderboard. Finish a Blitz, Survival, Fact or Fake or Boss Battle run to join with a nickname.</p>'}
+        <span id="nickst" class="fine"></span>
+      </section>` : ''}
       <section>
         <h2>About</h2>
         <p>No accounts, ads or trackers. Your progress stays on this device; only anonymous per-question totals and reports you send leave it.
@@ -521,6 +621,18 @@ function settings() {
     } catch {
       $('#status').textContent = 'Could not load content.';
     }
+  });
+  document.getElementById('nicksave')?.addEventListener('click', async () => {
+    const name = $<HTMLInputElement>('#nick').value.trim();
+    const st = $('#nickst');
+    if (!nickLooksOk(name)) { st.textContent = 'Use 3–16 letters, numbers, spaces, dots or dashes.'; return; }
+    const r = await setNick(name);
+    st.textContent = r === 'ok' ? 'Saved.' : r === 'name' ? 'That nickname isn\'t allowed. Try another.' : 'Can\'t reach the server. Try again later.';
+  });
+  document.getElementById('leave')?.addEventListener('click', async () => {
+    if (!confirm('Delete your nickname and every score you posted? This can\'t be undone.')) return;
+    if (await leaveBoards()) settings();
+    else $('#nickst').textContent = 'Can\'t reach the server. Try again later.';
   });
   $('#reset').addEventListener('click', () => {
     if (!confirm('Erase XP, streak and all learning history on this device?')) return;
@@ -577,6 +689,7 @@ if (Capacitor.isNativePlatform()) {
     content = await loadContent();
     home();
     void flushAnswers();
+    void flushScores();
   } catch (e) {
     show(`<div class="loading">Could not load content.<br><small>${esc(String(e))}</small></div>`, 'menu');
   }

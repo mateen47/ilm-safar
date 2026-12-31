@@ -55,3 +55,112 @@ export async function fetchStats(ids: string[]): Promise<Record<string, QStat>> 
     return {};
   }
 }
+
+// ---------------- leaderboards ----------------
+// Opt-in: nothing is sent until the player picks a nickname. The player id is random,
+// made on this device, and only ever used to keep that player's best score.
+const PLAYER_KEY = 'ilm.player';
+const NICK_KEY = 'ilm.nick';
+const SCORE_QUEUE = 'ilm.scoreQueue';
+
+export type BoardKind = 'blitz' | 'survival' | 'fof' | 'boss';
+export interface Rank { rank: number; score: number }
+export interface BoardRow { rank: number; name: string; score: number; correct: number; me?: boolean }
+export interface Board { period: string; total: number; top: BoardRow[]; me: Rank | null }
+interface PendingScore { exam: string; kind: BoardKind; score: number; correct: number; answered: number }
+
+function playerId() {
+  let id = localStorage.getItem(PLAYER_KEY);
+  if (!id || !/^[a-f0-9]{32}$/.test(id)) {
+    id = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
+    localStorage.setItem(PLAYER_KEY, id);
+  }
+  return id;
+}
+
+export const getNick = () => localStorage.getItem(NICK_KEY) ?? '';
+/** Same shape the server accepts; the server also filters offensive names. */
+export const nickLooksOk = (n: string) => /^[\p{L}\p{M}\p{N} _.-]{3,16}$/u.test(n.replace(/\s+/g, ' ').trim());
+
+/** 'ok', 'name' (not allowed), or 'offline'. */
+export async function setNick(name: string): Promise<'ok' | 'name' | 'offline'> {
+  if (!API) return 'offline';
+  try {
+    const res = await fetch(`${API}/v1/player`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ player: playerId(), name }),
+    });
+    if (res.status === 400) return 'name';
+    if (!res.ok) return 'offline';
+    localStorage.setItem(NICK_KEY, ((await res.json()) as { name: string }).name);
+    return 'ok';
+  } catch {
+    return 'offline';
+  }
+}
+
+/** Removes every score and the nickname from the server, then forgets them here. */
+export async function leaveBoards(): Promise<boolean> {
+  if (!API) return false;
+  try {
+    const res = await fetch(`${API}/v1/player/delete`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ player: playerId() }),
+    });
+    if (!res.ok) return false;
+  } catch {
+    return false;
+  }
+  localStorage.removeItem(NICK_KEY);
+  localStorage.removeItem(SCORE_QUEUE);
+  localStorage.removeItem(PLAYER_KEY);
+  return true;
+}
+
+async function postScore(s: PendingScore): Promise<{ week: Rank | null; all: Rank | null } | 'retry' | 'drop'> {
+  try {
+    const res = await fetch(`${API}/v1/score`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ player: playerId(), name: getNick(), ...s }),
+    });
+    if (res.status === 400) return 'drop';
+    if (!res.ok) return 'retry';
+    return (await res.json()) as { week: Rank | null; all: Rank | null };
+  } catch {
+    return 'retry';
+  }
+}
+
+/** Sends a finished run. Offline runs wait in a small queue and go with the next one. */
+export async function submitScore(s: PendingScore) {
+  if (!API || !getNick()) return null;
+  await flushScores();
+  const r = await postScore(s);
+  if (r === 'retry') {
+    const q = JSON.parse(localStorage.getItem(SCORE_QUEUE) ?? '[]') as PendingScore[];
+    q.push(s);
+    localStorage.setItem(SCORE_QUEUE, JSON.stringify(q.slice(-20)));
+    return null;
+  }
+  return r === 'drop' ? null : r;
+}
+
+export async function flushScores() {
+  if (!API || !getNick()) return;
+  const q = JSON.parse(localStorage.getItem(SCORE_QUEUE) ?? '[]') as PendingScore[];
+  while (q.length) {
+    if ((await postScore(q[0])) === 'retry') break;
+    q.shift();
+    localStorage.setItem(SCORE_QUEUE, JSON.stringify(q));
+  }
+}
+
+export async function fetchBoard(exam: string, kind: BoardKind, period: 'week' | 'all'): Promise<Board | null> {
+  if (!API) return null;
+  try {
+    const p = new URLSearchParams({ exam, kind, period });
+    if (getNick()) p.set('player', playerId());
+    const res = await fetch(`${API}/v1/leaderboard?${p}`);
+    return res.ok ? ((await res.json()) as Board) : null;
+  } catch {
+    return null;
+  }
+}
