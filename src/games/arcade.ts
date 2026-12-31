@@ -3,7 +3,7 @@
 // and feed the same spaced repetition: answers a player actually gives go through ctx.answer().
 import type { Question } from '../content/types';
 
-export type StudyKind = 'match' | 'tug' | 'ladder';
+export type StudyKind = 'match' | 'tug' | 'ladder' | 'mock';
 export interface Answered { q: Question; chosen: number; correct: boolean; chosenText?: string }
 export interface GameResult {
   kind: StudyKind;
@@ -12,11 +12,15 @@ export interface GameResult {
   stats: [string, string][];
   xp: number;
   answered: Answered[];
+  /** Extra HTML at the top of the results card (the Mock Paper's score ring). */
+  hero?: string;
   /** Saved per exam if `value` beats the stored one. */
   best: { key: string; value: number; text: (v: number) => string };
   again: () => void;
 }
 export interface Ctx {
+  /** Exam id, e.g. 'css'. */
+  exam: string;
   pool: Question[];
   title: string;
   color: string;
@@ -35,15 +39,16 @@ export interface Ctx {
 export const STUDY: Record<StudyKind, { title: string; icon: string; color: string; blurb: string }> = {
   match: { title: 'Match Up', icon: '🧩', color: '#7c9cff', blurb: 'Link questions to answers. Classic, 90-second Rush or face-down Memory.' },
   tug: { title: 'Tug of War', icon: '🪢', color: '#ffa94d', blurb: 'Race Ustad Bot to the right answer. Single match, Best of 3 or Sudden death.' },
+  mock: { title: 'Mock Paper', icon: '📝', color: '#e0b973', blurb: 'A timed paper in exam format, past-paper style questions mixed with the rest. Marked at the end.' },
   ladder: { title: 'Climb K2', icon: '🏔️', color: '#5cff9d', blurb: '12 questions to 8,611 m, harder each step. Classic, Alpine style or Speed climb.' },
 };
 
 // ---------------- timers and keys, cleared whenever the game screen goes away ----------------
 let timers: number[] = [];
 let keyHandler: ((e: KeyboardEvent) => void) | null = null;
-const later = (fn: () => void, ms: number) => { const t = window.setTimeout(fn, ms); timers.push(t); return t; };
-const every = (fn: () => void, ms: number) => { const t = window.setInterval(fn, ms); timers.push(t); return t; };
-const onKey = (fn: (e: KeyboardEvent) => void) => { keyHandler = fn; };
+export const later = (fn: () => void, ms: number) => { const t = window.setTimeout(fn, ms); timers.push(t); return t; };
+export const every = (fn: () => void, ms: number) => { const t = window.setInterval(fn, ms); timers.push(t); return t; };
+export const onKey = (fn: (e: KeyboardEvent) => void) => { keyHandler = fn; };
 window.addEventListener('keydown', (e) => keyHandler?.(e));
 export function stopArcade() {
   timers.forEach((t) => { clearTimeout(t); clearInterval(t); });
@@ -51,13 +56,13 @@ export function stopArcade() {
   keyHandler = null;
 }
 
-function shuffle<T>(a: T[]): T[] {
+export function shuffle<T>(a: T[]): T[] {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
-const LETTERS = ['A', 'B', 'C', 'D'];
+export const LETTERS = ['A', 'B', 'C', 'D'];
 
-function frame(ctx: Ctx, kind: StudyKind, body: string, side = '') {
+export function frame(ctx: Ctx, kind: StudyKind, body: string, side = '') {
   const s = STUDY[kind];
   return ctx.render(`
     <div class="arcade ${kind}" style="--c:${s.color}">
@@ -69,14 +74,14 @@ function frame(ctx: Ctx, kind: StudyKind, body: string, side = '') {
 
 interface VariantCard { id: string; name: string; blurb: string; best?: string }
 /** The first screen of each study game: pick how to play it. */
-function chooser(ctx: Ctx, kind: StudyKind, list: VariantCard[], go: (id: string) => void, intro = '') {
+export function chooser(ctx: Ctx, kind: StudyKind, list: VariantCard[], go: (id: string) => void, intro = '') {
   const el = frame(ctx, kind, `<div class="ar-choose">${intro}
     <div class="tug-levels">${list.map((v) => `<button class="mode" data-v="${v.id}"><b>${v.name}</b><span>${v.blurb}</span>${v.best ? `<em>${v.best}</em>` : ''}</button>`).join('')}</div></div>`);
   el.querySelector('#quit')!.addEventListener('click', ctx.quit);
   el.querySelectorAll<HTMLButtonElement>('[data-v]').forEach((b) => b.addEventListener('click', () => go(b.dataset.v!)));
 }
 
-function notEnough(ctx: Ctx, kind: StudyKind) {
+export function notEnough(ctx: Ctx, kind: StudyKind) {
   const el = frame(ctx, kind, `<p class="ar-empty">Not enough questions here for ${STUDY[kind].title}. Try another exam.</p>`);
   el.querySelector('#quit')!.addEventListener('click', ctx.quit);
 }

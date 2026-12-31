@@ -20,6 +20,8 @@ Controls: ← → / A D to steer · 1–4 jump to a lane · hold Space (or the F
 
 ## Game systems
 
+- **Screens**: pick an exam, then a game (Run, Mock Paper, Match Up, Tug of War, Climb K2), then its variant. The Daily Gauntlet and the leaderboards stay on the exam screen. The Run screen also holds Mixed Sprint, Revision Run and the subject runs.
+
 - **Gates**: reading time scales with question length. Correct answers build a combo, which raises speed and score.
 - **Focus**: slows time while you think. Refill it by collecting gold knowledge orbs on the track.
 - **Insight freeze**: on a wrong answer you see your choice, the right answer, the reasoning and a memory hook.
@@ -29,11 +31,13 @@ Controls: ← → / A D to steer · 1–4 jump to a lane · hold Space (or the F
   - ⚡ **Blitz**: 60 seconds, no hearts and no freeze. Right +2 s, wrong −5 s and the answer flashes up; explanations wait for the results.
   - 🔥 **Survival**: one heart, endless questions, faster and with less reading time on every streak.
   - ⚖️ **Fact or Fake**: each question with one claimed answer and two lanes, Fact or Fake. Misses go into revision; right calls don't count towards mastery or the shared stats, since a 50/50 guess proves less.
-  - 👾 **Boss Battle**: a Guardian with 8 HP above the tunnel. Right answers fire at it, wrong ones let it hit you; at half HP it turns red and gives you less time to read.
+  - 👾 **Boss Battle**: a Guardian with 8 HP above the tunnel. Right answers fire at it, wrong ones let it hit you; at half HP it turns red and gives you less time to read. Its face shows how it feels: calm and blinking, hurt when hit, smug when you miss, angry from half HP, knocked out at the end.
 - **Study games** (2D, no 3D graphics needed), each with three variants and personal bests. Answers feed spaced repetition, except Memory, which tests memory rather than knowledge:
+  - 📝 **Mock Paper**: a timed paper in exam format (CSS/PMS 40 questions in 40 min, job tests 50 in 45, MDCAT 60 in 63, ECAT 50 in 50). Nothing is marked until you submit, as in the real exam; you can skip, flag, jump around with the question grid, and it submits itself when time runs out. About 40% of each paper is past-paper style questions and the rest comes from the subject banks. *Full paper*, *Half paper* or *Past-paper set* (past-paper style only). Encouragement that gives no answers away: a filling progress bar, milestone messages at 25/50/75/100% with confetti at halfway and the end, and an *On pace* streak glow for answering within the paper's pace. Results show a score ring and the full review.
   - 🧩 **Match Up**: link questions to answers. *Classic* (one board of 6 against the clock), *Rush* (as many boards of 4 as you can in 90 s), *Memory* (12 face-down cards; flip two to find question–answer pairs).
   - 🪢 **Tug of War** against Ustad Bot (Easy, Medium or Hard). The first right answer pulls the rope one step; a wrong one hands the question to Ustad. *Single* (to 4 steps), *Best of 3* (rounds to 3 steps), *Sudden death* (play on until your first wrong answer). Ustad takes longer on long questions, like a person.
   - 🏔️ **Climb K2**: 12 questions, easiest first by how other players did, from 3,000 m to the 8,611 m summit, with Base Camp and Camp 3 as safe heights. *Classic* (50:50, Hint and Swap lifelines, 45 s a question), *Alpine style* (no lifelines), *Speed climb* (15 s a question).
+- **Past-paper style packs** (`pp-civil` for CSS/PMS, `pp-jobs`, `pp-mdcat`, `pp-ecat`): new questions on topics these papers test again and again. They are original questions in the same style, **not** copies of real papers, so they never carry a year. Real past papers can be added later as their own packs, but only from official sources (FPSC, PPSC, PMDC, UET) and with every answer checked.
 - **No bank sizes on screen**: exam cards show your mastery instead of how many questions there are. Bring counts back once banks are large ("500+ questions").
 - **Ranks** follow your exam: civil service (Aspirant up to Chief Secretary) for PMS and CSS, medical (Pre-Med Student up to Consultant) for MDCAT, engineering (Pre-Eng Student up to Chief Engineer) for ECAT.
 - **Readable gates**: answer signs scale with distance, so you can read them from the moment they appear. They settle onto their gates as they arrive.

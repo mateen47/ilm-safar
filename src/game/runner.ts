@@ -48,7 +48,9 @@ export interface RunCallbacks {
 
 type Phase = 'idle' | 'gap' | 'gates' | 'paused' | 'ended';
 interface Bolt { mesh: THREE.Mesh; from: THREE.Vector3; to: THREE.Vector3; t: number; dur: number; onHit: () => void }
-const BOSS_POS = new THREE.Vector3(0, 19, -178);
+const BOSS_POS = new THREE.Vector3(0, 27, -135);
+const BOSS_SCALE = 1.3;
+type Face = 'idle' | 'angry' | 'hurt' | 'smug' | 'defeated';
 
 const LANE_W = 2.25;
 const PLAYER_Z = 0;
@@ -103,6 +105,10 @@ export class Runner {
   private bossCore!: THREE.Mesh;
   private bossShell!: THREE.Mesh;
   private bossHit = 0;
+  private bossFace: THREE.Group | null = null;
+  private faceNow: Face = 'idle';
+  private faceUntil = 0; // seconds of a passing expression (hurt, smug) left
+  private blink = 0;
   private bolts: Bolt[] = [];
   private cb: RunCallbacks | null = null;
   private gate: Gate | null = null;
@@ -321,6 +327,7 @@ export class Runner {
       this.scene.remove(this.boss);
       this.boss.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); } });
       this.boss = null;
+      this.bossFace = null;
     }
   }
 
@@ -345,10 +352,63 @@ export class Runner {
       new THREE.TorusGeometry(17, 0.35, 8, 64),
       new THREE.MeshBasicMaterial({ color: '#ff4dd2', transparent: true, opacity: 0.6, fog: false }),
     );
-    g.add(this.bossCore, this.bossShell, halo);
+    this.bossFace = new THREE.Group();
+    this.bossFace.position.z = 6.2;
+    g.add(this.bossCore, this.bossShell, halo, this.bossFace);
     g.position.copy(BOSS_POS);
     this.boss = g;
     this.scene.add(g);
+    this.faceUntil = 0;
+    this.setFace('idle');
+  }
+
+  /** The Guardian's face: dark strokes drawn over the glowing core, emoji style. */
+  private setFace(f: Face) {
+    const face = this.bossFace;
+    if (!face) return;
+    this.faceNow = f;
+    face.children.forEach((c) => { const m = c as THREE.Mesh; m.geometry.dispose(); (m.material as THREE.Material).dispose(); });
+    face.clear();
+    const ink = f === 'hurt' ? '#ffffff' : '#14052a';
+    const mat = () => new THREE.MeshBasicMaterial({ color: ink, fog: false, depthTest: false, toneMapped: false });
+    const stroke = (pts: [number, number][], r = 0.32) => {
+      const curve = new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(x, y, 0)));
+      const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, r, 6, false), mat());
+      m.renderOrder = 10;
+      face.add(m);
+    };
+    const dot = (x: number, y: number, rx: number, ry: number) => {
+      const m = new THREE.Mesh(new THREE.CircleGeometry(1, 24), mat());
+      m.position.set(x, y, 0); m.scale.set(rx, ry, 1); m.renderOrder = 10; m.name = 'eye';
+      face.add(m);
+    };
+    const E = 2.1, EY = 1.4; // eye spacing and height
+    if (f === 'idle') {
+      dot(-E, EY, 0.75, 1.05); dot(E, EY, 0.75, 1.05);
+      stroke([[-2.2, -1.6], [-1, -2.3], [1, -2.3], [2.2, -1.6]]);
+    } else if (f === 'angry') {
+      dot(-E, EY - 0.2, 0.75, 0.8); dot(E, EY - 0.2, 0.75, 0.8);
+      stroke([[-3.3, 3.0], [-1, 2.0]], 0.38); stroke([[3.3, 3.0], [1, 2.0]], 0.38);
+      stroke([[-2.2, -2.5], [-1, -1.8], [1, -1.8], [2.2, -2.5]]);
+    } else if (f === 'hurt') {
+      stroke([[-3, 2.3], [-1.4, 1.4], [-3, 0.5]], 0.34); stroke([[3, 2.3], [1.4, 1.4], [3, 0.5]], 0.34);
+      stroke([[-2.4, -2.0], [-1.6, -1.5], [-0.8, -2.0], [0, -1.5], [0.8, -2.0], [1.6, -1.5], [2.4, -2.0]], 0.28);
+    } else if (f === 'smug') {
+      stroke([[-3, 1.2], [-2.1, 2.1], [-1.2, 1.2]], 0.34); stroke([[1.2, 1.2], [2.1, 2.1], [3, 1.2]], 0.34);
+      stroke([[-2.8, -1.0], [-1.6, -2.6], [0, -3.0], [1.6, -2.6], [2.8, -1.0]], 0.36);
+      stroke([[-2.8, -1.0], [0, -1.4], [2.8, -1.0]], 0.2);
+    } else {
+      for (const sx of [-1, 1]) { stroke([[sx * E - 0.9, EY + 0.9], [sx * E + 0.9, EY - 0.9]], 0.32); stroke([[sx * E - 0.9, EY - 0.9], [sx * E + 0.9, EY + 0.9]], 0.32); }
+      const o = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.3, 8, 24), mat());
+      o.position.set(0, -2.1, 0); o.renderOrder = 10; face.add(o);
+    }
+  }
+
+  /** A passing expression, then back to the resting one. */
+  private flashFace(f: Face, secs: number) {
+    if (this.faceNow === 'defeated') return;
+    this.setFace(f);
+    this.faceUntil = secs;
   }
 
   private fire(from: THREE.Vector3, to: THREE.Vector3, hex: string, dur: number, onHit: () => void) {
@@ -451,8 +511,18 @@ export class Runner {
         const last = st.bossHp === 0;
         this.fire(new THREE.Vector3(this.playerX, 1.2, PLAYER_Z - 1), this.boss.position, '#5cff9d', 0.55, () => {
           this.bossHit = 0.3;
-          this.burst(this.boss!.position.x, this.boss!.position.y, this.boss!.position.z, last ? '#ffffff' : '#5cff9d', last ? 600 : 120);
-          if (last) { this.boss!.visible = false; this.screenFlash('rgba(255,255,255,0.5)'); }
+          if (last) this.setFace('defeated'); else this.flashFace('hurt', 1.1);
+          this.burst(this.boss!.position.x, this.boss!.position.y, this.boss!.position.z, '#5cff9d', last ? 200 : 120);
+          if (last) {
+            // Let the defeated face show for a moment before it bursts.
+            const b = this.boss;
+            setTimeout(() => {
+              if (!this.boss || this.boss !== b) return; // a new run has started since
+              this.burst(this.boss.position.x, this.boss.position.y, this.boss.position.z, '#ffffff', 600);
+              this.boss.visible = false;
+              this.screenFlash('rgba(255,255,255,0.5)');
+            }, 700);
+          }
         });
         if (st.bossHp === m.bossHp! / 2) this.enrage();
       }
@@ -463,7 +533,10 @@ export class Runner {
       if (!m.timeLimit) st.hearts--;
       else st.timeLeft = Math.max(0, st.timeLeft - (m.timeWrong ?? 0));
       this.speed = 12;
-      if (this.boss) this.fire(this.boss.position, new THREE.Vector3(this.playerX, 1, PLAYER_Z), '#ff4d6d', 0.45, () => { this.shake = 0.6; });
+      if (this.boss) {
+        this.flashFace('smug', 1.8);
+        this.fire(this.boss.position, new THREE.Vector3(this.playerX, 1, PLAYER_Z), '#ff4d6d', 0.45, () => { this.shake = 0.6; });
+      }
       this.shake = 0.5;
       this.burst(this.laneX(chosen), 2.9, g.group.position.z, '#ff4d6d', 90);
       this.burst(this.laneX(g.q.answer), 2.9, g.group.position.z, '#5cff9d', 50);
@@ -479,6 +552,7 @@ export class Runner {
     (this.bossCore.material as THREE.MeshBasicMaterial).color.set('#ff4d6d');
     (this.bossShell.material as THREE.MeshBasicMaterial).color.set('#ffb347');
     this.mode = { ...this.mode, readK: this.mode.readK * 0.8 };
+    if (this.faceUntil <= 0) this.setFace('angry');
   }
 
   private afterAnswer() {
@@ -611,13 +685,28 @@ export class Runner {
     // Boss and bolts
     if (this.boss) {
       const angry = st.bossHp <= st.bossMax / 2;
-      this.boss.position.y = BOSS_POS.y + Math.sin(t * (angry ? 2.2 : 1.2)) * 1.2;
+      // Portrait screens show less sky above the gates, so the Guardian floats lower there.
+      const baseY = this.camera.aspect < 0.8 ? 17 : BOSS_POS.y;
+      this.boss.position.y = baseY + Math.sin(t * (angry ? 2.2 : 1.2)) * 1.2;
       this.boss.position.x = Math.sin(t * (angry ? 0.9 : 0.5)) * 8;
       this.bossShell.rotation.x += rawDt * (angry ? 1.6 : 0.6);
       this.bossShell.rotation.y += rawDt * (angry ? 2.0 : 0.8);
       this.bossCore.rotation.y -= rawDt * 1.2;
       this.bossHit = Math.max(0, this.bossHit - rawDt);
-      this.boss.scale.setScalar(1 + this.bossHit * 0.6);
+      this.boss.scale.setScalar(BOSS_SCALE * (1 + this.bossHit * 0.5));
+      // Expressions: passing ones wear off; the resting face is calm, then angry from half HP.
+      if (this.faceUntil > 0) {
+        this.faceUntil -= rawDt;
+        if (this.faceUntil <= 0 && this.faceNow !== 'defeated') this.setFace(angry ? 'angry' : 'idle');
+      }
+      if (this.bossFace) {
+        // A little wobble so the face feels alive, and a blink every few seconds.
+        this.bossFace.rotation.z = Math.sin(t * (angry ? 3 : 1.5)) * (this.faceNow === 'hurt' ? 0.25 : 0.06);
+        this.blink -= rawDt;
+        if (this.blink < -3 - Math.random() * 2) this.blink = 0.14;
+        const shut = this.blink > 0 && (this.faceNow === 'idle' || this.faceNow === 'angry');
+        this.bossFace.children.forEach((c) => { if (c.name === 'eye') c.scale.y = shut ? 0.08 : this.faceNow === 'angry' ? 0.8 : 1.05; });
+      }
     }
     for (const b of this.bolts) {
       b.t += rawDt / b.dur;

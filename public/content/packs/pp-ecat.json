@@ -1,0 +1,347 @@
+{
+  "id": "pp-ecat",
+  "title": "Past-Paper Style",
+  "icon": "📜",
+  "color": "#e0b973",
+  "reviewed": "2026-12-31",
+  "style": "past-paper",
+  "questions": [
+    {
+      "id": "ppe-001",
+      "q": "The derivative of sin x with respect to x is:",
+      "options": [
+        "cos x",
+        "−cos x",
+        "sin x",
+        "−sin x"
+      ],
+      "answer": 0,
+      "explain": "d/dx (sin x) = cos x, and d/dx (cos x) = −sin x."
+    },
+    {
+      "id": "ppe-002",
+      "q": "∫ eˣ dx equals:",
+      "options": [
+        "eˣ + C",
+        "xeˣ + C",
+        "eˣ⁺¹ + C",
+        "ln x + C"
+      ],
+      "answer": 0,
+      "explain": "eˣ is its own derivative, so its antiderivative is eˣ + C."
+    },
+    {
+      "id": "ppe-003",
+      "q": "The roots of x² − 5x + 6 = 0 are:",
+      "options": [
+        "2 and 3",
+        "−2 and −3",
+        "1 and 6",
+        "−1 and 6"
+      ],
+      "answer": 0,
+      "explain": "x² − 5x + 6 = (x − 2)(x − 3). The roots add to 5 and multiply to 6."
+    },
+    {
+      "id": "ppe-004",
+      "q": "The sum of the interior angles of a hexagon is:",
+      "options": [
+        "720°",
+        "540°",
+        "360°",
+        "1080°"
+      ],
+      "answer": 0,
+      "explain": "Sum = (n − 2) × 180° = 4 × 180° = 720° for n = 6."
+    },
+    {
+      "id": "ppe-005",
+      "q": "If log₁₀ x = 2, then x equals:",
+      "options": [
+        "100",
+        "20",
+        "2",
+        "1000"
+      ],
+      "answer": 0,
+      "explain": "log₁₀ x = 2 means 10² = x, so x = 100."
+    },
+    {
+      "id": "ppe-006",
+      "q": "sin 30° equals:",
+      "options": [
+        "1/2",
+        "√3/2",
+        "1",
+        "1/√2"
+      ],
+      "answer": 0,
+      "explain": "sin 30° = 1/2, cos 30° = √3/2 and sin 45° = 1/√2."
+    },
+    {
+      "id": "ppe-007",
+      "q": "i⁴, where i = √−1, equals:",
+      "options": [
+        "1",
+        "−1",
+        "i",
+        "−i"
+      ],
+      "answer": 0,
+      "explain": "i² = −1, so i⁴ = (i²)² = (−1)² = 1."
+    },
+    {
+      "id": "ppe-008",
+      "q": "The slope of the line 2x + 3y = 6 is:",
+      "options": [
+        "−2/3",
+        "2/3",
+        "3/2",
+        "−3/2"
+      ],
+      "answer": 0,
+      "explain": "Rewrite as y = −(2/3)x + 2. The slope is the coefficient of x: −2/3."
+    },
+    {
+      "id": "ppe-009",
+      "q": "The 10th term of the arithmetic progression 3, 7, 11, … is:",
+      "options": [
+        "39",
+        "43",
+        "40",
+        "35"
+      ],
+      "answer": 0,
+      "explain": "aₙ = a + (n − 1)d = 3 + 9 × 4 = 39."
+    },
+    {
+      "id": "ppe-010",
+      "q": "The midpoint of the line joining (2, 4) and (6, 8) is:",
+      "options": [
+        "(4, 6)",
+        "(8, 12)",
+        "(2, 2)",
+        "(3, 5)"
+      ],
+      "answer": 0,
+      "explain": "Midpoint = ((2 + 6)/2, (4 + 8)/2) = (4, 6)."
+    },
+    {
+      "id": "ppe-011",
+      "q": "The derivative of x³ with respect to x is:",
+      "options": [
+        "3x²",
+        "x²",
+        "3x³",
+        "x⁴/4"
+      ],
+      "answer": 0,
+      "explain": "Power rule: d/dx (xⁿ) = nxⁿ⁻¹, so d/dx (x³) = 3x²."
+    },
+    {
+      "id": "ppe-012",
+      "q": "The determinant of the matrix [[2, 3], [1, 4]] is:",
+      "options": [
+        "5",
+        "11",
+        "−5",
+        "8"
+      ],
+      "answer": 0,
+      "explain": "For [[a, b], [c, d]] the determinant is ad − bc = 2×4 − 3×1 = 5."
+    },
+    {
+      "id": "ppe-013",
+      "q": "The number of ways to arrange the letters of the word \"ABC\" is:",
+      "options": [
+        "6",
+        "3",
+        "9",
+        "27"
+      ],
+      "answer": 0,
+      "explain": "3 different letters can be arranged in 3! = 6 ways."
+    },
+    {
+      "id": "ppe-014",
+      "q": "The dimensions of velocity are:",
+      "options": [
+        "[LT⁻¹]",
+        "[LT⁻²]",
+        "[MLT⁻¹]",
+        "[L²T⁻¹]"
+      ],
+      "answer": 0,
+      "explain": "Velocity is displacement over time: [L]/[T] = [LT⁻¹]. [LT⁻²] is acceleration and [MLT⁻¹] momentum."
+    },
+    {
+      "id": "ppe-015",
+      "q": "A ball is thrown straight up. At its highest point, its velocity is:",
+      "options": [
+        "Zero",
+        "Maximum",
+        "Equal to g",
+        "Equal to its initial velocity"
+      ],
+      "answer": 0,
+      "explain": "At the top the ball stops for an instant, so its velocity is zero. Its acceleration is still g, downwards.",
+      "hook": "Velocity zero, acceleration not."
+    },
+    {
+      "id": "ppe-016",
+      "q": "The kinetic energy of a body of mass m moving with speed v is:",
+      "options": [
+        "½mv²",
+        "mv",
+        "mgh",
+        "mv²"
+      ],
+      "answer": 0,
+      "explain": "KE = ½mv². mv is momentum and mgh is gravitational potential energy."
+    },
+    {
+      "id": "ppe-017",
+      "q": "The momentum of a 2 kg body moving at 3 m/s is:",
+      "options": [
+        "6 kg·m/s",
+        "1.5 kg·m/s",
+        "9 kg·m/s",
+        "18 kg·m/s"
+      ],
+      "answer": 0,
+      "explain": "p = mv = 2 × 3 = 6 kg·m/s."
+    },
+    {
+      "id": "ppe-018",
+      "q": "The SI unit of capacitance is the:",
+      "options": [
+        "Farad",
+        "Henry",
+        "Tesla",
+        "Ohm"
+      ],
+      "answer": 0,
+      "explain": "Capacitance C = Q/V is measured in farads (coulombs per volt). The henry measures inductance and the tesla magnetic field."
+    },
+    {
+      "id": "ppe-019",
+      "q": "The SI unit of magnetic flux is the:",
+      "options": [
+        "Weber",
+        "Tesla",
+        "Henry",
+        "Gauss"
+      ],
+      "answer": 0,
+      "explain": "Magnetic flux is measured in webers (1 Wb = 1 T·m²). The tesla measures flux density, and the gauss is a non-SI unit of it."
+    },
+    {
+      "id": "ppe-020",
+      "q": "Two 6 Ω resistors connected in parallel have a combined resistance of:",
+      "options": [
+        "3 Ω",
+        "12 Ω",
+        "6 Ω",
+        "1.5 Ω"
+      ],
+      "answer": 0,
+      "explain": "1/R = 1/6 + 1/6 = 1/3, so R = 3 Ω. Equal resistors in parallel give R ÷ n."
+    },
+    {
+      "id": "ppe-021",
+      "q": "The time period of a simple pendulum depends on its:",
+      "options": [
+        "Length and g",
+        "Mass of the bob",
+        "Its amplitude, for small swings",
+        "Colour of the bob"
+      ],
+      "answer": 0,
+      "explain": "For small swings T = 2π√(L/g). It doesn't depend on the mass of the bob."
+    },
+    {
+      "id": "ppe-022",
+      "q": "The SI unit of the power of a lens is the:",
+      "options": [
+        "Dioptre",
+        "Watt",
+        "Lux",
+        "Candela"
+      ],
+      "answer": 0,
+      "explain": "Power P = 1/f with f in metres, measured in dioptres (D)."
+    },
+    {
+      "id": "ppe-023",
+      "q": "The pH of a 0.01 mol/dm³ solution of HCl is:",
+      "options": [
+        "2",
+        "1",
+        "0.01",
+        "12"
+      ],
+      "answer": 0,
+      "explain": "HCl is a strong acid, so [H⁺] = 0.01 = 10⁻² and pH = −log[H⁺] = 2."
+    },
+    {
+      "id": "ppe-024",
+      "q": "The number of moles in 36 g of water is:",
+      "options": [
+        "2",
+        "1",
+        "18",
+        "0.5"
+      ],
+      "answer": 0,
+      "explain": "The molar mass of H₂O is 18 g/mol, and 36 ÷ 18 = 2 mol."
+    },
+    {
+      "id": "ppe-025",
+      "q": "The molecular formula of benzene is:",
+      "options": [
+        "C₆H₆",
+        "C₆H₁₂",
+        "C₆H₁₄",
+        "C₂H₆"
+      ],
+      "answer": 0,
+      "explain": "Benzene is a planar ring of six carbons with delocalised pi electrons. C₆H₁₂ is cyclohexane."
+    },
+    {
+      "id": "ppe-026",
+      "q": "A catalyst speeds up a reaction by:",
+      "options": [
+        "Lowering its activation energy",
+        "Raising the temperature",
+        "Changing the equilibrium constant",
+        "Increasing the enthalpy change"
+      ],
+      "answer": 0,
+      "explain": "A catalyst offers a pathway with lower activation energy. It doesn't change ΔH or the position of equilibrium."
+    },
+    {
+      "id": "ppe-027",
+      "q": "Among HF, HCl, HBr and HI, the strongest acid in water is:",
+      "options": [
+        "HI",
+        "HF",
+        "HCl",
+        "HBr"
+      ],
+      "answer": 0,
+      "explain": "The H–I bond is the longest and weakest, so HI gives up H⁺ most easily. HF is weak because its H–F bond is very strong."
+    },
+    {
+      "id": "ppe-028",
+      "q": "Among these noble gases, the one with the highest boiling point is:",
+      "options": [
+        "Xenon",
+        "Helium",
+        "Neon",
+        "Argon"
+      ],
+      "answer": 0,
+      "explain": "Boiling points rise down the group as atoms get larger and London forces stronger. Helium has the lowest of any element."
+    }
+  ]
+}

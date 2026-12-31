@@ -1,0 +1,379 @@
+{
+  "id": "pp-civil",
+  "title": "Past-Paper Style",
+  "icon": "📜",
+  "color": "#e0b973",
+  "reviewed": "2026-12-31",
+  "style": "past-paper",
+  "questions": [
+    {
+      "id": "ppc-001",
+      "q": "The Objectives Resolution was passed by the Constituent Assembly of Pakistan in:",
+      "options": [
+        "March 1949",
+        "August 1947",
+        "March 1956",
+        "April 1973"
+      ],
+      "answer": 0,
+      "explain": "Moved by Liaquat Ali Khan and passed on 12 March 1949, it set out the principles for future constitutions. It became a substantive part of the constitution through Article 2A in 1985.",
+      "hook": "Objectives first (1949), then the first constitution (1956)."
+    },
+    {
+      "id": "ppc-002",
+      "q": "Pakistan's 1962 Constitution, with a presidential system, was introduced by:",
+      "options": [
+        "Ayub Khan",
+        "Iskander Mirza",
+        "Yahya Khan",
+        "Zulfikar Ali Bhutto"
+      ],
+      "answer": 0,
+      "explain": "Ayub Khan promulgated it on 1 March 1962, and it came into force on 8 June 1962. It was abrogated when Yahya Khan imposed martial law in 1969."
+    },
+    {
+      "id": "ppc-003",
+      "q": "The 18th Constitutional Amendment (2010) is best known for:",
+      "options": [
+        "Devolving powers to the provinces and abolishing the Concurrent List",
+        "Creating the Federal Shariat Court",
+        "Introducing a presidential system",
+        "Making Urdu the only official language"
+      ],
+      "answer": 0,
+      "explain": "The 18th Amendment, passed in April 2010, removed the Concurrent Legislative List, moved many subjects to the provinces, and renamed NWFP as Khyber Pakhtunkhwa.",
+      "hook": "Eighteenth: powers went home to the provinces."
+    },
+    {
+      "id": "ppc-004",
+      "q": "The proposed Kalabagh Dam site is on the river:",
+      "options": [
+        "Indus",
+        "Jhelum",
+        "Chenab",
+        "Kabul"
+      ],
+      "answer": 0,
+      "explain": "The site is on the Indus in Mianwali district, Punjab. The project has stalled for decades over objections from Sindh and Khyber Pakhtunkhwa."
+    },
+    {
+      "id": "ppc-005",
+      "q": "Under the Indus Waters Treaty, Pakistan received the waters of the western rivers:",
+      "options": [
+        "Indus, Jhelum and Chenab",
+        "Ravi, Beas and Sutlej",
+        "Indus, Ravi and Sutlej",
+        "Jhelum, Beas and Chenab"
+      ],
+      "answer": 0,
+      "explain": "The three western rivers (Indus, Jhelum, Chenab) went to Pakistan and the three eastern rivers (Ravi, Beas, Sutlej) to India.",
+      "hook": "West to Pakistan: I-J-C. East to India: R-B-S."
+    },
+    {
+      "id": "ppc-006",
+      "q": "The Tashkent Declaration of January 1966 ended the war of:",
+      "options": [
+        "1965",
+        "1948",
+        "1971",
+        "1999"
+      ],
+      "answer": 0,
+      "explain": "Ayub Khan and Lal Bahadur Shastri signed it in Tashkent with Soviet mediation, after the September 1965 war."
+    },
+    {
+      "id": "ppc-007",
+      "q": "The President of Pakistan is elected by:",
+      "options": [
+        "An electoral college of both houses of Parliament and the four provincial assemblies",
+        "The National Assembly alone",
+        "The Senate alone",
+        "A direct vote of the people"
+      ],
+      "answer": 0,
+      "explain": "Under Article 41 and the Second Schedule, members of the Senate, the National Assembly and the provincial assemblies vote. Each provincial assembly's votes are weighted equally to Balochistan's."
+    },
+    {
+      "id": "ppc-008",
+      "q": "The Council of Common Interests (CCI) is chaired by the:",
+      "options": [
+        "Prime Minister",
+        "President",
+        "Chief Justice of Pakistan",
+        "Chairman of the Senate"
+      ],
+      "answer": 0,
+      "explain": "Article 153 makes the Prime Minister the chairman. Its members are the four provincial chief ministers and three federal members nominated by the PM."
+    },
+    {
+      "id": "ppc-009",
+      "q": "The National Finance Commission (NFC) Award decides the:",
+      "options": [
+        "Sharing of federal tax revenue between the federation and the provinces",
+        "Annual federal budget",
+        "Exchange rate of the rupee",
+        "Salaries of civil servants"
+      ],
+      "answer": 0,
+      "explain": "Under Article 160, the NFC recommends how the divisible pool of taxes is split vertically (federation and provinces) and horizontally (among provinces)."
+    },
+    {
+      "id": "ppc-010",
+      "q": "The Simla Agreement between Pakistan and India was signed in:",
+      "options": [
+        "1972",
+        "1966",
+        "1974",
+        "1999"
+      ],
+      "answer": 0,
+      "explain": "Zulfikar Ali Bhutto and Indira Gandhi signed it in July 1972 after the 1971 war. It turned the ceasefire line in Kashmir into the Line of Control."
+    },
+    {
+      "id": "ppc-011",
+      "q": "The first revelation came to the Prophet Muhammad (PBUH) in the Cave of:",
+      "options": [
+        "Hira",
+        "Thawr",
+        "Uhud",
+        "Quba"
+      ],
+      "answer": 0,
+      "explain": "The first verses of Surah Al-Alaq were revealed in the Cave of Hira on Jabal al-Nur near Makkah in 610 CE. Thawr is where he sheltered during the Hijrah.",
+      "hook": "Hira: first revelation. Thawr: Hijrah hideout."
+    },
+    {
+      "id": "ppc-012",
+      "q": "The first migration of Muslims to Abyssinia (Habsha) took place in about:",
+      "options": [
+        "615 CE, the 5th year of Prophethood",
+        "622 CE, the year of the Hijrah",
+        "610 CE, the year of the first revelation",
+        "630 CE, the year Makkah was conquered"
+      ],
+      "answer": 0,
+      "explain": "Facing persecution in Makkah, a group of Muslims went to the Christian king Najashi (Negus) of Abyssinia around 615 CE, who gave them protection."
+    },
+    {
+      "id": "ppc-013",
+      "q": "Surah Al-Fath (The Victory) was revealed in connection with the:",
+      "options": [
+        "Treaty of Hudaybiyyah",
+        "Battle of Badr",
+        "Conquest of Makkah",
+        "Battle of Tabuk"
+      ],
+      "answer": 0,
+      "explain": "It was revealed on the way back from Hudaybiyyah (6 AH). It calls the treaty a clear victory, even though many companions first saw its terms as a setback."
+    },
+    {
+      "id": "ppc-014",
+      "q": "The nisab of gold for Zakat is commonly given as:",
+      "options": [
+        "7.5 tola (about 87.5 grams)",
+        "52.5 tola",
+        "3 tola",
+        "20 tola"
+      ],
+      "answer": 0,
+      "explain": "The nisab is 20 mithqal of gold, usually given as 7.5 tola or about 87.48 g. 52.5 tola is the nisab for silver.",
+      "hook": "7.5 gold, 52.5 silver."
+    },
+    {
+      "id": "ppc-015",
+      "q": "The Charter of Madinah (Misaq-e-Madina) was concluded soon after the Hijrah, in:",
+      "options": [
+        "622 CE",
+        "610 CE",
+        "630 CE",
+        "632 CE"
+      ],
+      "answer": 0,
+      "explain": "Soon after arriving in Madinah in 622 CE (1 AH), the Prophet (PBUH) agreed a charter with its Muslim, Jewish and other tribes. It set out mutual rights and a common defence."
+    },
+    {
+      "id": "ppc-016",
+      "q": "The SI unit of power is the:",
+      "options": [
+        "Watt",
+        "Joule",
+        "Newton",
+        "Pascal"
+      ],
+      "answer": 0,
+      "explain": "Power is energy per unit time: 1 watt = 1 joule per second. The joule measures energy, the newton force, the pascal pressure."
+    },
+    {
+      "id": "ppc-017",
+      "q": "A light-year is a unit of:",
+      "options": [
+        "Distance",
+        "Time",
+        "Speed",
+        "Brightness"
+      ],
+      "answer": 0,
+      "explain": "It is the distance light travels in one year in a vacuum, about 9.46 trillion km.",
+      "hook": "The name says \"year\" but it measures distance."
+    },
+    {
+      "id": "ppc-018",
+      "q": "Scurvy is caused by a deficiency of:",
+      "options": [
+        "Vitamin C",
+        "Vitamin D",
+        "Vitamin A",
+        "Vitamin K"
+      ],
+      "answer": 0,
+      "explain": "Vitamin C (ascorbic acid) is needed to make collagen. Without it gums bleed and wounds heal poorly. Vitamin D deficiency causes rickets."
+    },
+    {
+      "id": "ppc-019",
+      "q": "The gas that contributes most to the human-caused greenhouse effect is:",
+      "options": [
+        "Carbon dioxide",
+        "Oxygen",
+        "Nitrogen",
+        "Argon"
+      ],
+      "answer": 0,
+      "explain": "Carbon dioxide from burning fossil fuels and deforestation is the largest contributor to human-caused warming. Methane is second."
+    },
+    {
+      "id": "ppc-020",
+      "q": "A shirt bought for Rs 800 is sold at a 25% loss. Its selling price is:",
+      "options": [
+        "Rs 600",
+        "Rs 640",
+        "Rs 575",
+        "Rs 1,000"
+      ],
+      "answer": 0,
+      "explain": "25% of 800 is 200, so the selling price is 800 − 200 = Rs 600."
+    },
+    {
+      "id": "ppc-021",
+      "q": "A 200 m long train running at 72 km/h passes a pole in:",
+      "options": [
+        "10 seconds",
+        "20 seconds",
+        "7.2 seconds",
+        "14 seconds"
+      ],
+      "answer": 0,
+      "explain": "72 km/h = 72 × 1000 ÷ 3600 = 20 m/s. To pass a pole the train covers its own length: 200 ÷ 20 = 10 s.",
+      "hook": "km/h to m/s: multiply by 5/18."
+    },
+    {
+      "id": "ppc-022",
+      "q": "The average of the first ten natural numbers is:",
+      "options": [
+        "5.5",
+        "5",
+        "10",
+        "55"
+      ],
+      "answer": 0,
+      "explain": "1 + 2 + … + 10 = 55, and 55 ÷ 10 = 5.5."
+    },
+    {
+      "id": "ppc-023",
+      "q": "Choose the word closest in meaning to EPHEMERAL:",
+      "options": [
+        "Short-lived",
+        "Eternal",
+        "Heavenly",
+        "Essential"
+      ],
+      "answer": 0,
+      "explain": "Ephemeral means lasting a very short time, like a mayfly. \"Ethereal\" (heavenly, delicate) is the common confusion."
+    },
+    {
+      "id": "ppc-024",
+      "q": "Choose the word opposite in meaning to BENEVOLENT:",
+      "options": [
+        "Malevolent",
+        "Generous",
+        "Charitable",
+        "Kind"
+      ],
+      "answer": 0,
+      "explain": "Benevolent (bene = good) means wishing good; malevolent (male = bad) means wishing harm.",
+      "hook": "bene- good, male- bad."
+    },
+    {
+      "id": "ppc-025",
+      "q": "\"To bury the hatchet\" means to:",
+      "options": [
+        "Make peace",
+        "Hide a secret",
+        "Start a fight",
+        "Give up a job"
+      ],
+      "answer": 0,
+      "explain": "The idiom means to end a quarrel and become friendly again."
+    },
+    {
+      "id": "ppc-026",
+      "q": "Fill in the blank: \"He is senior ___ me by two years.\"",
+      "options": [
+        "to",
+        "than",
+        "from",
+        "over"
+      ],
+      "answer": 0,
+      "explain": "Latin comparatives such as senior, junior, superior, inferior and prior take \"to\", not \"than\".",
+      "hook": "Senior, junior, superior, prior: always \"to\"."
+    },
+    {
+      "id": "ppc-027",
+      "q": "The Economic Cooperation Organization (ECO) was set up in 1985 by:",
+      "options": [
+        "Pakistan, Iran and Turkey",
+        "Pakistan, China and Afghanistan",
+        "Pakistan, Saudi Arabia and the UAE",
+        "Pakistan, India and Bangladesh"
+      ],
+      "answer": 0,
+      "explain": "ECO grew out of the Regional Cooperation for Development (RCD, 1964) of the same three countries. It expanded to ten members in 1992."
+    },
+    {
+      "id": "ppc-028",
+      "q": "Dr Abdus Salam received the Nobel Prize in Physics in:",
+      "options": [
+        "1979",
+        "1969",
+        "1989",
+        "1999"
+      ],
+      "answer": 0,
+      "explain": "He shared the 1979 prize with Sheldon Glashow and Steven Weinberg for the theory unifying the weak and electromagnetic forces."
+    },
+    {
+      "id": "ppc-029",
+      "q": "The Secretariat of the Shanghai Cooperation Organisation (SCO) is in:",
+      "options": [
+        "Beijing",
+        "Shanghai",
+        "Moscow",
+        "Tashkent"
+      ],
+      "answer": 0,
+      "explain": "Despite the name, the SCO Secretariat is in Beijing. Its Regional Anti-Terrorist Structure (RATS) is based in Tashkent. Pakistan joined as a full member in 2017."
+    },
+    {
+      "id": "ppc-030",
+      "q": "Which Article of the 1973 Constitution deals with high treason?",
+      "options": [
+        "Article 6",
+        "Article 25",
+        "Article 62",
+        "Article 184"
+      ],
+      "answer": 0,
+      "explain": "Article 6 makes abrogating or subverting the Constitution by force high treason. Article 25 is equality of citizens, and Article 62 covers qualifications of members of Parliament."
+    }
+  ]
+}

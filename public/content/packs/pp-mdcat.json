@@ -1,0 +1,378 @@
+{
+  "id": "pp-mdcat",
+  "title": "Past-Paper Style",
+  "icon": "📜",
+  "color": "#e0b973",
+  "reviewed": "2026-12-31",
+  "style": "past-paper",
+  "questions": [
+    {
+      "id": "ppm-001",
+      "q": "Apart from the nucleus, the animal cell organelle that has its own DNA is the:",
+      "options": [
+        "Mitochondrion",
+        "Golgi apparatus",
+        "Lysosome",
+        "Ribosome"
+      ],
+      "answer": 0,
+      "explain": "Mitochondria carry their own circular DNA and ribosomes, evidence for their bacterial origin (endosymbiosis). In plants, chloroplasts do too."
+    },
+    {
+      "id": "ppm-002",
+      "q": "Digestion of starch begins in the mouth by the enzyme:",
+      "options": [
+        "Salivary amylase",
+        "Pepsin",
+        "Lipase",
+        "Trypsin"
+      ],
+      "answer": 0,
+      "explain": "Salivary amylase (ptyalin) breaks starch into maltose. Pepsin digests protein in the stomach; trypsin and lipase work in the small intestine."
+    },
+    {
+      "id": "ppm-003",
+      "q": "The universal donor blood group is:",
+      "options": [
+        "O negative",
+        "AB positive",
+        "A negative",
+        "B positive"
+      ],
+      "answer": 0,
+      "explain": "O negative red cells carry no A, B or Rh(D) antigens, so they can be given in emergencies to anyone. AB positive is the universal recipient.",
+      "hook": "O-neg gives to all; AB-pos takes from all."
+    },
+    {
+      "id": "ppm-004",
+      "q": "Bile is produced by the:",
+      "options": [
+        "Liver",
+        "Gall bladder",
+        "Pancreas",
+        "Stomach"
+      ],
+      "answer": 0,
+      "explain": "The liver makes bile and the gall bladder stores and concentrates it. Bile salts emulsify fats in the duodenum.",
+      "hook": "Liver makes, gall bladder stores."
+    },
+    {
+      "id": "ppm-005",
+      "q": "Haemoglobin contains the metal:",
+      "options": [
+        "Iron",
+        "Magnesium",
+        "Copper",
+        "Zinc"
+      ],
+      "answer": 0,
+      "explain": "Each haem group holds an iron (Fe²⁺) ion that binds oxygen. Chlorophyll has magnesium instead.",
+      "hook": "Haem has iron; chlorophyll has magnesium."
+    },
+    {
+      "id": "ppm-006",
+      "q": "In DNA, adenine pairs with:",
+      "options": [
+        "Thymine",
+        "Guanine",
+        "Cytosine",
+        "Uracil"
+      ],
+      "answer": 0,
+      "explain": "A pairs with T by two hydrogen bonds, and G with C by three. In RNA, uracil replaces thymine."
+    },
+    {
+      "id": "ppm-007",
+      "q": "Down syndrome is caused by an extra copy of chromosome:",
+      "options": [
+        "21",
+        "13",
+        "18",
+        "X"
+      ],
+      "answer": 0,
+      "explain": "Trisomy 21 gives 47 chromosomes. Trisomy 13 is Patau syndrome and trisomy 18 Edwards syndrome."
+    },
+    {
+      "id": "ppm-008",
+      "q": "The valve between the left atrium and the left ventricle is the:",
+      "options": [
+        "Bicuspid (mitral) valve",
+        "Tricuspid valve",
+        "Pulmonary valve",
+        "Aortic valve"
+      ],
+      "answer": 0,
+      "explain": "The bicuspid (mitral) valve has two cusps and guards the left side. The tricuspid valve is on the right side.",
+      "hook": "Left has two (bi-), right has three (tri-)."
+    },
+    {
+      "id": "ppm-009",
+      "q": "Which bone is NOT part of the axial skeleton?",
+      "options": [
+        "Humerus",
+        "Skull",
+        "Vertebrae",
+        "Ribs"
+      ],
+      "answer": 0,
+      "explain": "The axial skeleton is the skull, vertebral column, ribs and sternum. The humerus (upper arm) belongs to the appendicular skeleton."
+    },
+    {
+      "id": "ppm-010",
+      "q": "Crossing over between homologous chromosomes occurs during:",
+      "options": [
+        "Prophase I of meiosis",
+        "Metaphase of mitosis",
+        "Anaphase II of meiosis",
+        "Telophase I of meiosis"
+      ],
+      "answer": 0,
+      "explain": "In prophase I (pachytene), non-sister chromatids exchange segments at chiasmata, creating genetic variation."
+    },
+    {
+      "id": "ppm-011",
+      "q": "The pH of pure water at 25 °C is:",
+      "options": [
+        "7",
+        "0",
+        "1",
+        "14"
+      ],
+      "answer": 0,
+      "explain": "Pure water has [H⁺] = 10⁻⁷ mol/dm³ at 25 °C, so pH = 7 (neutral)."
+    },
+    {
+      "id": "ppm-012",
+      "q": "The mass of one mole of carbon-12 atoms is:",
+      "options": [
+        "12 g",
+        "1 g",
+        "6.022 g",
+        "24 g"
+      ],
+      "answer": 0,
+      "explain": "One mole (6.022 × 10²³ atoms) of carbon-12 has a mass of 12 g. The mole used to be defined this way; since 2019 it is defined by the Avogadro constant, and the 12 g still holds to within a tiny fraction."
+    },
+    {
+      "id": "ppm-013",
+      "q": "The hybridisation of carbon in methane (CH₄) is:",
+      "options": [
+        "sp³",
+        "sp²",
+        "sp",
+        "dsp²"
+      ],
+      "answer": 0,
+      "explain": "Carbon forms four equal sigma bonds arranged tetrahedrally (109.5°), which needs sp³ hybrid orbitals."
+    },
+    {
+      "id": "ppm-014",
+      "q": "The hybridisation of each carbon in ethyne (C₂H₂) is:",
+      "options": [
+        "sp",
+        "sp²",
+        "sp³",
+        "sp³d"
+      ],
+      "answer": 0,
+      "explain": "Each carbon forms one sigma bond to H and a triple bond (one sigma, two pi) to the other carbon. The molecule is linear (180°).",
+      "hook": "Single bonds sp³, double sp², triple sp."
+    },
+    {
+      "id": "ppm-015",
+      "q": "Which of these atoms has the largest atomic radius?",
+      "options": [
+        "Caesium",
+        "Lithium",
+        "Sodium",
+        "Potassium"
+      ],
+      "answer": 0,
+      "explain": "Atomic radius increases down a group as new electron shells are added. Caesium is lowest of these in Group 1."
+    },
+    {
+      "id": "ppm-016",
+      "q": "Isotopes of an element differ in their number of:",
+      "options": [
+        "Neutrons",
+        "Protons",
+        "Electrons",
+        "Atomic number"
+      ],
+      "answer": 0,
+      "explain": "Isotopes have the same number of protons (same atomic number) but different numbers of neutrons, and so different mass numbers."
+    },
+    {
+      "id": "ppm-017",
+      "q": "At constant temperature, the volume of a fixed mass of gas is inversely proportional to its pressure. This is:",
+      "options": [
+        "Boyle's law",
+        "Charles's law",
+        "Avogadro's law",
+        "Graham's law"
+      ],
+      "answer": 0,
+      "explain": "Boyle's law: PV = constant at fixed temperature. Charles's law links volume and temperature at fixed pressure."
+    },
+    {
+      "id": "ppm-018",
+      "q": "The functional group of alcohols is:",
+      "options": [
+        "–OH",
+        "–COOH",
+        "–CHO",
+        "–NH₂"
+      ],
+      "answer": 0,
+      "explain": "Alcohols have a hydroxyl group. –COOH is carboxylic acid, –CHO aldehyde and –NH₂ amine."
+    },
+    {
+      "id": "ppm-019",
+      "q": "The SI unit of force is the:",
+      "options": [
+        "Newton",
+        "Joule",
+        "Watt",
+        "Pascal"
+      ],
+      "answer": 0,
+      "explain": "1 newton is the force that gives 1 kg an acceleration of 1 m/s² (F = ma)."
+    },
+    {
+      "id": "ppm-020",
+      "q": "No work is done on a body when the force acting on it is:",
+      "options": [
+        "Perpendicular to its displacement",
+        "Parallel to its displacement",
+        "Very large",
+        "Constant"
+      ],
+      "answer": 0,
+      "explain": "W = Fd cos θ. At θ = 90°, cos θ = 0, so no work is done, like the string's pull on a stone whirled in a circle."
+    },
+    {
+      "id": "ppm-021",
+      "q": "Ohm's law is written as:",
+      "options": [
+        "V = IR",
+        "P = IV",
+        "Q = It",
+        "F = qE"
+      ],
+      "answer": 0,
+      "explain": "At constant temperature, the current through a conductor is proportional to the voltage across it, with resistance R as the constant."
+    },
+    {
+      "id": "ppm-022",
+      "q": "The speed of light in a vacuum is about:",
+      "options": [
+        "3 × 10⁸ m/s",
+        "3 × 10⁶ m/s",
+        "3 × 10⁵ m/s",
+        "340 m/s"
+      ],
+      "answer": 0,
+      "explain": "Light travels at about 3.0 × 10⁸ m/s (299,792 km/s). 340 m/s is roughly the speed of sound in air."
+    },
+    {
+      "id": "ppm-023",
+      "q": "A step-up transformer has:",
+      "options": [
+        "More turns in the secondary coil than the primary",
+        "Fewer turns in the secondary coil than the primary",
+        "Equal turns in both coils",
+        "No secondary coil"
+      ],
+      "answer": 0,
+      "explain": "Vs/Vp = Ns/Np. More secondary turns give a higher output voltage, and the current drops so power stays (nearly) the same."
+    },
+    {
+      "id": "ppm-024",
+      "q": "The SI unit of frequency is the:",
+      "options": [
+        "Hertz",
+        "Second",
+        "Metre",
+        "Weber"
+      ],
+      "answer": 0,
+      "explain": "1 hertz is one cycle per second."
+    },
+    {
+      "id": "ppm-025",
+      "q": "Choose the correctly spelled word:",
+      "options": [
+        "Accommodate",
+        "Acommodate",
+        "Accomodate",
+        "Acomodate"
+      ],
+      "answer": 0,
+      "explain": "Accommodate has a double c and a double m, one of the most often misspelled words in English.",
+      "hook": "It accommodates two Cs and two Ms."
+    },
+    {
+      "id": "ppm-026",
+      "q": "Choose the correct verb: \"Neither the teacher nor the students ___ present.\"",
+      "options": [
+        "were",
+        "was",
+        "is",
+        "has been"
+      ],
+      "answer": 0,
+      "explain": "With neither…nor, the verb agrees with the nearer subject. \"Students\" is plural, so \"were\"."
+    },
+    {
+      "id": "ppm-027",
+      "q": "All doctors are graduates. Some graduates are athletes. Which statement MUST be true?",
+      "options": [
+        "None of the given statements must be true",
+        "Some doctors are athletes",
+        "All athletes are graduates",
+        "No doctor is an athlete"
+      ],
+      "answer": 0,
+      "explain": "The athletes who are graduates may or may not include doctors, so neither \"some doctors are athletes\" nor \"no doctor is an athlete\" follows. Nothing is said about all athletes.",
+      "hook": "Draw the circles: the overlap isn't guaranteed."
+    },
+    {
+      "id": "ppm-028",
+      "q": "Find the next number: 3, 9, 27, 81, ?",
+      "options": [
+        "243",
+        "162",
+        "108",
+        "324"
+      ],
+      "answer": 0,
+      "explain": "Each term is three times the one before: 81 × 3 = 243."
+    },
+    {
+      "id": "ppm-029",
+      "q": "The hormone that lowers blood glucose is:",
+      "options": [
+        "Insulin",
+        "Glucagon",
+        "Adrenaline",
+        "Thyroxine"
+      ],
+      "answer": 0,
+      "explain": "Insulin from the beta cells of the pancreatic islets helps cells take up glucose. Glucagon from alpha cells raises it.",
+      "hook": "Insulin puts sugar IN cells."
+    },
+    {
+      "id": "ppm-030",
+      "q": "Acceleration due to gravity near the Earth's surface is about:",
+      "options": [
+        "9.8 m/s²",
+        "8.9 m/s²",
+        "1.6 m/s²",
+        "98 m/s²"
+      ],
+      "answer": 0,
+      "explain": "g ≈ 9.8 m/s² at the surface. On the Moon it is about 1.6 m/s²."
+    }
+  ]
+}

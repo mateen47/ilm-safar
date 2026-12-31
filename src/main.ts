@@ -3,6 +3,7 @@ import { Runner, NORMAL_MODE, type RunStats, type RunMode } from './game/runner'
 import { loadContent, getSource, setSource, type LoadedContent } from './content/loader';
 import type { ExamDef, Pack, Question } from './content/types';
 import { STUDY, matchUp, tugOfWar, climbK2, stopArcade, type StudyKind, type GameResult, type Answered as ArcadeAnswered } from './games/arcade';
+import { mockPaper, playMockHero } from './games/mock';
 import { Capacitor } from '@capacitor/core';
 import { App as NativeApp } from '@capacitor/app';
 import {
@@ -234,26 +235,70 @@ function home() {
   $('#settings').addEventListener('click', settings);
 }
 
+/** Best line for a game card on the exam screen: the best of any of its variants. */
+function gameBest(k: StudyKind | 'run', examId: string): string {
+  const b = (key: string) => profile.best[bestKey(key, examId)] ?? 0;
+  if (k === 'run') { const n = Math.max(0, ...(Object.keys(VARIANTS) as string[]).map(b)); return n ? `Best ${n}` : ''; }
+  if (k === 'ladder') { const n = Math.max(b('ladder'), b('ladder-alpine'), b('ladder-speed')); return n ? `Best ${n.toLocaleString('en-US')} m` : ''; }
+  if (k === 'tug') { const n = b('tug-hard'); return n ? `Beat Hard ${n}×` : ''; }
+  if (k === 'mock') { const n = Math.max(b('mock-full'), b('mock-half'), b('mock-pp')); return n ? `Best ${n}%` : ''; }
+  const n = b('match'); return n ? `Best ${n}` : '';
+}
+
+const RUN_CARD = { title: 'Run', icon: '🏃', color: '#38e1ff', blurb: 'Steer through answer gates in 3D. Sprint, Blitz, Survival, Fact or Fake, Boss Battle and more.' };
+
 function examScreen() {
   const e = exam!;
   runner.stop();
   runner.setAccent('#38e1ff');
   const packs = packsOf(e);
   const all = packs.flatMap((p) => p.questions);
-  const due = dueCount(profile, all);
+  const total = all.length;
+  const pct = total ? packs.reduce((n, p) => n + mastery(profile, p) * p.questions.length, 0) / total : 0;
   const dailyDone = profile.lastDaily === today();
+  const games: [StudyKind | 'run', { title: string; icon: string; color: string; blurb: string }][] =
+    [['run', RUN_CARD], ...(['mock', 'match', 'tug', 'ladder'] as StudyKind[]).map((k) => [k, STUDY[k]] as [StudyKind, typeof STUDY[StudyKind]])];
   show(`${header()}
     <main class="exam-screen">
       <button class="back" id="back">← Exams</button>
-      <h1>${esc(e.title)}</h1>
+      <div class="ex-head"><h1>${esc(e.title)}</h1>${ring(pct, '#38e1ff')}</div>
       <div class="modes">
         <button class="mode daily" id="daily" ${dailyDone ? 'disabled' : ''}>
           <b>Daily Gauntlet</b><span>${dailyDone ? 'Done for today. Come back tomorrow.' : `10 mixed questions, same for everyone today. Keeps your streak${apiEnabled ? ' and ranks you against everyone' : ''}.`}</span></button>
-        <button class="mode" id="mixed"><b>Mixed Sprint</b><span>All subjects, weakest first.</span></button>
-        <button class="mode" id="revise" ${due ? '' : 'disabled'}><b>Revision Run${due ? ` · ${due}` : ''}</b><span>${due ? 'Questions due for review.' : 'Nothing due. Play more to fill this.'}</span></button>
       </div>
-      <div class="h2row"><h2>Game modes</h2>${apiEnabled ? '<button class="lb-btn" id="boards">🏆 Leaderboards</button>' : ''}</div>
+      <div class="h2row"><h2>Games</h2>${apiEnabled ? '<button class="lb-btn" id="boards">🏆 Leaderboards</button>' : ''}</div>
+      <div class="games">
+        ${games.map(([k, g]) => {
+          const best = gameBest(k, e.id);
+          return `<button class="game" data-game="${k}" style="--c:${g.color}">
+            <i>${g.icon}</i><b>${g.title}</b><span>${g.blurb}</span>${best ? `<em>${best}</em>` : ''}<u>›</u></button>`;
+        }).join('')}
+      </div>
+    </main>`, 'menu');
+  $('#back').addEventListener('click', home);
+  $('#settings').addEventListener('click', settings);
+  document.getElementById('boards')?.addEventListener('click', () => leaderboard('daily', 'day', examScreen));
+  $('#daily').addEventListener('click', () =>
+    startRun({ title: 'Daily Gauntlet', color: '#ff7a59', pool: all, fixed: pickDaily(all, today(), RUN_LEN), daily: true }));
+  ui.querySelectorAll<HTMLButtonElement>('[data-game]').forEach((b) =>
+    b.addEventListener('click', () => (b.dataset.game === 'run' ? runScreen() : startStudy(b.dataset.game as StudyKind))));
+}
+
+/** The 3D Run's variants, then its subjects. */
+function runScreen() {
+  const e = exam!;
+  runner.stop();
+  runner.setAccent('#38e1ff');
+  const packs = packsOf(e);
+  const all = packs.flatMap((p) => p.questions);
+  const due = dueCount(profile, all);
+  show(`${header()}
+    <main class="exam-screen">
+      <button class="back" id="back">← ${esc(e.title)}</button>
+      <h1>🏃 Run <small class="h-sub">${esc(e.title)}</small></h1>
       <div class="modes variants">
+        <button class="mode variant" id="mixed" style="--c:#b388ff"><b><i>🌀</i> Mixed Sprint</b><span>All subjects, weakest first. Miss, and time freezes to show you why.</span></button>
+        <button class="mode variant" id="revise" style="--c:#ffd166" ${due ? '' : 'disabled'}><b><i>🔁</i> Revision Run${due ? ` · ${due}` : ''}</b><span>${due ? 'Questions due for review.' : 'Nothing due. Play more to fill this.'}</span></button>
         ${(Object.keys(VARIANTS) as (keyof typeof VARIANTS)[]).map((k) => {
           const v = VARIANTS[k];
           const best = profile.best[bestKey(k, e.id)];
@@ -261,17 +306,7 @@ function examScreen() {
             <b><i>${v.icon}</i> ${v.title}</b><span>${v.blurb}</span>${best ? `<em>Best ${best}</em>` : ''}</button>`;
         }).join('')}
       </div>
-      <h2>Study games</h2>
-      <div class="modes variants study">
-        ${(Object.keys(STUDY) as StudyKind[]).map((k) => {
-          const v = STUDY[k];
-          const b = k === 'tug' ? profile.best[bestKey('tug-hard', e.id)] : profile.best[bestKey(k, e.id)];
-          const label = !b ? '' : k === 'ladder' ? `Best ${b.toLocaleString('en-US')} m` : k === 'tug' ? `Beat Hard ${b}×` : `Best ${b}`;
-          return `<button class="mode variant" data-study="${k}" style="--c:${v.color}">
-            <b><i>${v.icon}</i> ${v.title}</b><span>${v.blurb}</span>${label ? `<em>${label}</em>` : ''}</button>`;
-        }).join('')}
-      </div>
-      <h2>Subjects</h2>
+      <h2>By subject</h2>
       <div class="planets">
         ${packs.map((p) => `
           <button class="planet" data-pack="${p.id}" style="--c:${p.color}">
@@ -282,29 +317,27 @@ function examScreen() {
           </button>`).join('')}
       </div>
     </main>`, 'menu');
-  $('#back').addEventListener('click', home);
+  $('#back').addEventListener('click', examScreen);
   $('#settings').addEventListener('click', settings);
-  document.getElementById('boards')?.addEventListener('click', () => leaderboard('daily', 'day', examScreen));
   $('#mixed').addEventListener('click', () => startRun({ title: `${e.title} · Mixed Sprint`, color: '#b388ff', pool: all }));
   $('#revise').addEventListener('click', () => {
     const now = Date.now();
     startRun({ title: 'Revision Run', color: '#ffd166', pool: all.filter((q) => profile.cards[q.id] && profile.cards[q.id].due <= now) });
   });
-  $('#daily').addEventListener('click', () =>
-    startRun({ title: 'Daily Gauntlet', color: '#ff7a59', pool: all, fixed: pickDaily(all, today(), RUN_LEN), daily: true }));
   ui.querySelectorAll<HTMLButtonElement>('[data-kind]').forEach((b) => {
     const kind = b.dataset.kind as keyof typeof VARIANTS;
     const v = VARIANTS[kind];
     b.addEventListener('click', () => startRun({ title: `${e.title} · ${v.title}`, color: v.color, pool: all, kind }));
   });
-  ui.querySelectorAll<HTMLButtonElement>('[data-study]').forEach((b) =>
-    b.addEventListener('click', () => startStudy(b.dataset.study as StudyKind)));
   ui.querySelectorAll<HTMLButtonElement>('[data-pack]').forEach((b) =>
     b.addEventListener('click', () => {
       const p = content.packs.get(b.dataset.pack!)!;
       startRun({ title: p.title, color: p.color, pool: p.questions });
     }));
 }
+
+/** Where a run goes back to: the Daily Gauntlet lives on the exam screen, everything else on the Run screen. */
+const afterRun = () => (!exam ? home() : run?.daily ? examScreen() : runScreen());
 
 // ---------------- run ----------------
 function shuffleOptions(q: Question): Question {
@@ -354,7 +387,7 @@ function startRun(o: { title: string; color: string; pool: Question[]; fixed?: Q
       <div class="insight hidden" id="insight"></div>
     </div>`, 'playing');
 
-  $('#quit').addEventListener('click', () => { runner.stop(); exam ? examScreen() : home(); });
+  $('#quit').addEventListener('click', () => { runner.stop(); afterRun(); });
   const fb = $('#focusBtn');
   const on = (e: Event) => { e.preventDefault(); runner.setFocus(true); };
   const off = () => runner.setFocus(false);
@@ -480,7 +513,7 @@ function startStudy(kind: StudyKind) {
   runner.setAccent(s.color);
   stats = {};
   const ctx = {
-    pool, title: e.title, color: s.color,
+    exam: e.id, pool, title: e.title, color: s.color,
     render(html: string) { ui.className = 'menu arcade-on'; ui.innerHTML = html; ui.scrollTop = 0; return ui; },
     quit: () => examScreen(),
     answer(q: Question, correct: boolean) { record(profile, q.id, correct); queueAnswer(q.id, correct); saveProfile(profile); },
@@ -492,6 +525,7 @@ function startStudy(kind: StudyKind) {
   };
   if (kind === 'match') matchUp(ctx);
   else if (kind === 'tug') tugOfWar(ctx);
+  else if (kind === 'mock') mockPaper(ctx);
   else void climbK2(ctx);
 }
 
@@ -516,6 +550,7 @@ function studyResults(r: GameResult) {
         <div class="res-icon">${s.icon}</div>
         <h1>${esc(r.headline)}</h1>
         <div class="res-sub">${esc(exam?.title ?? '')} · ${esc(s.title)}</div>
+        ${r.hero ?? ''}
         <div class="res-stats">
           ${r.stats.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}
         </div>
@@ -524,13 +559,14 @@ function studyResults(r: GameResult) {
         ${newRank !== prevRank ? `<div class="promo">Promoted to <b>${esc(newRank)}</b></div>` : ''}
         <div class="res-actions">
           <button class="primary" id="again">Play again</button>
-          <button id="menu">Back to subjects</button>
+          <button id="menu">Back</button>
         </div>
       </div>
       ${r.answered.length ? `<h2>Review</h2><div class="review">${reviewHtml(r.answered)}</div>` : ''}
     </main>`, 'menu');
   $('#again').addEventListener('click', r.again);
-  $('#menu').addEventListener('click', () => (exam ? examScreen() : home()));
+  $('#menu').addEventListener('click', () => (exam ? startStudy(r.kind) : home()));
+  if (r.hero) playMockHero(ui);
 }
 
 function results(st: RunStats, cleared: boolean) {
@@ -572,7 +608,7 @@ function results(st: RunStats, cleared: boolean) {
         ${r.daily ? `<div class="promo">🔥 Streak: ${profile.streak} day${profile.streak === 1 ? '' : 's'}</div>` : ''}
         <div class="res-actions">
           ${r.daily ? '' : '<button class="primary" id="again">Run again</button>'}
-          <button id="menu">Back to subjects</button>
+          <button id="menu">Back</button>
         </div>
       </div>
       <h2>Review</h2>
@@ -583,7 +619,7 @@ function results(st: RunStats, cleared: boolean) {
   document.getElementById('again')?.addEventListener('click', r.again);
   if (apiEnabled && r.daily) resultsBoard('daily', st, r.day);
   else if (apiEnabled && r.kind !== 'normal' && st.score > 0) resultsBoard(r.kind, st);
-  $('#menu').addEventListener('click', () => (exam ? examScreen() : home()));
+  $('#menu').addEventListener('click', afterRun);
 }
 
 // ---------------- leaderboards ----------------

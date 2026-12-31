@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 10,
   "updated": "2026-12-31",
   "exams": [
     {
@@ -8,6 +8,7 @@
       "subtitle": "Provincial Management Service (PPSC, SPSC, KPPSC, BPSC): compulsory subjects",
       "status": "live",
       "packs": [
+        "pp-civil",
         "pak-affairs",
         "current-affairs",
         "whos-who",
@@ -22,6 +23,7 @@
       "subtitle": "FPSC Central Superior Services: compulsory papers",
       "status": "live",
       "packs": [
+        "pp-civil",
         "pak-affairs",
         "current-affairs",
         "whos-who",
@@ -36,6 +38,7 @@
       "subtitle": "PMDC medical & dental entry test: Biology, Chemistry, Physics, English, Logical Reasoning",
       "status": "live",
       "packs": [
+        "pp-mdcat",
         "mdcat-biology",
         "mdcat-chemistry",
         "mdcat-physics",
@@ -49,6 +52,7 @@
       "subtitle": "UET Engineering College Admission Test: Maths, Physics, Chemistry, English",
       "status": "live",
       "packs": [
+        "pp-ecat",
         "ecat-maths",
         "ecat-physics",
         "ecat-chemistry",
@@ -61,6 +65,7 @@
       "subtitle": "One-paper general knowledge MCQ tests for government jobs (Naib Tehsildar, Sub-Inspector, Assistant, Lecturer…)",
       "status": "live",
       "packs": [
+        "pp-jobs",
         "gk-world",
         "pak-affairs",
         "current-affairs",
@@ -159,6 +164,22 @@
       "id": "urdu",
       "file": "packs/urdu.json",
       "version": 1
+    },
+    {
+      "id": "pp-civil",
+      "file": "packs/pp-civil.json"
+    },
+    {
+      "id": "pp-jobs",
+      "file": "packs/pp-jobs.json"
+    },
+    {
+      "id": "pp-mdcat",
+      "file": "packs/pp-mdcat.json"
+    },
+    {
+      "id": "pp-ecat",
+      "file": "packs/pp-ecat.json"
     }
   ]
 }

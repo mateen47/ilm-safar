@@ -1,0 +1,372 @@
+{
+  "id": "pp-jobs",
+  "title": "Past-Paper Style",
+  "icon": "📜",
+  "color": "#e0b973",
+  "reviewed": "2026-12-31",
+  "style": "past-paper",
+  "questions": [
+    {
+      "id": "ppj-001",
+      "q": "The national flower of Pakistan is:",
+      "options": [
+        "Jasmine",
+        "Rose",
+        "Tulip",
+        "Lotus"
+      ],
+      "answer": 0,
+      "explain": "Jasmine (Chambeli) is the national flower. The national tree is the deodar."
+    },
+    {
+      "id": "ppj-002",
+      "q": "The national animal of Pakistan is the:",
+      "options": [
+        "Markhor",
+        "Snow leopard",
+        "Lion",
+        "Indus river dolphin"
+      ],
+      "answer": 0,
+      "explain": "The markhor, a wild goat of the northern mountains, is the national animal."
+    },
+    {
+      "id": "ppj-003",
+      "q": "The national bird of Pakistan is the:",
+      "options": [
+        "Chukar partridge",
+        "Shaheen falcon",
+        "Peacock",
+        "Houbara bustard"
+      ],
+      "answer": 0,
+      "explain": "The chukar partridge is the national bird. The shaheen is often used as a symbol but isn't the official national bird."
+    },
+    {
+      "id": "ppj-004",
+      "q": "The lyrics of Pakistan's national anthem were written by:",
+      "options": [
+        "Hafeez Jalandhari",
+        "Allama Iqbal",
+        "Faiz Ahmed Faiz",
+        "Josh Malihabadi"
+      ],
+      "answer": 0,
+      "explain": "Hafeez Jalandhari wrote the lyrics, approved in 1954. The music was composed by Ahmed Ghulamali Chagla."
+    },
+    {
+      "id": "ppj-005",
+      "q": "The music of Pakistan's national anthem was composed by:",
+      "options": [
+        "Ahmed Ghulamali Chagla",
+        "Hafeez Jalandhari",
+        "Nusrat Fateh Ali Khan",
+        "Mehdi Hassan"
+      ],
+      "answer": 0,
+      "explain": "Ahmed G. Chagla composed the tune in 1949, before the lyrics were chosen.",
+      "hook": "Hafeez wrote the words, Chagla the tune."
+    },
+    {
+      "id": "ppj-006",
+      "q": "The largest province of Pakistan by area is:",
+      "options": [
+        "Balochistan",
+        "Punjab",
+        "Sindh",
+        "Khyber Pakhtunkhwa"
+      ],
+      "answer": 0,
+      "explain": "Balochistan covers about 44% of Pakistan's land area but has the smallest population of the four provinces."
+    },
+    {
+      "id": "ppj-007",
+      "q": "The most populous province of Pakistan is:",
+      "options": [
+        "Punjab",
+        "Sindh",
+        "Khyber Pakhtunkhwa",
+        "Balochistan"
+      ],
+      "answer": 0,
+      "explain": "Punjab has over half of Pakistan's population."
+    },
+    {
+      "id": "ppj-008",
+      "q": "The Lowari Tunnel connects Chitral with:",
+      "options": [
+        "Dir",
+        "Swat",
+        "Gilgit",
+        "Peshawar"
+      ],
+      "answer": 0,
+      "explain": "The tunnel under the Lowari Pass, opened in 2017, links Chitral with Upper Dir all year round, when snow used to close the pass for months."
+    },
+    {
+      "id": "ppj-009",
+      "q": "The Badshahi Mosque in Lahore was built by:",
+      "options": [
+        "Aurangzeb Alamgir",
+        "Shah Jahan",
+        "Akbar",
+        "Jahangir"
+      ],
+      "answer": 0,
+      "explain": "Aurangzeb built it in 1671–73. It faces the Lahore Fort's Alamgiri Gate."
+    },
+    {
+      "id": "ppj-010",
+      "q": "The Shalimar Gardens in Lahore were built by:",
+      "options": [
+        "Shah Jahan",
+        "Aurangzeb",
+        "Babur",
+        "Humayun"
+      ],
+      "answer": 0,
+      "explain": "Shah Jahan had them laid out in 1641–42. They are a UNESCO World Heritage Site together with the Lahore Fort."
+    },
+    {
+      "id": "ppj-011",
+      "q": "The Faisal Mosque is located in:",
+      "options": [
+        "Islamabad",
+        "Lahore",
+        "Karachi",
+        "Peshawar"
+      ],
+      "answer": 0,
+      "explain": "Completed in 1986 at the foot of the Margalla Hills, it is named after King Faisal of Saudi Arabia, who helped fund it."
+    },
+    {
+      "id": "ppj-012",
+      "q": "Which of these is an operating system?",
+      "options": [
+        "Linux",
+        "Microsoft Word",
+        "Python",
+        "Google"
+      ],
+      "answer": 0,
+      "explain": "Linux is an operating system, like Windows, macOS and Android. Word is an application, Python a programming language and Google a company."
+    },
+    {
+      "id": "ppj-013",
+      "q": "In most programs, the shortcut Ctrl + Z is used to:",
+      "options": [
+        "Undo the last action",
+        "Save the file",
+        "Select all",
+        "Close the window"
+      ],
+      "answer": 0,
+      "explain": "Ctrl+Z undoes, Ctrl+Y redoes, Ctrl+S saves and Ctrl+A selects all."
+    },
+    {
+      "id": "ppj-014",
+      "q": "Which of these is an input device?",
+      "options": [
+        "Scanner",
+        "Printer",
+        "Monitor",
+        "Speaker"
+      ],
+      "answer": 0,
+      "explain": "A scanner sends data into the computer. Printers, monitors and speakers are output devices."
+    },
+    {
+      "id": "ppj-015",
+      "q": "One kilobyte, in the binary sense used by computers, equals:",
+      "options": [
+        "1,024 bytes",
+        "1,000 bytes",
+        "1,000 bits",
+        "8 bytes"
+      ],
+      "answer": 0,
+      "explain": "In binary, 1 KB = 2¹⁰ = 1,024 bytes. In the decimal (SI) sense, 1 kB is 1,000 bytes."
+    },
+    {
+      "id": "ppj-016",
+      "q": "The normal temperature of the human body is about:",
+      "options": [
+        "37 °C",
+        "35 °C",
+        "39 °C",
+        "98 °C"
+      ],
+      "answer": 0,
+      "explain": "Normal body temperature is about 37 °C (98.6 °F)."
+    },
+    {
+      "id": "ppj-017",
+      "q": "Bones and teeth are made mainly from compounds of:",
+      "options": [
+        "Calcium",
+        "Iron",
+        "Iodine",
+        "Sodium"
+      ],
+      "answer": 0,
+      "explain": "Calcium phosphate makes bones and teeth hard. Iron is needed for haemoglobin and iodine for thyroid hormones."
+    },
+    {
+      "id": "ppj-018",
+      "q": "Red blood cells in humans live for about:",
+      "options": [
+        "120 days",
+        "12 days",
+        "1 year",
+        "30 days"
+      ],
+      "answer": 0,
+      "explain": "They live about 120 days. Old cells are then removed, mainly by the spleen and liver."
+    },
+    {
+      "id": "ppj-019",
+      "q": "Standard copies of the Holy Quran were prepared and sent to the provinces during the caliphate of:",
+      "options": [
+        "Hazrat Usman (RA)",
+        "Hazrat Abu Bakr (RA)",
+        "Hazrat Umar (RA)",
+        "Hazrat Ali (RA)"
+      ],
+      "answer": 0,
+      "explain": "Abu Bakr (RA) had the Quran first gathered into one volume. Usman (RA) had standard copies made from it and sent to the main cities, which earned him the title Jami-ul-Quran."
+    },
+    {
+      "id": "ppj-020",
+      "q": "The first Caliph of Islam was:",
+      "options": [
+        "Hazrat Abu Bakr Siddiq (RA)",
+        "Hazrat Umar (RA)",
+        "Hazrat Usman (RA)",
+        "Hazrat Ali (RA)"
+      ],
+      "answer": 0,
+      "explain": "Abu Bakr (RA) was chosen as caliph in 632 CE, after the Prophet's (PBUH) death, and ruled about two years."
+    },
+    {
+      "id": "ppj-021",
+      "q": "Masjid al-Aqsa is located in:",
+      "options": [
+        "Jerusalem",
+        "Makkah",
+        "Madinah",
+        "Damascus"
+      ],
+      "answer": 0,
+      "explain": "Al-Aqsa in Jerusalem was the first qibla and is the third holiest site in Islam."
+    },
+    {
+      "id": "ppj-022",
+      "q": "The smallest country in the world by area is:",
+      "options": [
+        "Vatican City",
+        "Monaco",
+        "Maldives",
+        "San Marino"
+      ],
+      "answer": 0,
+      "explain": "Vatican City, inside Rome, covers about 0.44 km². Monaco is second."
+    },
+    {
+      "id": "ppj-023",
+      "q": "The headquarters of the United Nations is in:",
+      "options": [
+        "New York",
+        "Geneva",
+        "Paris",
+        "Washington, D.C."
+      ],
+      "answer": 0,
+      "explain": "UN headquarters is in New York. Geneva, Vienna and Nairobi host its other main offices."
+    },
+    {
+      "id": "ppj-024",
+      "q": "The currency of Saudi Arabia is the:",
+      "options": [
+        "Riyal",
+        "Dirham",
+        "Dinar",
+        "Lira"
+      ],
+      "answer": 0,
+      "explain": "Saudi Arabia uses the riyal. The UAE uses the dirham, Kuwait the dinar and Turkey the lira."
+    },
+    {
+      "id": "ppj-025",
+      "q": "15% of 240 is:",
+      "options": [
+        "36",
+        "24",
+        "32",
+        "40"
+      ],
+      "answer": 0,
+      "explain": "10% of 240 is 24 and 5% is 12, so 15% = 36."
+    },
+    {
+      "id": "ppj-026",
+      "q": "6 workers finish a job in 12 days. Working at the same rate, 9 workers finish it in:",
+      "options": [
+        "8 days",
+        "18 days",
+        "6 days",
+        "9 days"
+      ],
+      "answer": 0,
+      "explain": "The job is 6 × 12 = 72 worker-days, and 72 ÷ 9 = 8 days.",
+      "hook": "More workers, fewer days: multiply, then divide."
+    },
+    {
+      "id": "ppj-027",
+      "q": "Find the odd one out: 3, 5, 7, 9, 11",
+      "options": [
+        "9",
+        "3",
+        "7",
+        "11"
+      ],
+      "answer": 0,
+      "explain": "All the others are prime numbers. 9 = 3 × 3 is not."
+    },
+    {
+      "id": "ppj-028",
+      "q": "\"Bang-e-Dra\" is a poetry collection by:",
+      "options": [
+        "Allama Muhammad Iqbal",
+        "Mirza Ghalib",
+        "Faiz Ahmed Faiz",
+        "Altaf Hussain Hali"
+      ],
+      "answer": 0,
+      "explain": "Published in 1924, Bang-e-Dra (The Call of the Marching Bell) was Iqbal's first Urdu collection."
+    },
+    {
+      "id": "ppj-029",
+      "q": "Who is known as \"Baba-e-Urdu\"?",
+      "options": [
+        "Maulvi Abdul Haq",
+        "Sir Syed Ahmad Khan",
+        "Mirza Ghalib",
+        "Deputy Nazir Ahmad"
+      ],
+      "answer": 0,
+      "explain": "Maulvi Abdul Haq spent his life promoting Urdu through the Anjuman Taraqqi-e-Urdu, earning the title Baba-e-Urdu."
+    },
+    {
+      "id": "ppj-030",
+      "q": "Mazar-e-Quaid, the mausoleum of Quaid-e-Azam, is in:",
+      "options": [
+        "Karachi",
+        "Lahore",
+        "Islamabad",
+        "Ziarat"
+      ],
+      "answer": 0,
+      "explain": "It stands in Karachi, the city where Jinnah was born and died. Ziarat Residency is where he spent his last days of illness."
+    }
+  ]
+}
