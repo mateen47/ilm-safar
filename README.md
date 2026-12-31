@@ -156,6 +156,8 @@ Icon and splash: `npm run icon` redraws `assets/`, then run `npx capacitor-asset
 
 ### Play Store release
 
+**Status:** the upload key exists (`~/.config/ilm-safar/upload.jks`, SHA-256 `23:F4:7A:98:66:B9:87:BB:A8:58:09:6F:83:4F:C4:07:B9:71:87:6B:49:48:C2:35:96:69:A2:36:BE:AF:4D:29`) with a random password kept only in `keystore.properties`. The listing text, icon, feature graphic and screenshots are in `store/` (see `store/listing.md`).
+
 **One time: create your upload key.** Run this yourself; it asks for a password, so pick a strong one and keep it in your password manager. `keytool` comes with the JDK (here `~/tools/jdk-21/bin/keytool` if it is not on your PATH):
 
 ```bash
@@ -194,4 +196,3 @@ Privacy policy URL for the listing: https://mateen47.github.io/ilm-safar/privacy
   - an AI board that asks follow-up questions like a PPSC/FPSC panel;
   - **Meetups**: matching students with similar exam and subject goals for peer mock interviews and study circles. This needs accounts, matching, scheduling, reporting and moderation, and safety controls such as no public personal contact details.
 - **Accounts and cloud sync** so progress follows the student across devices.
-- **Play Store release**: a signed release bundle (.aab), store listing and screenshots.
