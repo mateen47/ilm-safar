@@ -1,0 +1,309 @@
+{
+  "id": "ecat-maths",
+  "title": "Mathematics",
+  "icon": "📐",
+  "color": "#7c9cff",
+  "reviewed": "2026-12-31",
+  "questions": [
+    {
+      "id": "em-001",
+      "q": "If A is a 3×3 matrix with |A| = 5, then |2A| equals:",
+      "options": [
+        "40",
+        "10",
+        "30",
+        "20"
+      ],
+      "answer": 0,
+      "explain": "For an n×n matrix, |kA| = kⁿ|A|. Here n = 3, so |2A| = 2³ × 5 = 40. Doubling every entry doubles each of the 3 rows."
+    },
+    {
+      "id": "em-002",
+      "q": "The derivative of sin²x is:",
+      "options": [
+        "sin 2x",
+        "2 sin x",
+        "2 cos x",
+        "cos²x"
+      ],
+      "answer": 0,
+      "explain": "Chain rule: d/dx (sin x)² = 2 sin x · cos x = sin 2x."
+    },
+    {
+      "id": "em-003",
+      "q": "∫ (1/x) dx equals:",
+      "options": [
+        "ln|x| + C",
+        "−1/x² + C",
+        "eˣ + C",
+        "x⁻² + C"
+      ],
+      "answer": 0,
+      "explain": "d/dx ln|x| = 1/x, so ln|x| is the antiderivative. The power rule xⁿ⁺¹/(n+1) fails only for n = −1, which is exactly this case."
+    },
+    {
+      "id": "em-004",
+      "q": "lim (x → 0) of (sin x)/x equals:",
+      "options": [
+        "1",
+        "0",
+        "∞",
+        "Does not exist"
+      ],
+      "answer": 0,
+      "explain": "A standard limit (x in radians). It is the reason d/dx sin x = cos x."
+    },
+    {
+      "id": "em-005",
+      "q": "The sum of the roots of 2x² − 6x + 3 = 0 is:",
+      "options": [
+        "3",
+        "−3",
+        "3/2",
+        "6"
+      ],
+      "answer": 0,
+      "explain": "Sum of roots = −b/a = 6/2 = 3. Product of roots = c/a = 3/2, a common distractor."
+    },
+    {
+      "id": "em-006",
+      "q": "The product of the three cube roots of unity is:",
+      "options": [
+        "1",
+        "0",
+        "−1",
+        "ω"
+      ],
+      "answer": 0,
+      "explain": "1 · ω · ω² = ω³ = 1. Their sum, 1 + ω + ω², is 0."
+    },
+    {
+      "id": "em-007",
+      "q": "In how many ways can the letters of the word ECAT be arranged?",
+      "options": [
+        "24",
+        "12",
+        "16",
+        "4"
+      ],
+      "answer": 0,
+      "explain": "Four different letters: 4! = 4 × 3 × 2 × 1 = 24."
+    },
+    {
+      "id": "em-008",
+      "q": "If ⁿC₂ = 45, then n equals:",
+      "options": [
+        "10",
+        "9",
+        "15",
+        "45"
+      ],
+      "answer": 0,
+      "explain": "ⁿC₂ = n(n − 1)/2 = 45, so n(n − 1) = 90 = 10 × 9, giving n = 10."
+    },
+    {
+      "id": "em-009",
+      "q": "The distance between the points (1, 2) and (4, 6) is:",
+      "options": [
+        "5",
+        "7",
+        "√7",
+        "25"
+      ],
+      "answer": 0,
+      "explain": "√[(4 − 1)² + (6 − 2)²] = √(9 + 16) = √25 = 5: a 3-4-5 triangle."
+    },
+    {
+      "id": "em-010",
+      "q": "The slope of the line 3x − 4y + 7 = 0 is:",
+      "options": [
+        "3/4",
+        "−3/4",
+        "4/3",
+        "−4/3"
+      ],
+      "answer": 0,
+      "explain": "Rewrite as y = (3/4)x + 7/4. For ax + by + c = 0, slope = −a/b = −3/(−4) = 3/4."
+    },
+    {
+      "id": "em-011",
+      "q": "The period of tan x is:",
+      "options": [
+        "π",
+        "2π",
+        "π/2",
+        "4π"
+      ],
+      "answer": 0,
+      "explain": "tan(x + π) = tan x. Sine and cosine repeat every 2π, but tangent repeats twice as often."
+    },
+    {
+      "id": "em-012",
+      "q": "sin 2θ is equal to:",
+      "options": [
+        "2 sin θ cos θ",
+        "cos²θ − sin²θ",
+        "2 sin θ",
+        "sin²θ + cos²θ"
+      ],
+      "answer": 0,
+      "explain": "Double-angle formula. cos²θ − sin²θ is cos 2θ, and sin²θ + cos²θ = 1."
+    },
+    {
+      "id": "em-013",
+      "q": "The 10th term of the A.P. 2, 5, 8, … is:",
+      "options": [
+        "29",
+        "32",
+        "30",
+        "27"
+      ],
+      "answer": 0,
+      "explain": "aₙ = a + (n − 1)d = 2 + 9 × 3 = 29."
+    },
+    {
+      "id": "em-014",
+      "q": "The sum of the infinite G.P. 1 + 1/2 + 1/4 + … is:",
+      "options": [
+        "2",
+        "1",
+        "∞",
+        "3/2"
+      ],
+      "answer": 0,
+      "explain": "S∞ = a/(1 − r) = 1/(1 − ½) = 2. It converges because |r| < 1."
+    },
+    {
+      "id": "em-015",
+      "q": "The radius of the circle x² + y² − 4x + 6y − 3 = 0 is:",
+      "options": [
+        "4",
+        "16",
+        "√3",
+        "2"
+      ],
+      "answer": 0,
+      "explain": "Centre (−g, −f) = (2, −3), r = √(g² + f² − c) = √(4 + 9 + 3) = √16 = 4."
+    },
+    {
+      "id": "em-016",
+      "q": "i⁴⁷ equals:",
+      "options": [
+        "−i",
+        "i",
+        "1",
+        "−1"
+      ],
+      "answer": 0,
+      "explain": "Powers of i repeat every 4. 47 = 4 × 11 + 3, so i⁴⁷ = i³ = −i."
+    },
+    {
+      "id": "em-017",
+      "q": "The modulus of 3 + 4i is:",
+      "options": [
+        "5",
+        "7",
+        "25",
+        "1"
+      ],
+      "answer": 0,
+      "explain": "|a + bi| = √(a² + b²) = √(9 + 16) = 5."
+    },
+    {
+      "id": "em-018",
+      "q": "f(x) = x³ − 3x has a local minimum at:",
+      "options": [
+        "x = 1",
+        "x = −1",
+        "x = 0",
+        "x = 3"
+      ],
+      "answer": 0,
+      "explain": "f′(x) = 3x² − 3 = 0 at x = ±1. f″(x) = 6x is positive at x = 1 (minimum) and negative at x = −1 (maximum)."
+    },
+    {
+      "id": "em-019",
+      "q": "∫₀¹ x² dx equals:",
+      "options": [
+        "1/3",
+        "1/2",
+        "1",
+        "2/3"
+      ],
+      "answer": 0,
+      "explain": "[x³/3] from 0 to 1 = 1/3 − 0 = 1/3."
+    },
+    {
+      "id": "em-020",
+      "q": "If a = 2i + 3j − k and b = i − j + k, then a · b equals:",
+      "options": [
+        "−2",
+        "2",
+        "0",
+        "4"
+      ],
+      "answer": 0,
+      "explain": "Multiply matching components and add: (2)(1) + (3)(−1) + (−1)(1) = 2 − 3 − 1 = −2."
+    },
+    {
+      "id": "em-021",
+      "q": "The number of terms in the expansion of (a + b)¹⁰ is:",
+      "options": [
+        "11",
+        "10",
+        "12",
+        "20"
+      ],
+      "answer": 0,
+      "explain": "(a + b)ⁿ has n + 1 terms, so 10 + 1 = 11."
+    },
+    {
+      "id": "em-022",
+      "q": "A square matrix has an inverse only if its determinant is:",
+      "options": [
+        "Non-zero",
+        "Zero",
+        "Positive",
+        "Equal to 1"
+      ],
+      "answer": 0,
+      "explain": "A⁻¹ = adj A / |A|, which cannot be formed when |A| = 0. Such a matrix is called singular."
+    },
+    {
+      "id": "em-023",
+      "q": "tan⁻¹(1) equals:",
+      "options": [
+        "π/4",
+        "π/2",
+        "π/3",
+        "0"
+      ],
+      "answer": 0,
+      "explain": "tan 45° = 1, and 45° = π/4 lies in the principal range (−π/2, π/2)."
+    },
+    {
+      "id": "em-024",
+      "q": "Two dice are thrown. The probability that the sum is 7 is:",
+      "options": [
+        "1/6",
+        "1/12",
+        "7/36",
+        "1/9"
+      ],
+      "answer": 0,
+      "explain": "Favourable pairs: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) = 6 of 36 outcomes, so 6/36 = 1/6."
+    },
+    {
+      "id": "em-025",
+      "q": "The domain of f(x) = √(x − 2) is:",
+      "options": [
+        "x ≥ 2",
+        "x > 2",
+        "x ≤ 2",
+        "All real x"
+      ],
+      "answer": 0,
+      "explain": "A square root needs a non-negative input: x − 2 ≥ 0, so x ≥ 2 (x = 2 is allowed, giving 0)."
+    }
+  ]
+}

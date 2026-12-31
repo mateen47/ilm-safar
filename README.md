@@ -6,6 +6,7 @@ Live now (138 questions, each with an explanation):
 
 - **PMS** and **CSS** compulsory subjects: Pakistan Affairs, Current Affairs, Islamic Studies, General & Everyday Science, English.
 - **MDCAT**: Biology, Chemistry, Physics, English, Logical Reasoning.
+- **ECAT**: Mathematics, Physics, Chemistry, English.
 
 ## Play
 
@@ -23,7 +24,7 @@ Controls: ← → / A D to steer · 1–4 jump to a lane · hold Space (or the F
 - **Insight freeze**: on a wrong answer you see your choice, the right answer, the reasoning and a memory hook.
 - **Spaced repetition**: Leitner boxes (0, 1, 3, 7, 16, 35 days). Runs serve due questions first, then new ones. **Revision Run** plays only due questions.
 - **Daily Gauntlet**: the same 10 questions for everyone that day, with a streak.
-- **Ranks** follow your exam: civil service (Aspirant up to Chief Secretary) for PMS and CSS, medical (Pre-Med Student up to Consultant) for MDCAT.
+- **Ranks** follow your exam: civil service (Aspirant up to Chief Secretary) for PMS and CSS, medical (Pre-Med Student up to Consultant) for MDCAT, engineering (Pre-Eng Student up to Chief Engineer) for ECAT.
 - **Readable gates**: answer signs scale with distance, so you can read them from the moment they appear. They settle onto their gates as they arrive.
 - **Mastery rings** for each subject.
 
@@ -120,7 +121,7 @@ Icon and splash: `npm run icon` redraws `assets/`, then run `npx capacitor-asset
 
 ## Roadmap
 
-- **More exams**: ECAT (Physics, Chemistry, Maths) and NTS/PPSC GK. Grow MDCAT towards the full PMDC syllabus. Also numeric questions where the gates hold computed values.
+- **More exams**: NTS/PPSC GK. Grow ECAT and MDCAT towards the full syllabus. Also numeric questions where the gates hold computed values.
 - **Concept scenes**: short interactive 3D models shown in the Insight card (cell organelles, projectile motion, a map of 1947 boundaries).
 - **Essay practice** (needs a backend and an AI model): a timed outline builder (thesis, arguments, counter-arguments, conclusion), then rubric feedback in the style of the CSS/PMS examiner reports. Covers structure, argument, evidence, language and relevance.
 - **Interview practice** (needs a backend):

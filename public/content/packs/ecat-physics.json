@@ -1,0 +1,273 @@
+{
+  "id": "ecat-physics",
+  "title": "Physics",
+  "icon": "⚛️",
+  "color": "#38e1ff",
+  "reviewed": "2026-12-31",
+  "questions": [
+    {
+      "id": "ep-001",
+      "q": "A car starts from rest and reaches 20 m/s in 5 s with uniform acceleration. Distance covered:",
+      "options": [
+        "50 m",
+        "100 m",
+        "25 m",
+        "20 m"
+      ],
+      "answer": 0,
+      "explain": "a = 20/5 = 4 m/s², s = ½at² = ½ × 4 × 25 = 50 m. Or: average speed 10 m/s × 5 s."
+    },
+    {
+      "id": "ep-002",
+      "q": "A ball is dropped from a height of 20 m (g = 10 m/s²). Its speed on hitting the ground is:",
+      "options": [
+        "20 m/s",
+        "200 m/s",
+        "10 m/s",
+        "40 m/s"
+      ],
+      "answer": 0,
+      "explain": "v² = 2gh = 2 × 10 × 20 = 400, so v = 20 m/s."
+    },
+    {
+      "id": "ep-003",
+      "q": "The escape velocity from the Earth's surface is about:",
+      "options": [
+        "11.2 km/s",
+        "7.9 km/s",
+        "3 × 10⁸ m/s",
+        "9.8 km/s"
+      ],
+      "answer": 0,
+      "explain": "vₑ = √(2gR) ≈ 11.2 km/s. 7.9 km/s is the orbital speed just above the surface, which is vₑ/√2."
+    },
+    {
+      "id": "ep-004",
+      "q": "The SI unit of electric field intensity is:",
+      "options": [
+        "N/C",
+        "C/N",
+        "J/C",
+        "N·C"
+      ],
+      "answer": 0,
+      "explain": "E = F/q, newton per coulomb (equivalently V/m). J/C is the volt, the unit of potential."
+    },
+    {
+      "id": "ep-005",
+      "q": "Capacitors of 2 µF and 3 µF are joined in series. The equivalent capacitance is:",
+      "options": [
+        "1.2 µF",
+        "5 µF",
+        "6 µF",
+        "2.5 µF"
+      ],
+      "answer": 0,
+      "explain": "In series 1/C = 1/2 + 1/3 = 5/6, so C = 6/5 = 1.2 µF. Capacitors in series combine like resistors in parallel."
+    },
+    {
+      "id": "ep-006",
+      "q": "Lenz's law is a consequence of the law of conservation of:",
+      "options": [
+        "Energy",
+        "Charge",
+        "Momentum",
+        "Mass"
+      ],
+      "answer": 0,
+      "explain": "The induced current opposes the change that causes it. If it helped the change, energy would be created from nothing."
+    },
+    {
+      "id": "ep-007",
+      "q": "In the photoelectric effect, the maximum kinetic energy of emitted electrons depends on the:",
+      "options": [
+        "Frequency of the light",
+        "Intensity of the light",
+        "Time of exposure",
+        "Area of the metal"
+      ],
+      "answer": 0,
+      "explain": "K.E.max = hf − φ. Brighter light ejects more electrons (more current) but does not make them faster."
+    },
+    {
+      "id": "ep-008",
+      "q": "After three half-lives, the fraction of a radioactive sample left is:",
+      "options": [
+        "1/8",
+        "1/3",
+        "1/6",
+        "1/9"
+      ],
+      "answer": 0,
+      "explain": "Each half-life halves it: ½ × ½ × ½ = 1/8."
+    },
+    {
+      "id": "ep-009",
+      "q": "In Young's double-slit experiment, if the slit separation is doubled, the fringe spacing:",
+      "options": [
+        "Becomes half",
+        "Doubles",
+        "Stays the same",
+        "Becomes four times"
+      ],
+      "answer": 0,
+      "explain": "Δy = λL/d, so fringe spacing is inversely proportional to d."
+    },
+    {
+      "id": "ep-010",
+      "q": "A Carnot engine works between 500 K and 300 K. Its efficiency is:",
+      "options": [
+        "40%",
+        "60%",
+        "67%",
+        "100%"
+      ],
+      "answer": 0,
+      "explain": "η = 1 − T₂/T₁ = 1 − 300/500 = 0.4 = 40%. Temperatures must be in kelvin."
+    },
+    {
+      "id": "ep-011",
+      "q": "A transformer has 100 primary turns and 500 secondary turns. With 220 V on the primary, the secondary voltage is:",
+      "options": [
+        "1100 V",
+        "44 V",
+        "220 V",
+        "500 V"
+      ],
+      "answer": 0,
+      "explain": "Vs/Vp = Ns/Np = 5, so Vs = 5 × 220 = 1100 V. It is a step-up transformer."
+    },
+    {
+      "id": "ep-012",
+      "q": "A wire is stretched to twice its length (volume unchanged). Its resistance becomes:",
+      "options": [
+        "4 times",
+        "2 times",
+        "Half",
+        "Unchanged"
+      ],
+      "answer": 0,
+      "explain": "R = ρL/A. Doubling L at constant volume halves A, so R increases by 2 × 2 = 4."
+    },
+    {
+      "id": "ep-013",
+      "q": "The de Broglie wavelength of a particle of momentum p is:",
+      "options": [
+        "h/p",
+        "p/h",
+        "hp",
+        "h/p²"
+      ],
+      "answer": 0,
+      "explain": "λ = h/p = h/mv. A faster or heavier particle has a shorter wavelength."
+    },
+    {
+      "id": "ep-014",
+      "q": "The SI unit of moment of inertia is:",
+      "options": [
+        "kg·m²",
+        "kg·m",
+        "kg/m²",
+        "N·m"
+      ],
+      "answer": 0,
+      "explain": "I = Σmr², mass times distance squared. N·m is the unit of torque."
+    },
+    {
+      "id": "ep-015",
+      "q": "At the mean position of a body in SHM, its acceleration is:",
+      "options": [
+        "Zero",
+        "Maximum",
+        "Equal to g",
+        "Equal to its velocity"
+      ],
+      "answer": 0,
+      "explain": "a = −ω²x, and x = 0 at the mean position. Velocity is maximum there; acceleration is maximum at the extremes."
+    },
+    {
+      "id": "ep-016",
+      "q": "The magnetic force on a charge moving parallel to a magnetic field is:",
+      "options": [
+        "Zero",
+        "Maximum",
+        "qvB",
+        "Infinite"
+      ],
+      "answer": 0,
+      "explain": "F = qvB sin θ and θ = 0°, so F = 0. The force is maximum (qvB) when the motion is perpendicular to B."
+    },
+    {
+      "id": "ep-017",
+      "q": "A 60 W bulb glows for 5 hours. The energy used is:",
+      "options": [
+        "0.3 kWh",
+        "300 kWh",
+        "3 kWh",
+        "12 kWh"
+      ],
+      "answer": 0,
+      "explain": "E = P × t = 60 W × 5 h = 300 Wh = 0.3 kWh (0.3 \"units\" on an electricity bill)."
+    },
+    {
+      "id": "ep-018",
+      "q": "Which diode is used as a voltage regulator?",
+      "options": [
+        "Zener diode",
+        "Light-emitting diode",
+        "Photodiode",
+        "Ordinary junction diode"
+      ],
+      "answer": 0,
+      "explain": "A Zener diode works in reverse breakdown, where its voltage stays nearly constant over a wide range of currents."
+    },
+    {
+      "id": "ep-019",
+      "q": "Which logic gate gives output 1 only when all its inputs are 1?",
+      "options": [
+        "AND",
+        "OR",
+        "NOR",
+        "XOR"
+      ],
+      "answer": 0,
+      "explain": "AND: Y = A · B. OR gives 1 if any input is 1; NOR is 1 only when all inputs are 0."
+    },
+    {
+      "id": "ep-020",
+      "q": "If the distance between two point charges is halved, the force between them becomes:",
+      "options": [
+        "4 times",
+        "2 times",
+        "Half",
+        "One quarter"
+      ],
+      "answer": 0,
+      "explain": "Coulomb's law: F ∝ 1/r². Halving r multiplies F by 2² = 4."
+    },
+    {
+      "id": "ep-021",
+      "q": "A body of mass 2 kg moves in a circle of radius 1 m at 3 m/s. The centripetal force is:",
+      "options": [
+        "18 N",
+        "6 N",
+        "9 N",
+        "12 N"
+      ],
+      "answer": 0,
+      "explain": "F = mv²/r = 2 × 9 / 1 = 18 N."
+    },
+    {
+      "id": "ep-022",
+      "q": "The work done in lifting a 5 kg mass through 2 m (g = 10 m/s²) is:",
+      "options": [
+        "100 J",
+        "10 J",
+        "50 J",
+        "25 J"
+      ],
+      "answer": 0,
+      "explain": "W = mgh = 5 × 10 × 2 = 100 J, stored as gravitational potential energy."
+    }
+  ]
+}

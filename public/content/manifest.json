@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "updated": "2026-12-31",
   "exams": [
     {
@@ -46,9 +46,14 @@
     {
       "id": "ecat",
       "title": "ECAT",
-      "subtitle": "UET Engineering College Admission Test: Physics, Chemistry, Maths",
-      "status": "soon",
-      "packs": []
+      "subtitle": "UET Engineering College Admission Test: Maths, Physics, Chemistry, English",
+      "status": "live",
+      "packs": [
+        "ecat-maths",
+        "ecat-physics",
+        "ecat-chemistry",
+        "english"
+      ]
     },
     {
       "id": "nts",
@@ -108,6 +113,21 @@
       "id": "whos-who",
       "file": "packs/whos-who.json",
       "version": 2
+    },
+    {
+      "id": "ecat-maths",
+      "file": "packs/ecat-maths.json",
+      "version": 1
+    },
+    {
+      "id": "ecat-physics",
+      "file": "packs/ecat-physics.json",
+      "version": 1
+    },
+    {
+      "id": "ecat-chemistry",
+      "file": "packs/ecat-chemistry.json",
+      "version": 1
     }
   ]
 }

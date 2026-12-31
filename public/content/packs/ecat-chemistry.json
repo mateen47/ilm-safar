@@ -1,0 +1,273 @@
+{
+  "id": "ecat-chemistry",
+  "title": "Chemistry",
+  "icon": "⚗️",
+  "color": "#ffb347",
+  "reviewed": "2026-12-31",
+  "questions": [
+    {
+      "id": "ec-001",
+      "q": "The number of moles in 22 g of CO₂ is:",
+      "options": [
+        "0.5",
+        "1",
+        "2",
+        "0.25"
+      ],
+      "answer": 0,
+      "explain": "Molar mass of CO₂ = 12 + 2 × 16 = 44 g/mol. 22/44 = 0.5 mol."
+    },
+    {
+      "id": "ec-002",
+      "q": "The hybridization of each carbon atom in ethyne (C₂H₂) is:",
+      "options": [
+        "sp",
+        "sp²",
+        "sp³",
+        "dsp²"
+      ],
+      "answer": 0,
+      "explain": "A triple bond (one σ + two π) leaves each carbon with two σ bonds: sp, linear, 180°. Ethene is sp², ethane sp³."
+    },
+    {
+      "id": "ec-003",
+      "q": "The H–O–H bond angle in water is about:",
+      "options": [
+        "104.5°",
+        "109.5°",
+        "107°",
+        "120°"
+      ],
+      "answer": 0,
+      "explain": "Two lone pairs push the bonds together more than in NH₃ (107°, one lone pair) or CH₄ (109.5°, none)."
+    },
+    {
+      "id": "ec-004",
+      "q": "The pH of 0.01 M HCl is:",
+      "options": [
+        "2",
+        "1",
+        "12",
+        "0.01"
+      ],
+      "answer": 0,
+      "explain": "HCl is fully ionized: [H⁺] = 10⁻² M, so pH = −log 10⁻² = 2."
+    },
+    {
+      "id": "ec-005",
+      "q": "Which element is the most electronegative?",
+      "options": [
+        "Fluorine",
+        "Oxygen",
+        "Chlorine",
+        "Nitrogen"
+      ],
+      "answer": 0,
+      "explain": "Fluorine (4.0 on the Pauling scale): small atom, high nuclear pull. Electronegativity rises across a period and falls down a group."
+    },
+    {
+      "id": "ec-006",
+      "q": "For N₂ + 3H₂ ⇌ 2NH₃ (exothermic), the yield of ammonia increases at:",
+      "options": [
+        "High pressure, low temperature",
+        "Low pressure, high temperature",
+        "High pressure, high temperature",
+        "Low pressure, low temperature"
+      ],
+      "answer": 0,
+      "explain": "Le Chatelier: 4 moles of gas become 2, so high pressure favours NH₃; the forward reaction gives out heat, so low temperature favours it too. Industry uses about 450 °C as a compromise for rate."
+    },
+    {
+      "id": "ec-007",
+      "q": "The oxidation number of Mn in KMnO₄ is:",
+      "options": [
+        "+7",
+        "+5",
+        "+6",
+        "+4"
+      ],
+      "answer": 0,
+      "explain": "(+1) + x + 4(−2) = 0, so x = +7."
+    },
+    {
+      "id": "ec-008",
+      "q": "The functional group of aldehydes is:",
+      "options": [
+        "–CHO",
+        "–COOH",
+        "–OH",
+        ">C=O between two carbons"
+      ],
+      "answer": 0,
+      "explain": "Aldehydes have –CHO at the chain end. A >C=O between two carbons is a ketone; –COOH is a carboxylic acid."
+    },
+    {
+      "id": "ec-009",
+      "q": "Benzene mainly undergoes:",
+      "options": [
+        "Electrophilic substitution",
+        "Nucleophilic addition",
+        "Electrophilic addition",
+        "Free-radical elimination"
+      ],
+      "answer": 0,
+      "explain": "Substitution keeps the stable delocalized π ring intact; addition would destroy it."
+    },
+    {
+      "id": "ec-010",
+      "q": "The number of unpaired electrons in Fe³⁺ is:",
+      "options": [
+        "5",
+        "4",
+        "3",
+        "6"
+      ],
+      "answer": 0,
+      "explain": "Fe is [Ar] 3d⁶ 4s². Losing 3 electrons (both 4s first) leaves 3d⁵, one electron in each of the five d orbitals."
+    },
+    {
+      "id": "ec-011",
+      "q": "The shape of the NH₃ molecule is:",
+      "options": [
+        "Trigonal pyramidal",
+        "Trigonal planar",
+        "Tetrahedral",
+        "Linear"
+      ],
+      "answer": 0,
+      "explain": "Four electron pairs (3 bonding + 1 lone pair) in a tetrahedral arrangement; counting only atoms, the shape is a pyramid."
+    },
+    {
+      "id": "ec-012",
+      "q": "The unit of the rate constant of a first-order reaction is:",
+      "options": [
+        "s⁻¹",
+        "mol dm⁻³ s⁻¹",
+        "dm³ mol⁻¹ s⁻¹",
+        "No unit"
+      ],
+      "answer": 0,
+      "explain": "Rate = k[A], so k = rate/[A] = (mol dm⁻³ s⁻¹)/(mol dm⁻³) = s⁻¹. dm³ mol⁻¹ s⁻¹ is for second order."
+    },
+    {
+      "id": "ec-013",
+      "q": "Under the same conditions, hydrogen diffuses faster than oxygen by a factor of:",
+      "options": [
+        "4",
+        "16",
+        "2",
+        "8"
+      ],
+      "answer": 0,
+      "explain": "Graham's law: rate ∝ 1/√M. √(32/2) = √16 = 4."
+    },
+    {
+      "id": "ec-014",
+      "q": "The maximum number of electrons in the shell n = 3 is:",
+      "options": [
+        "18",
+        "8",
+        "9",
+        "32"
+      ],
+      "answer": 0,
+      "explain": "Maximum = 2n² = 2 × 9 = 18 (3s² 3p⁶ 3d¹⁰)."
+    },
+    {
+      "id": "ec-015",
+      "q": "Tollen's reagent is used to distinguish:",
+      "options": [
+        "Aldehydes from ketones",
+        "Alkenes from alkanes",
+        "Alcohols from phenols",
+        "Acids from esters"
+      ],
+      "answer": 0,
+      "explain": "Aldehydes reduce Tollen's reagent (ammoniacal AgNO₃) to a silver mirror; ketones do not react."
+    },
+    {
+      "id": "ec-016",
+      "q": "The general formula of alkanes is:",
+      "options": [
+        "CₙH₂ₙ₊₂",
+        "CₙH₂ₙ",
+        "CₙH₂ₙ₋₂",
+        "CₙHₙ"
+      ],
+      "answer": 0,
+      "explain": "Saturated open chains: CₙH₂ₙ₊₂ (e.g. CH₄, C₂H₆). CₙH₂ₙ is alkenes and CₙH₂ₙ₋₂ alkynes."
+    },
+    {
+      "id": "ec-017",
+      "q": "The ionic product of water (K_w) at 25 °C is:",
+      "options": [
+        "1 × 10⁻¹⁴",
+        "1 × 10⁻⁷",
+        "1 × 10⁷",
+        "1 × 10¹⁴"
+      ],
+      "answer": 0,
+      "explain": "K_w = [H⁺][OH⁻] = 10⁻⁷ × 10⁻⁷ = 10⁻¹⁴ mol² dm⁻⁶, which is why pH + pOH = 14."
+    },
+    {
+      "id": "ec-018",
+      "q": "Which hydrogen halide is the strongest acid in water?",
+      "options": [
+        "HI",
+        "HF",
+        "HCl",
+        "HBr"
+      ],
+      "answer": 0,
+      "explain": "The H–I bond is the longest and weakest, so it ionizes most easily. HF is a weak acid despite F being most electronegative."
+    },
+    {
+      "id": "ec-019",
+      "q": "The catalyst used in the Haber process is:",
+      "options": [
+        "Iron",
+        "Nickel",
+        "Platinum",
+        "Vanadium pentoxide"
+      ],
+      "answer": 0,
+      "explain": "Finely divided iron. Nickel is used for hydrogenating oils, and V₂O₅ in the Contact process for sulphuric acid."
+    },
+    {
+      "id": "ec-020",
+      "q": "How many structural isomers does C₄H₁₀ have?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "1"
+      ],
+      "answer": 0,
+      "explain": "n-butane (straight chain) and isobutane (2-methylpropane)."
+    },
+    {
+      "id": "ec-021",
+      "q": "According to Boyle's law, at constant temperature the volume of a gas is:",
+      "options": [
+        "Inversely proportional to pressure",
+        "Directly proportional to pressure",
+        "Directly proportional to temperature",
+        "Independent of pressure"
+      ],
+      "answer": 0,
+      "explain": "PV = constant. Directly proportional to absolute temperature (at constant pressure) is Charles's law."
+    },
+    {
+      "id": "ec-022",
+      "q": "The volume occupied by one mole of an ideal gas at STP is:",
+      "options": [
+        "22.4 dm³",
+        "24 dm³",
+        "11.2 dm³",
+        "1 dm³"
+      ],
+      "answer": 0,
+      "explain": "At 0 °C and 1 atm, 1 mol occupies 22.414 dm³. About 24 dm³ is the value at room temperature."
+    }
+  ]
+}
