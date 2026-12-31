@@ -782,6 +782,11 @@ function resultsBoard(kind: BoardKind, st: RunStats, day?: string) {
     $('#lbopen').addEventListener('click', () => leaderboard(kind, kind === 'daily' ? 'day' : 'week', () => (exam ? examScreen() : home())));
   };
   if (getNick()) { void send(); return; }
+  // Asked once: after "Not now" the form stays away; joining is still possible from Settings or the leaderboards.
+  if (localStorage.getItem('ilm.nickSkip')) {
+    el.innerHTML = '<p class="fine">Want your scores on the leaderboard? Pick a nickname in Settings.</p>';
+    return;
+  }
   el.innerHTML = `<form class="join">
       <b>Put this score on the ${esc(e.title)} ${kind === 'daily' ? 'Daily Gauntlet ' : ''}leaderboard?</b>
       <span>Pick a nickname. It's shown publicly next to your scores, so don't use your full name or phone number.</span>
@@ -791,7 +796,7 @@ function resultsBoard(kind: BoardKind, st: RunStats, day?: string) {
       <button type="button" class="link" id="nothanks">Not now</button>
     </form>`;
   const form = el.querySelector('form')!;
-  $('#nothanks').addEventListener('click', () => (el.innerHTML = ''));
+  $('#nothanks').addEventListener('click', () => { try { localStorage.setItem('ilm.nickSkip', '1'); } catch { /* private mode */ } el.innerHTML = ''; });
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const name = (new FormData(form).get('nick') as string).trim();
@@ -826,7 +831,8 @@ function settings() {
         ${getNick() ? `<p>You appear on leaderboards as <b dir="auto">${esc(getNick())}</b>.</p>
           <div class="row"><input id="nick" maxlength="16" value="${esc(getNick())}" dir="auto" autocomplete="off" /><button id="nicksave">Rename</button></div>
           <div class="row"><button class="danger" id="leave">Remove me from leaderboards</button></div>`
-          : '<p>You\'re not on any leaderboard. Finish a Daily Gauntlet or a Blitz, Survival, Fact or Fake or Boss Battle run to join with a nickname.</p>'}
+          : `<p>You're not on any leaderboard. Pick a nickname to put your Daily Gauntlet, Blitz, Survival, Fact or Fake and Boss Battle scores on them. It's shown publicly, so don't use your full name or phone number.</p>
+          <div class="row"><input id="nick" maxlength="16" placeholder="Nickname" dir="auto" autocomplete="off" /><button class="primary" id="nicksave">Join</button></div>`}
         <span id="nickst" class="fine"></span>
       </section>` : ''}
       <section>
@@ -852,7 +858,8 @@ function settings() {
     const st = $('#nickst');
     if (!nickLooksOk(name)) { st.textContent = 'Use 3–16 letters, numbers, spaces, dots or dashes.'; return; }
     const r = await setNick(name);
-    st.textContent = r === 'ok' ? 'Saved.' : r === 'name' ? 'That nickname isn\'t allowed. Try another.' : 'Can\'t reach the server. Try again later.';
+    if (r === 'ok') { try { localStorage.removeItem('ilm.nickSkip'); } catch { /* private mode */ } }
+    st.textContent = r === 'ok' ? 'Saved. Your next scores will go on the leaderboards.' : r === 'name' ? 'That nickname isn\'t allowed. Try another.' : 'Can\'t reach the server. Try again later.';
   });
   document.getElementById('leave')?.addEventListener('click', async () => {
     if (!confirm('Delete your nickname and every score you posted? This can\'t be undone.')) return;
