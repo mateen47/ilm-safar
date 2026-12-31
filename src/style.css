@@ -1,3 +1,11 @@
+/* Urdu (Nastaliq). The unicode-range limits it to Arabic-script characters, so Latin text keeps the system font. */
+@font-face {
+  font-family: 'Urdu';
+  src: url('./assets/fonts/noto-nastaliq-urdu.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
 :root {
   --bg: #050816;
   --panel: rgba(14, 20, 48, 0.82);
@@ -8,7 +16,7 @@
   --bad: #ff4d6d;
   --gold: #ffd166;
   --c: #38e1ff;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Urdu', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
 }
 * { box-sizing: border-box; }
@@ -175,3 +183,8 @@ code { background: rgba(255,255,255,.08); padding: 1px 5px; border-radius: 4px; 
 .rp-actions { display: flex; justify-content: flex-end; gap: 8px; }
 .rp-cancel { background: rgba(255,255,255,.08); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; }
 .rp-status { font-size: 13px; color: var(--good); min-height: 1em; }
+
+/* Each line takes its direction from its own first letter, so Urdu reads right-to-left and English left-to-right. */
+.qtext, .ins-q, .ins-why, .ins-hook, .review p, .rp-q { unicode-bidi: plaintext; text-align: start; }
+.ins-row b, .lanes button, .review summary { unicode-bidi: plaintext; }
+.qtext.ur, .rp-q.ur, .ur .ins-q, .ur .ins-why, .ur .ins-hook, .rv.ur summary, .rv.ur p { line-height: 2; }

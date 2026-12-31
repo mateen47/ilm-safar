@@ -13,7 +13,11 @@ import {
 const $ = <T extends HTMLElement = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector(sel) as T;
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 const LETTERS = ['A', 'B', 'C', 'D'];
+/** ' ur' for Urdu questions: Nastaliq needs taller lines (see .ur in style.css). */
+const ur = (q: Question) => (/[\u0600-\u06FF]/.test(q.q) ? ' ur' : '');
 let stats: Record<string, QStat> = {};
+// Load the bundled Urdu font early: gate labels are drawn on a canvas, which won't wait for a font.
+document.fonts?.load('700 40px Urdu', 'اردو').catch(() => {});
 
 /** "71% of players got this right", once enough people have answered it. */
 function statLine(q: Question): string {
@@ -42,7 +46,7 @@ function openReport(q: Question, chosen?: number) {
   m.innerHTML = `
     <form class="rp-card">
       <div class="ins-k">Report a problem</div>
-      <div class="rp-q">${esc(q.q)}</div>
+      <div class="rp-q${ur(q)}">${esc(q.q)}</div>
       <div class="rp-reasons">
         ${REASONS.map(([v, label], i) => `<label><input type="radio" name="reason" value="${v}" ${i === 0 ? 'checked' : ''}/> ${label}</label>`).join('')}
       </div>
@@ -246,6 +250,7 @@ function startRun(o: { title: string; color: string; pool: Question[]; fixed?: Q
     onQuestion(q) {
       $('#toast').className = 'toast';
       $('#qtext').textContent = q.q;
+      $('#qtext').className = 'qtext' + ur(q);
       $('#lanes').innerHTML = q.options.map((op, i) => `<button data-lane="${i}"><b>${LETTERS[i]}</b>${esc(op)}</button>`).join('');
       $('#lanes').querySelectorAll<HTMLButtonElement>('button').forEach((b) =>
         b.addEventListener('pointerdown', (e) => { e.stopPropagation(); runner.setLane(Number(b.dataset.lane)); }));
@@ -269,7 +274,7 @@ function startRun(o: { title: string; color: string; pool: Question[]; fixed?: Q
         $('#toast').className = 'toast';
         const ins = $('#insight');
         ins.innerHTML = `
-          <div class="ins-card">
+          <div class="ins-card${ur(q)}">
             <div class="ins-k">Time freeze · Insight</div>
             <div class="ins-q">${esc(q.q)}</div>
             <div class="ins-row bad">You chose: <b>${esc(q.options[chosen])}</b></div>
@@ -347,7 +352,7 @@ function results(st: RunStats, cleared: boolean) {
       <h2>Review</h2>
       <div class="review">
         ${r.answered.map((a) => `
-          <details class="rv ${a.correct ? 'ok' : 'no'}" ${a.correct ? '' : 'open'}>
+          <details class="rv ${a.correct ? 'ok' : 'no'}${ur(a.q)}" ${a.correct ? '' : 'open'}>
             <summary><span>${a.correct ? '✓' : '✕'}</span>${esc(a.q.q)}</summary>
             ${a.correct ? '' : `<div class="ins-row bad">You: ${esc(a.q.options[a.chosen])}</div>`}
             <div class="ins-row good">Answer: ${esc(a.q.options[a.q.answer])}</div>

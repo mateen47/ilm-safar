@@ -7,7 +7,7 @@ Live now (138 questions, each with an explanation):
 - **PMS** and **CSS** compulsory subjects: Pakistan Affairs, Current Affairs, Islamic Studies, General & Everyday Science, English.
 - **MDCAT**: Biology, Chemistry, Physics, English, Logical Reasoning.
 - **ECAT**: Mathematics, Physics, Chemistry, English.
-- **PPSC / FPSC / NTS Job Tests**: World GK, Pakistan Affairs, Current Affairs, Who's Who, Islamic Studies, Everyday Science, Basic Maths & Reasoning, Computer Basics, English.
+- **PPSC / FPSC / NTS Job Tests**: World GK, Pakistan Affairs, Current Affairs, Who's Who, Islamic Studies, Everyday Science, Basic Maths & Reasoning, Computer Basics, English, Urdu (Nastaliq, right-to-left).
 
 ## Play
 
@@ -122,7 +122,7 @@ Icon and splash: `npm run icon` redraws `assets/`, then run `npx capacitor-asset
 
 ## Roadmap
 
-- **More exams**: Urdu and province-specific GK for job tests. Grow ECAT and MDCAT towards the full syllabus. Also numeric questions where the gates hold computed values.
+- **More exams**: province-specific GK for job tests. Grow ECAT and MDCAT towards the full syllabus. Also numeric questions where the gates hold computed values.
 - **Concept scenes**: short interactive 3D models shown in the Insight card (cell organelles, projectile motion, a map of 1947 boundaries).
 - **Essay practice** (needs a backend and an AI model): a timed outline builder (thesis, arguments, counter-arguments, conclusion), then rubric feedback in the style of the CSS/PMS examiner reports. Covers structure, argument, evidence, language and relevance.
 - **Interview practice** (needs a backend):

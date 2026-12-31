@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "updated": "2026-12-31",
   "exams": [
     {
@@ -69,7 +69,8 @@
         "everyday-science",
         "basic-maths",
         "computer",
-        "english"
+        "english",
+        "urdu"
       ]
     }
   ],
@@ -152,6 +153,11 @@
     {
       "id": "computer",
       "file": "packs/computer.json",
+      "version": 1
+    },
+    {
+      "id": "urdu",
+      "file": "packs/urdu.json",
       "version": 1
     }
   ]

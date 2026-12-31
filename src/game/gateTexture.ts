@@ -47,14 +47,18 @@ export function gateTexture(i: number, text: string, color: string): THREE.Canva
   ctx.fillText(LETTERS[i], W / 2, 87);
 
   ctx.fillStyle = '#ffffff';
+  // Urdu: right-to-left, and Nastaliq needs much taller lines than Latin text.
+  const rtl = /[\u0600-\u06FF]/.test(text);
+  ctx.direction = rtl ? 'rtl' : 'ltr';
+  const lhK = rtl ? 1.7 : 1.15;
   let size = 132;
   let lines: string[] = [];
   for (; size >= 34; size -= 2) {
-    ctx.font = `700 ${size}px system-ui, sans-serif`;
+    ctx.font = `700 ${size}px Urdu, system-ui, sans-serif`;
     lines = wrap(ctx, text, W - 70);
-    if (lines.length * size * 1.15 <= H - 165) break;
+    if (lines.length * size * lhK <= H - 165) break;
   }
-  const lh = size * 1.15;
+  const lh = size * lhK;
   const top = 145 + (H - 165 - lines.length * lh) / 2 + lh / 2;
   ctx.lineWidth = 6;
   ctx.strokeStyle = 'rgba(0,0,0,0.8)';
