@@ -2,6 +2,7 @@ import './style.css';
 import { Runner, NORMAL_MODE, type RunStats, type RunMode } from './game/runner';
 import { loadContent, getSource, setSource, type LoadedContent } from './content/loader';
 import type { ExamDef, Pack, Question } from './content/types';
+import { openAtlas } from './atlas/atlas';
 import { STUDY, matchUp, tugOfWar, climbK2, stopArcade, type StudyKind, type GameResult, type Answered as ArcadeAnswered } from './games/arcade';
 import { mockPaper, playMockHero } from './games/mock';
 import { Capacitor } from '@capacitor/core';
@@ -239,7 +240,7 @@ function home() {
   const dailyDone = profile.lastDaily === today();
   let contNote = dailyDone ? 'Daily Gauntlet done ✓ · pick a game' : "Today's Daily Gauntlet is ready";
   if (last && localStorage.getItem(`ilm.mock.${last.id}`)) contNote = 'You have a Mock Paper in progress';
-  const games = [['🏃', 'Run'], ['📝', 'Mock Paper'], ['🧩', 'Match Up'], ['🪢', 'Tug of War'], ['🏔️', 'Climb K2'], ['🔥', 'Daily Gauntlet']];
+  const games = [['🏃', 'Run'], ['📝', 'Mock Paper'], ['🧩', 'Match Up'], ['🪢', 'Tug of War'], ['🏔️', 'Climb K2'], ['🔥', 'Daily Gauntlet'], ['🌍', 'Atlas']];
   show(`${header()}
     <main class="home">
       <section class="hello">
@@ -272,12 +273,35 @@ function home() {
             <em>›</em>
           </button>`;
         }).join('')}
+        <button class="exam live atlas-row" id="atlas" style="--c:#4dd0e1">
+          <i>🌍</i>
+          <div class="ex-txt">
+            <div class="et">Atlas</div>
+            <div class="es">Maps, capitals, Pakistan's cities, and SAARC, ECO, OIC and other blocs</div>
+            <span class="tag">Drag · drop · tap</span>
+          </div>
+          <em>›</em>
+        </button>
       </div>
       <p class="fine">Content ${esc(content.manifest.updated)} · v${content.manifest.version} · ${content.origin === 'remote' ? 'synced online' : content.origin === 'cache' ? 'offline copy' : 'built-in'}</p>
     </main>`, 'menu');
   ui.querySelectorAll<HTMLButtonElement>('[data-exam]').forEach((b) =>
     b.addEventListener('click', () => openExam(exams.find((e) => e.id === b.dataset.exam)!)));
   document.getElementById('cont-exam')?.addEventListener('click', () => last && openExam(last));
+  $('#atlas').addEventListener('click', () => {
+    runner.stop();
+    void openAtlas({
+      show, home, esc,
+      addXp(n) {
+        const lad = ladderFor(localStorage.getItem(LAST_EXAM) ?? undefined);
+        const before = rankFor(profile.xp, lad).name;
+        profile.xp += n;
+        saveProfile(profile);
+        const after = rankFor(profile.xp, lad).name;
+        return after !== before ? after : null;
+      },
+    });
+  });
   $('#settings').addEventListener('click', settings);
 }
 

@@ -1,0 +1,136 @@
+{
+  "reviewed": "2026-12-31",
+  "note": "Membership as listed on each organisation's own site as of 2026. Members use Natural Earth country codes (Palestine is PSX).",
+  "blocs": [
+    {
+      "id": "saarc", "name": "SAARC", "full": "South Asian Association for Regional Cooperation", "color": "#38e1ff",
+      "founded": "8 December 1985, Dhaka", "hq": "Kathmandu, Nepal", "pakistan": "Founding member",
+      "members": ["AFG", "BGD", "BTN", "IND", "MDV", "NPL", "PAK", "LKA"],
+      "facts": [
+        "Seven countries founded it; Afghanistan joined in 2007 as the eighth member.",
+        "The 19th summit was due in Islamabad in 2016 but was called off after India pulled out. No summit has been held since Kathmandu in 2014.",
+        "Its free-trade deal is SAFTA, signed in 2004."
+      ]
+    },
+    {
+      "id": "eco", "name": "ECO", "full": "Economic Cooperation Organization", "color": "#5cff9d",
+      "founded": "1985, by Iran, Pakistan and Turkey", "hq": "Tehran, Iran", "pakistan": "Founding member",
+      "members": ["AFG", "AZE", "IRN", "KAZ", "KGZ", "PAK", "TJK", "TUR", "TKM", "UZB"],
+      "facts": [
+        "It grew out of Regional Cooperation for Development (RCD), set up by the same three countries in 1964.",
+        "Seven more countries joined in 1992, after the Soviet Union broke up, taking it to ten.",
+        "Every member is a Muslim-majority country."
+      ]
+    },
+    {
+      "id": "sco", "name": "SCO", "full": "Shanghai Cooperation Organisation", "color": "#ff7a59",
+      "founded": "15 June 2001, Shanghai", "hq": "Beijing, China", "pakistan": "Full member since 2017",
+      "members": ["CHN", "RUS", "KAZ", "KGZ", "TJK", "UZB", "IND", "PAK", "IRN", "BLR"],
+      "facts": [
+        "It began as the 'Shanghai Five' in 1996; Uzbekistan joined in 2001 when the SCO was formed.",
+        "Pakistan and India became full members together at the 2017 Astana summit. Iran joined in 2023 and Belarus in 2024.",
+        "Its anti-terror body, RATS, is based in Tashkent."
+      ]
+    },
+    {
+      "id": "oic", "name": "OIC", "full": "Organisation of Islamic Cooperation", "color": "#3ddc84",
+      "founded": "25 September 1969, Rabat", "hq": "Jeddah, Saudi Arabia", "pakistan": "Founding member",
+      "members": ["AFG", "ALB", "DZA", "AZE", "BHR", "BGD", "BEN", "BRN", "BFA", "CMR", "TCD", "COM", "DJI", "EGY", "GAB", "GMB", "GIN", "GNB", "GUY", "IDN", "IRN", "IRQ", "CIV", "JOR", "KAZ", "KWT", "KGZ", "LBN", "LBY", "MYS", "MDV", "MLI", "MRT", "MAR", "MOZ", "NER", "NGA", "OMN", "PAK", "PSX", "QAT", "SAU", "SEN", "SLE", "SOM", "SDN", "SUR", "SYR", "TJK", "TGO", "TUN", "TUR", "TKM", "UGA", "ARE", "UZB", "YEM"],
+      "facts": [
+        "With 57 members it is the second-largest intergovernmental body after the United Nations.",
+        "It was set up after the arson attack on Al-Aqsa Mosque in August 1969.",
+        "Pakistan hosted the second Islamic Summit in Lahore in 1974."
+      ]
+    },
+    {
+      "id": "gcc", "name": "GCC", "full": "Gulf Cooperation Council", "color": "#ffd166",
+      "founded": "25 May 1981, Abu Dhabi", "hq": "Riyadh, Saudi Arabia", "pakistan": "Not a member",
+      "members": ["SAU", "KWT", "ARE", "QAT", "BHR", "OMN"],
+      "facts": [
+        "All six members are Arab monarchies on the Persian Gulf.",
+        "Iraq and Yemen border members but are not part of it.",
+        "Its joint defence force is called the Peninsula Shield."
+      ]
+    },
+    {
+      "id": "asean", "name": "ASEAN", "full": "Association of Southeast Asian Nations", "color": "#b388ff",
+      "founded": "8 August 1967, Bangkok", "hq": "Jakarta, Indonesia", "pakistan": "Not a member; a dialogue partner",
+      "members": ["BRN", "KHM", "IDN", "LAO", "MYS", "MMR", "PHL", "SGP", "THA", "VNM", "TLS"],
+      "facts": [
+        "Five countries signed the Bangkok Declaration: Indonesia, Malaysia, the Philippines, Singapore and Thailand.",
+        "Timor-Leste became the 11th member in October 2025.",
+        "Pakistan joins its security talks through the ASEAN Regional Forum."
+      ]
+    },
+    {
+      "id": "d8", "name": "D-8", "full": "Developing-8 Organization for Economic Cooperation", "color": "#4dd0e1",
+      "founded": "15 June 1997, Istanbul", "hq": "Istanbul, Turkey", "pakistan": "Founding member",
+      "members": ["BGD", "EGY", "IDN", "IRN", "MYS", "NGA", "PAK", "TUR", "AZE"],
+      "facts": [
+        "The idea came from Turkey's Prime Minister Necmettin Erbakan.",
+        "Azerbaijan joined in December 2024 as the ninth member.",
+        "All members are large Muslim-majority developing countries."
+      ]
+    },
+    {
+      "id": "brics", "name": "BRICS", "full": "Brazil, Russia, India, China, South Africa and partners", "color": "#ff8fab",
+      "founded": "2009 (first BRIC summit, Yekaterinburg)", "hq": "No headquarters; its New Development Bank is in Shanghai", "pakistan": "Applied in 2023; not a member",
+      "members": ["BRA", "RUS", "IND", "CHN", "ZAF", "EGY", "ETH", "IRN", "ARE", "IDN"],
+      "facts": [
+        "South Africa joined in 2010, turning BRIC into BRICS.",
+        "Egypt, Ethiopia, Iran and the UAE joined in January 2024, and Indonesia in January 2025.",
+        "Saudi Arabia was invited in 2023 but has not formally confirmed membership."
+      ]
+    },
+    {
+      "id": "arab", "name": "Arab League", "full": "League of Arab States", "color": "#f4a261",
+      "founded": "22 March 1945, Cairo", "hq": "Cairo, Egypt", "pakistan": "Not a member",
+      "members": ["DZA", "BHR", "COM", "DJI", "EGY", "IRQ", "JOR", "KWT", "LBN", "LBY", "MRT", "MAR", "OMN", "PSX", "QAT", "SAU", "SOM", "SDN", "SYR", "TUN", "ARE", "YEM"],
+      "facts": [
+        "Six countries founded it: Egypt, Iraq, Jordan, Lebanon, Saudi Arabia and Syria (Yemen joined weeks later).",
+        "Its headquarters moved to Tunis from 1979 to 1990, after Egypt's peace treaty with Israel.",
+        "It spans two continents, from Mauritania to Oman."
+      ]
+    },
+    {
+      "id": "opec", "name": "OPEC", "full": "Organization of the Petroleum Exporting Countries", "color": "#e0b973",
+      "founded": "14 September 1960, Baghdad", "hq": "Vienna, Austria", "pakistan": "Not a member",
+      "members": ["DZA", "COG", "GNQ", "GAB", "IRN", "IRQ", "KWT", "LBY", "NGA", "SAU", "ARE", "VEN"],
+      "facts": [
+        "The five founders were Iran, Iraq, Kuwait, Saudi Arabia and Venezuela.",
+        "Its headquarters is in Vienna, outside any member country.",
+        "Qatar left in 2019, Ecuador in 2020 and Angola in 2024."
+      ]
+    },
+    {
+      "id": "eu", "name": "EU", "full": "European Union", "color": "#6ea8ff",
+      "founded": "1 November 1993 (Maastricht Treaty)", "hq": "Brussels, Belgium", "pakistan": "Not a member; Pakistan has GSP+ trade status with it",
+      "members": ["AUT", "BEL", "BGR", "HRV", "CYP", "CZE", "DNK", "EST", "FIN", "FRA", "DEU", "GRC", "HUN", "IRL", "ITA", "LVA", "LTU", "LUX", "MLT", "NLD", "POL", "PRT", "ROU", "SVK", "SVN", "ESP", "SWE"],
+      "facts": [
+        "The United Kingdom left on 31 January 2020, leaving 27 members.",
+        "Croatia was the latest to join, in 2013.",
+        "Its parliament sits in Strasbourg and Brussels."
+      ]
+    },
+    {
+      "id": "nato", "name": "NATO", "full": "North Atlantic Treaty Organization", "color": "#90caf9",
+      "founded": "4 April 1949, Washington", "hq": "Brussels, Belgium", "pakistan": "Not a member; a major non-NATO ally of the US since 2004",
+      "members": ["ALB", "BEL", "BGR", "CAN", "HRV", "CZE", "DNK", "EST", "FIN", "FRA", "DEU", "GRC", "HUN", "ISL", "ITA", "LVA", "LTU", "LUX", "MNE", "NLD", "MKD", "NOR", "POL", "PRT", "ROU", "SVK", "SVN", "ESP", "SWE", "TUR", "GBR", "USA"],
+      "facts": [
+        "Article 5 says an attack on one member is an attack on all.",
+        "Finland joined in 2023 and Sweden in 2024, taking it to 32.",
+        "Turkey is the only Muslim-majority member."
+      ]
+    },
+    {
+      "id": "g7", "name": "G7", "full": "Group of Seven", "color": "#cfd8dc",
+      "founded": "1975 (as G6, Rambouillet); Canada joined in 1976", "hq": "No headquarters; the chair rotates yearly", "pakistan": "Not a member",
+      "members": ["CAN", "FRA", "DEU", "ITA", "JPN", "GBR", "USA"],
+      "facts": [
+        "The European Union also takes part in every summit.",
+        "Russia joined in 1998 to make the G8 but was suspended in 2014 over Crimea.",
+        "All seven are large advanced economies."
+      ]
+    }
+  ]
+}

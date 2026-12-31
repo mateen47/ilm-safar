@@ -43,6 +43,17 @@ Controls: ← → / A D to steer · 1–4 jump to a lane · hold Space (or the F
 - **Readable gates**: answer signs scale with distance, so you can read them from the moment they appear. They settle onto their gates as they arrive.
 - **Mastery rings** for each subject.
 
+## Atlas (maps and world organisations)
+
+A separate section on the home screen for geography questions: countries, capitals, Pakistan's provinces and cities, and blocs.
+
+- **Maps:** Pakistan, South Asia, Middle East, Asia, Africa, Europe, Americas, Oceania and the whole world. Drag to pan, pinch or use + − to zoom. Countries too small to tap get a round target.
+- **Games:** Explore (tap a place to learn its name, capital and blocs), Place it (drag the name onto the map), Find it (tap against a 12-second clock), Capitals, and Pin the city (Pakistan; scored by distance in km).
+- **Organisations:** SAARC, ECO, SCO, OIC, GCC, ASEAN, D-8, BRICS, Arab League, OPEC, EU, NATO and G7. Each has a map of its members, key facts, a member tour, and Build the bloc (tap every member from memory). There is also a mixed organisations quiz.
+- Missed places come back sooner: each place has a small memory box in `localStorage` (`ilm.atlas.v1`). XP counts towards the same rank.
+
+**Data:** `public/atlas/world.json` and `pakistan.json` are built from [Natural Earth](https://www.naturalearthdata.com/) (public domain) by `scripts/atlas/build-maps.mjs`. The world map uses Natural Earth's Pakistan point of view. Indian Illegally Occupied Jammu & Kashmir is shown hatched as disputed territory, as on Pakistan's official map. To rebuild, download the Natural Earth 10m files (admin-0 Pakistan view, admin-1, populated places) and run `npm i mapshaper` then `node scripts/atlas/build-maps.mjs public/atlas <dir>`. Bloc membership is in `public/atlas/blocs.json`; review it when a country joins or leaves.
+
 ## Keeping content up to date
 
 All questions are JSON in `public/content/` (`manifest.json` plus `packs/*.json`). The game is published to GitHub Pages, and each copy of the game checks the hosted `manifest.json` on launch. When its version is higher, the game downloads the new packs and caches them for offline play. Students never need an app update.
