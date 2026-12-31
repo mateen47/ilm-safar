@@ -205,33 +205,79 @@ function header() {
   </header>`;
 }
 
-/** The exam card's tag: your progress there, never the size of the question bank. */
-function examTag(e: ExamDef) {
+/** How each exam looks on the home screen. Titles and subtitles stay short for phones. */
+const EXAM_LOOK: Record<string, { icon: string; color: string; name?: string; short: string }> = {
+  pms: { icon: '🏛️', color: '#38e1ff', short: 'Provincial civil service · PPSC, SPSC…' },
+  css: { icon: '🎖️', color: '#b388ff', short: 'Federal civil service · FPSC' },
+  mdcat: { icon: '🩺', color: '#5cff9d', short: 'Medical & dental entry test' },
+  ecat: { icon: '⚙️', color: '#ffa94d', short: 'UET engineering entry test' },
+  nts: { icon: '💼', color: '#ffd166', name: 'Job Tests', short: 'PPSC, FPSC & NTS job tests' },
+};
+const look = (e: ExamDef) => EXAM_LOOK[e.id] ?? { icon: '📘', color: '#38e1ff', short: e.subtitle };
+
+/** Your mastery of an exam, 0 to 1. Shown instead of the size of the question bank. */
+function examMastery(e: ExamDef) {
   const packs = packsOf(e);
   const total = packs.reduce((n, p) => n + p.questions.length, 0);
-  const pct = total ? Math.round(packs.reduce((n, p) => n + mastery(profile, p) * p.questions.length, 0) / total * 100) : 0;
-  return pct > 0 ? `${pct}% mastered` : `${packs.length} subjects`;
+  return total ? packs.reduce((n, p) => n + mastery(profile, p) * p.questions.length, 0) / total : 0;
+}
+
+const LAST_EXAM = 'ilm.lastExam';
+function openExam(e: ExamDef) {
+  exam = e;
+  try { localStorage.setItem(LAST_EXAM, e.id); } catch { /* private mode */ }
+  examScreen();
 }
 
 function home() {
   runner.stop();
   runner.setAccent('#38e1ff');
+  const exams = content.manifest.exams;
+  const lastId = localStorage.getItem(LAST_EXAM);
+  const last = exams.find((e) => e.id === lastId && e.status !== 'soon');
+  const rk = rankFor(profile.xp, ladderFor(last?.id));
+  const dailyDone = profile.lastDaily === today();
+  let contNote = dailyDone ? 'Daily Gauntlet done ✓ · pick a game' : "Today's Daily Gauntlet is ready";
+  if (last && localStorage.getItem(`ilm.mock.${last.id}`)) contNote = 'You have a Mock Paper in progress';
+  const games = [['🏃', 'Run'], ['📝', 'Mock Paper'], ['🧩', 'Match Up'], ['🪢', 'Tug of War'], ['🏔️', 'Climb K2'], ['🔥', 'Daily Gauntlet']];
   show(`${header()}
     <main class="home">
-      <h1>Run through knowledge.</h1>
-      <p class="lead">Every question is a set of gates rushing at you. Steer into the right answer. Miss, and time freezes to show you <i>why</i>. What you miss comes back until you own it.</p>
+      <section class="hello">
+        <h1>Study by playing.</h1>
+        <p class="lead">Exam questions for PMS, CSS, MDCAT, ECAT and job tests, turned into games. What you miss comes back until you know it.</p>
+        <div class="chips">${games.map(([i, t]) => `<span>${i} ${t}</span>`).join('')}</div>
+      </section>
+      ${profile.xp > 0 ? `<div class="mystats">
+        <div><b>${profile.xp.toLocaleString('en-US')}</b><span>XP</span></div>
+        <div class="wide"><b>${esc(rk.name)}</b><span>Your rank${last ? ` · ${esc(look(last).name ?? last.title)}` : ''}</span></div>
+      </div>` : ''}
+      ${last ? `<button class="continue" id="cont-exam" style="--c:${look(last).color}">
+        <i>${look(last).icon}</i>
+        <div><small>Continue</small><b>${esc(look(last).name ?? last.title)}</b><span>${contNote}</span></div>
+        ${ring(examMastery(last), look(last).color)}
+      </button>` : ''}
+      <h2>${last ? 'All exams' : 'Choose your exam'}</h2>
       <div class="exams">
-        ${content.manifest.exams.map((e) => `
-          <button class="exam ${e.status}" data-exam="${e.id}" ${e.status === 'soon' ? 'disabled' : ''}>
-            <div class="et">${esc(e.title)}</div>
-            <div class="es">${esc(e.subtitle)}</div>
-            ${e.status === 'soon' ? '<span class="tag">Coming soon</span>' : `<span class="tag live">${examTag(e)}</span>`}
-          </button>`).join('')}
+        ${exams.map((e) => {
+          const L = look(e);
+          const pct = examMastery(e);
+          return `<button class="exam ${e.status}" data-exam="${e.id}" style="--c:${L.color}" ${e.status === 'soon' ? 'disabled' : ''}>
+            <i>${L.icon}</i>
+            <div class="ex-txt">
+              <div class="et">${esc(L.name ?? e.title)}</div>
+              <div class="es">${esc(L.short)}</div>
+              ${e.status === 'soon' ? '<span class="tag">Coming soon</span>'
+                : `<div class="ex-prog"><u style="width:${Math.max(2, pct * 100)}%"></u></div><div class="ex-pct">${pct > 0 ? `${Math.round(pct * 100)}% mastered` : 'Not started'}</div>`}
+            </div>
+            <em>›</em>
+          </button>`;
+        }).join('')}
       </div>
       <p class="fine">Content ${esc(content.manifest.updated)} · v${content.manifest.version} · ${content.origin === 'remote' ? 'synced online' : content.origin === 'cache' ? 'offline copy' : 'built-in'}</p>
     </main>`, 'menu');
   ui.querySelectorAll<HTMLButtonElement>('[data-exam]').forEach((b) =>
-    b.addEventListener('click', () => { exam = content.manifest.exams.find((e) => e.id === b.dataset.exam)!; examScreen(); }));
+    b.addEventListener('click', () => openExam(exams.find((e) => e.id === b.dataset.exam)!)));
+  document.getElementById('cont-exam')?.addEventListener('click', () => last && openExam(last));
   $('#settings').addEventListener('click', settings);
 }
 
@@ -245,6 +291,14 @@ function gameBest(k: StudyKind | 'run', examId: string): string {
   const n = b('match'); return n ? `Best ${n}` : '';
 }
 
+/** One line per game on the exam screen; the variants show once you tap it. */
+const GAME_LINE: Record<StudyKind | 'run', string> = {
+  run: 'Steer into the right answer in 3D',
+  mock: 'Timed papers, marked at the end',
+  match: 'Link questions to their answers',
+  tug: 'Race Ustad Bot to each answer',
+  ladder: '12 questions to the 8,611 m summit',
+};
 const RUN_CARD = { title: 'Run', icon: '🏃', color: '#38e1ff', blurb: 'Steer through answer gates in 3D. Sprint, Blitz, Survival, Fact or Fake, Boss Battle and more.' };
 
 function examScreen() {
@@ -261,17 +315,18 @@ function examScreen() {
   show(`${header()}
     <main class="exam-screen">
       <button class="back" id="back">← Exams</button>
-      <div class="ex-head"><h1>${esc(e.title)}</h1>${ring(pct, '#38e1ff')}</div>
-      <div class="modes">
-        <button class="mode daily" id="daily" ${dailyDone ? 'disabled' : ''}>
-          <b>Daily Gauntlet</b><span>${dailyDone ? 'Done for today. Come back tomorrow.' : `10 mixed questions, same for everyone today. Keeps your streak${apiEnabled ? ' and ranks you against everyone' : ''}.`}</span></button>
-      </div>
+      <div class="ex-head" style="--c:${look(e).color}"><i>${look(e).icon}</i><div><h1>${esc(look(e).name ?? e.title)}</h1><p>${esc(look(e).short)}</p></div>${ring(pct, look(e).color)}</div>
+      <button class="daily-cta" id="daily" ${dailyDone ? 'disabled' : ''}>
+        <i>🔥</i>
+        <div><b>Daily Gauntlet</b><span>${dailyDone ? 'Done for today ✓ New questions at midnight.' : `10 questions, the same for everyone today${apiEnabled ? '. Compete on the leaderboard' : ''}.`}</span></div>
+        ${dailyDone ? '' : '<u>Play ▶</u>'}
+      </button>
       <div class="h2row"><h2>Games</h2>${apiEnabled ? '<button class="lb-btn" id="boards">🏆 Leaderboards</button>' : ''}</div>
       <div class="games">
         ${games.map(([k, g]) => {
-          const best = gameBest(k, e.id);
+          const best = k === 'mock' && localStorage.getItem(`ilm.mock.${e.id}`) ? '▶ Paper in progress' : gameBest(k, e.id);
           return `<button class="game" data-game="${k}" style="--c:${g.color}">
-            <i>${g.icon}</i><b>${g.title}</b><span>${g.blurb}</span>${best ? `<em>${best}</em>` : ''}<u>›</u></button>`;
+            <i>${g.icon}</i><b>${g.title}</b><span>${GAME_LINE[k]}</span>${best ? `<em>${best}</em>` : ''}<u>›</u></button>`;
         }).join('')}
       </div>
     </main>`, 'menu');
