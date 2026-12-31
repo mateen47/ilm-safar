@@ -63,6 +63,8 @@ export const COLOR = '#4dd0e1';
 const fitOf = (def: MapDef, set: Country[]) => (def.id === 'world' ? undefined : set.filter((c) => !def.noFit?.includes(c.id)).map((c) => c.id));
 
 export let env!: AtlasEnv;
+/** For sections outside the Atlas (the Constitution) that reuse its screens, memory and results. */
+export function setEnv(e: AtlasEnv) { env = e; }
 export const E = (s: string) => env.esc(s);
 
 /** Entry point: the Atlas screen. */
@@ -153,15 +155,15 @@ export function toast(text: string, kind: 'good' | 'bad' | '' = '') {
   clearTimeout((t as any)._h); (t as any)._h = window.setTimeout(() => (t.className = 'at-toast'), 1500);
 }
 
-export interface Outcome { title: string; color: string; headline: string; stats: [string, string][]; xp: number; missed: string[]; again: () => void; back: () => void }
+export interface Outcome { title: string; color: string; section?: [icon: string, name: string]; headline: string; stats: [string, string][]; xp: number; missed: string[]; again: () => void; back: () => void }
 export function results(o: Outcome) {
   const promo = env.addXp(o.xp);
   env.show(`
     <main class="results" style="--c:${o.color}">
       <div class="res-card">
-        <div class="res-icon">🌍</div>
+        <div class="res-icon">${o.section?.[0] ?? '🌍'}</div>
         <h1>${E(o.headline)}</h1>
-        <div class="res-sub">Atlas · ${E(o.title)}</div>
+        <div class="res-sub">${E(o.section?.[1] ?? 'Atlas')} · ${E(o.title)}</div>
         <div class="res-stats">${o.stats.map(([v, l]) => `<div><b>${E(v)}</b><span>${E(l)}</span></div>`).join('')}</div>
         <div class="promo">+${o.xp} XP</div>
         ${promo ? `<div class="promo">Promoted to <b>${E(promo)}</b></div>` : ''}

@@ -58,6 +58,17 @@ A separate section on the home screen for geography questions: countries, capita
 
 **Data:** `public/atlas/world.json` and `pakistan.json` are built from [Natural Earth](https://www.naturalearthdata.com/) (public domain) by `scripts/atlas/build-maps.mjs`. The world map uses Natural Earth's Pakistan point of view. Indian Illegally Occupied Jammu & Kashmir is shown hatched as disputed territory, as on Pakistan's official map. To rebuild, download the Natural Earth 10m files (admin-0 Pakistan view, admin-1, populated places) and run `npm i mapshaper` then `node scripts/atlas/build-maps.mjs public/atlas <dir>`. Rivers come from Natural Earth's river centrelines; some smaller Pakistani rivers and the pass locations are drawn by hand in the build script. Flags are from [flag-icons](https://github.com/lipis/flag-icons) (MIT, `public/atlas/flags/LICENSE.txt`). Bloc membership and timelines are in `public/atlas/blocs.json`; review it when a country joins or leaves.
 
+## Constitution of Pakistan
+
+A section of its own (📜 on the home screen), in `src/constitution/constitution.ts`:
+
+- **History graph**: 32 events from the Government of India Act 1935 to the Twenty-seventh Amendment (2025), drawn like a GitHub commit graph. Constitutions are releases (v1956, v1962, v1973), martial-law periods are red side branches that fork off main and merge back, and main is dashed while the Constitution was suspended. Tap an event to see its diff: what it added (+), removed (−) and changed (~), with facts and links to the Articles it touched.
+- **Browse the 1973 Constitution**: Parts and Chapters as folders, 96 key Articles as files, each summarised in plain words, with a search box, the amendment that added it, and its history.
+- **Games**: a Constitution quiz (years, which change brought in or removed something, what was in force in a given year, Articles), an Articles quiz, and Put them in order. Misses come back sooner.
+- **Exam pack**: `constitution` (45 questions) is part of PMS, CSS and the job tests.
+
+Data: `public/atlas/constitution.json`, built by `python3 scripts/constitution/build-data.py`. The pack is built by `scripts/constitution/build-pack.py`. Summaries are for study, not the legal text; recent amendments should be checked against the official text.
+
 ## Keeping content up to date
 
 All questions are JSON in `public/content/` (`manifest.json` plus `packs/*.json`). The game is published to GitHub Pages, and each copy of the game checks the hosted `manifest.json` on launch. When its version is higher, the game downloads the new packs and caches them for offline play. Students never need an app update.

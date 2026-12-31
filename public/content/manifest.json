@@ -1,5 +1,5 @@
 {
-  "version": 12,
+  "version": 13,
   "updated": "2026-12-31",
   "exams": [
     {
@@ -10,6 +10,7 @@
       "packs": [
         "pp-civil",
         "pak-affairs",
+        "constitution",
         "current-affairs",
         "whos-who",
         "islamiat",
@@ -27,6 +28,7 @@
       "packs": [
         "pp-civil",
         "pak-affairs",
+        "constitution",
         "current-affairs",
         "whos-who",
         "islamiat",
@@ -72,6 +74,7 @@
         "pp-jobs",
         "gk-world",
         "pak-affairs",
+        "constitution",
         "current-affairs",
         "whos-who",
         "islamiat",
@@ -88,6 +91,11 @@
     {
       "id": "pak-affairs",
       "file": "packs/pak-affairs.json",
+      "version": 1
+    },
+    {
+      "id": "constitution",
+      "file": "packs/constitution.json",
       "version": 1
     },
     {

@@ -1,0 +1,549 @@
+{
+  "id": "constitution",
+  "title": "Constitution of Pakistan",
+  "icon": "📜",
+  "color": "#ffb74d",
+  "reviewed": "2026-12-31",
+  "questions": [
+    {
+      "id": "co-001",
+      "q": "The Objectives Resolution was moved in the Constituent Assembly by:",
+      "options": [
+        "Liaquat Ali Khan",
+        "Quaid-e-Azam Muhammad Ali Jinnah",
+        "Khawaja Nazimuddin",
+        "Maulvi Tamizuddin Khan"
+      ],
+      "answer": 0,
+      "explain": "Prime Minister Liaquat Ali Khan moved it on 7 March 1949; the Assembly adopted it on 12 March 1949."
+    },
+    {
+      "id": "co-002",
+      "q": "The Objectives Resolution was adopted in:",
+      "options": [
+        "1947",
+        "1949",
+        "1950",
+        "1956"
+      ],
+      "answer": 1,
+      "explain": "The first Constituent Assembly adopted it on 12 March 1949. It later became the preamble of all three constitutions."
+    },
+    {
+      "id": "co-003",
+      "q": "The Objectives Resolution became a substantive part of the Constitution through Article 2A in:",
+      "options": [
+        "1973",
+        "1977",
+        "1985",
+        "2010"
+      ],
+      "answer": 2,
+      "explain": "Zia-ul-Haq's Revival of the Constitution Order 1985 inserted Article 2A, later confirmed by the Eighth Amendment."
+    },
+    {
+      "id": "co-004",
+      "q": "Pakistan's first Constituent Assembly was dissolved in 1954 by Governor-General:",
+      "options": [
+        "Iskander Mirza",
+        "Khawaja Nazimuddin",
+        "Ayub Khan",
+        "Ghulam Muhammad"
+      ],
+      "answer": 3,
+      "explain": "Ghulam Muhammad dissolved it on 24 October 1954. Its President, Maulvi Tamizuddin Khan, challenged this in court."
+    },
+    {
+      "id": "co-005",
+      "q": "The Muhammad Ali Bogra Formula (1953) proposed:",
+      "options": [
+        "A two-house legislature balancing East and West Pakistan",
+        "One Unit for West Pakistan",
+        "A presidential system",
+        "Separate electorates for minorities"
+      ],
+      "answer": 0,
+      "explain": "It proposed a lower house by population and an upper house with equal seats for the units, with parity in joint sessions."
+    },
+    {
+      "id": "co-006",
+      "q": "One Unit merged the provinces of West Pakistan in:",
+      "options": [
+        "1951",
+        "1955",
+        "1958",
+        "1962"
+      ],
+      "answer": 1,
+      "explain": "The Establishment of West Pakistan Act 1955 created One Unit on 14 October 1955, with Lahore as its capital."
+    },
+    {
+      "id": "co-007",
+      "q": "One Unit was dissolved on:",
+      "options": [
+        "14 August 1973",
+        "16 December 1971",
+        "1 July 1970",
+        "23 March 1956"
+      ],
+      "answer": 2,
+      "explain": "Yahya Khan's Legal Framework Order ended One Unit; Punjab, Sindh, NWFP and Balochistan were restored on 1 July 1970."
+    },
+    {
+      "id": "co-008",
+      "q": "Who was the first President of Pakistan under the 1956 Constitution?",
+      "options": [
+        "Ghulam Muhammad",
+        "Ayub Khan",
+        "Fazal Elahi Chaudhry",
+        "Iskander Mirza"
+      ],
+      "answer": 3,
+      "explain": "Major General Iskander Mirza became President when the Constitution came into force on 23 March 1956."
+    },
+    {
+      "id": "co-009",
+      "q": "The 1956 Constitution had a legislature that was:",
+      "options": [
+        "Unicameral, with parity between East and West Pakistan",
+        "Bicameral, with a Senate",
+        "Unicameral, by population only",
+        "Elected by Basic Democrats"
+      ],
+      "answer": 0,
+      "explain": "It had a single National Assembly of 300 members, half from each wing."
+    },
+    {
+      "id": "co-010",
+      "q": "The 1956 Constitution was abrogated and the first martial law imposed on:",
+      "options": [
+        "27 October 1958",
+        "7 October 1958",
+        "25 March 1969",
+        "5 July 1977"
+      ],
+      "answer": 1,
+      "explain": "President Iskander Mirza abrogated it on 7 October 1958; General Ayub Khan removed Mirza on 27 October."
+    },
+    {
+      "id": "co-011",
+      "q": "The Supreme Court accepted the 1958 martial law, citing Kelsen's theory, in the:",
+      "options": [
+        "Asma Jilani case",
+        "Nusrat Bhutto case",
+        "Dosso case",
+        "Zafar Ali Shah case"
+      ],
+      "answer": 2,
+      "explain": "In State v. Dosso (1958), Chief Justice Muhammad Munir treated the coup as a successful revolution that created a new legal order."
+    },
+    {
+      "id": "co-012",
+      "q": "The 1962 Constitution introduced:",
+      "options": [
+        "A parliamentary system",
+        "A two-house Parliament",
+        "Adult franchise for the President",
+        "A presidential system"
+      ],
+      "answer": 3,
+      "explain": "Ayub Khan's constitution made the President head of government, elected indirectly by 80,000 Basic Democrats."
+    },
+    {
+      "id": "co-013",
+      "q": "Under the 1962 Constitution, the President was elected by:",
+      "options": [
+        "80,000 Basic Democrats",
+        "Direct adult franchise",
+        "The National Assembly only",
+        "The provincial governors"
+      ],
+      "answer": 0,
+      "explain": "The Basic Democrats formed the electoral college for the President and the assemblies."
+    },
+    {
+      "id": "co-014",
+      "q": "The 1962 Constitution was based on the report of the:",
+      "options": [
+        "Munir Commission",
+        "Shahabuddin Commission",
+        "Hamoodur Rahman Commission",
+        "Cornelius Commission"
+      ],
+      "answer": 1,
+      "explain": "Ayub Khan's Constitution Commission under Justice Muhammad Shahabuddin reported in 1961."
+    },
+    {
+      "id": "co-015",
+      "q": "The Legal Framework Order 1970 was issued by:",
+      "options": [
+        "Ayub Khan",
+        "Zulfikar Ali Bhutto",
+        "Yahya Khan",
+        "Zia-ul-Haq"
+      ],
+      "answer": 2,
+      "explain": "It set the rules for the 1970 elections: one person, one vote, and seats by population."
+    },
+    {
+      "id": "co-016",
+      "q": "In the Asma Jilani case (1972), the Supreme Court declared illegal the martial law of:",
+      "options": [
+        "Ayub Khan",
+        "Zia-ul-Haq",
+        "Pervez Musharraf",
+        "Yahya Khan"
+      ],
+      "answer": 3,
+      "explain": "It called Yahya Khan a usurper and overruled the Dosso judgment."
+    },
+    {
+      "id": "co-017",
+      "q": "The Interim Constitution of Pakistan came into force on:",
+      "options": [
+        "21 April 1972",
+        "16 December 1971",
+        "10 April 1973",
+        "14 August 1973"
+      ],
+      "answer": 0,
+      "explain": "It ended martial law and stayed in force until the 1973 Constitution."
+    },
+    {
+      "id": "co-018",
+      "q": "The National Assembly passed the 1973 Constitution on:",
+      "options": [
+        "14 August 1973",
+        "10 April 1973",
+        "23 March 1973",
+        "21 April 1972"
+      ],
+      "answer": 1,
+      "explain": "It was passed on 10 April 1973 and came into force on 14 August 1973."
+    },
+    {
+      "id": "co-019",
+      "q": "Which constitution first gave Pakistan a two-house (bicameral) Parliament?",
+      "options": [
+        "Constitution of 1956",
+        "Constitution of 1962",
+        "Constitution of 1973",
+        "Interim Constitution 1972"
+      ],
+      "answer": 2,
+      "explain": "The 1956 and 1962 constitutions had a single National Assembly. The 1973 Constitution added the Senate."
+    },
+    {
+      "id": "co-020",
+      "q": "When it came into force, the 1973 Constitution had:",
+      "options": [
+        "234 Articles in 6 Parts",
+        "250 Articles in 10 Parts",
+        "300 Articles in 14 Parts",
+        "280 Articles in 12 Parts"
+      ],
+      "answer": 3,
+      "explain": "It had 280 Articles in 12 Parts, plus Schedules."
+    },
+    {
+      "id": "co-021",
+      "q": "The Second Amendment (1974) to the 1973 Constitution concerned:",
+      "options": [
+        "The definition of a Muslim",
+        "Recognition of Bangladesh",
+        "Provincial autonomy",
+        "Military courts"
+      ],
+      "answer": 0,
+      "explain": "It defined who is a Muslim for the Constitution and law, and declared Ahmadis non-Muslims."
+    },
+    {
+      "id": "co-022",
+      "q": "Article 58(2)(b), letting the President dissolve the National Assembly, was added in:",
+      "options": [
+        "1973",
+        "1985",
+        "1997",
+        "2010"
+      ],
+      "answer": 1,
+      "explain": "Zia-ul-Haq added it through the Revival of the Constitution Order, confirmed by the Eighth Amendment."
+    },
+    {
+      "id": "co-023",
+      "q": "Article 58(2)(b) was first removed by the:",
+      "options": [
+        "Eighth Amendment",
+        "Seventeenth Amendment",
+        "Thirteenth Amendment",
+        "Eighteenth Amendment"
+      ],
+      "answer": 2,
+      "explain": "The Thirteenth Amendment (1997) removed it. Musharraf restored it in 2002, and the Eighteenth Amendment removed it again in 2010."
+    },
+    {
+      "id": "co-024",
+      "q": "The anti-defection clause, Article 63A, was added by the:",
+      "options": [
+        "Thirteenth Amendment",
+        "Eighth Amendment",
+        "Twentieth Amendment",
+        "Fourteenth Amendment"
+      ],
+      "answer": 3,
+      "explain": "The Fourteenth Amendment (1997) lets a party unseat a member who defects or votes against it."
+    },
+    {
+      "id": "co-025",
+      "q": "The Federal Shariat Court was set up in:",
+      "options": [
+        "1980",
+        "1973",
+        "1985",
+        "1991"
+      ],
+      "answer": 0,
+      "explain": "Zia-ul-Haq added Chapter 3A to Part VII in 1980. The court examines whether laws are against the injunctions of Islam."
+    },
+    {
+      "id": "co-026",
+      "q": "NWFP was renamed Khyber Pakhtunkhwa by the:",
+      "options": [
+        "Seventeenth Amendment",
+        "Eighteenth Amendment",
+        "Nineteenth Amendment",
+        "Twenty-fifth Amendment"
+      ],
+      "answer": 1,
+      "explain": "The Eighteenth Amendment (2010) changed the name."
+    },
+    {
+      "id": "co-027",
+      "q": "The Concurrent Legislative List was abolished by the:",
+      "options": [
+        "Eighth Amendment",
+        "Seventeenth Amendment",
+        "Eighteenth Amendment",
+        "Twenty-sixth Amendment"
+      ],
+      "answer": 2,
+      "explain": "Its subjects went to the provinces or the Federal List when the Eighteenth Amendment was passed in 2010."
+    },
+    {
+      "id": "co-028",
+      "q": "The committee that drafted the Eighteenth Amendment was chaired by:",
+      "options": [
+        "Aitzaz Ahsan",
+        "Farooq H. Naek",
+        "Ishaq Dar",
+        "Raza Rabbani"
+      ],
+      "answer": 3,
+      "explain": "Senator Raza Rabbani chaired the Parliamentary Committee on Constitutional Reform."
+    },
+    {
+      "id": "co-029",
+      "q": "Article 25A of the Constitution provides free and compulsory education for children aged:",
+      "options": [
+        "5 to 16",
+        "4 to 14",
+        "6 to 18",
+        "5 to 12"
+      ],
+      "answer": 0,
+      "explain": "It was added by the Eighteenth Amendment in 2010."
+    },
+    {
+      "id": "co-030",
+      "q": "Article 19A of the Constitution gives every citizen the right to:",
+      "options": [
+        "A fair trial",
+        "Information",
+        "Education",
+        "A clean environment"
+      ],
+      "answer": 1,
+      "explain": "It was added in 2010. The right to a fair trial is Article 10A."
+    },
+    {
+      "id": "co-031",
+      "q": "The Federally Administered Tribal Areas (FATA) were merged into Khyber Pakhtunkhwa by the:",
+      "options": [
+        "Eighteenth Amendment",
+        "Twenty-first Amendment",
+        "Twenty-fifth Amendment",
+        "Twenty-sixth Amendment"
+      ],
+      "answer": 2,
+      "explain": "It was signed on 31 May 2018 and removed Article 247."
+    },
+    {
+      "id": "co-032",
+      "q": "Military courts for terrorism cases were first allowed by the:",
+      "options": [
+        "Twentieth Amendment",
+        "Twenty-third Amendment",
+        "Twenty-fifth Amendment",
+        "Twenty-first Amendment"
+      ],
+      "answer": 3,
+      "explain": "It was passed in January 2015, after the Army Public School attack, for two years. The Twenty-third Amendment extended it."
+    },
+    {
+      "id": "co-033",
+      "q": "Under the Twenty-sixth Amendment (2024), the Chief Justice of Pakistan is chosen:",
+      "options": [
+        "By a Special Parliamentary Committee from the three most senior judges",
+        "By seniority alone",
+        "By the President on the Prime Minister's advice alone",
+        "By the Supreme Judicial Council"
+      ],
+      "answer": 0,
+      "explain": "The Chief Justice now serves a fixed three-year term."
+    },
+    {
+      "id": "co-034",
+      "q": "The right to a clean and healthy environment was added as Article 9A by the:",
+      "options": [
+        "Eighteenth Amendment",
+        "Twenty-sixth Amendment",
+        "Twenty-fifth Amendment",
+        "Twenty-seventh Amendment"
+      ],
+      "answer": 1,
+      "explain": "It was added in October 2024."
+    },
+    {
+      "id": "co-035",
+      "q": "Which Article of the Constitution declares Islam the State religion?",
+      "options": [
+        "Article 1",
+        "Article 2A",
+        "Article 2",
+        "Article 31"
+      ],
+      "answer": 2,
+      "explain": "Article 2: Islam shall be the State religion of Pakistan."
+    },
+    {
+      "id": "co-036",
+      "q": "Abrogating or holding the Constitution in abeyance by force is high treason under:",
+      "options": [
+        "Article 5",
+        "Article 9",
+        "Article 245",
+        "Article 6"
+      ],
+      "answer": 3,
+      "explain": "Since 2010, Article 6 also says no court can validate such an act."
+    },
+    {
+      "id": "co-037",
+      "q": "To be elected President of Pakistan, a person must be a Muslim of at least:",
+      "options": [
+        "45 years",
+        "35 years",
+        "40 years",
+        "50 years"
+      ],
+      "answer": 0,
+      "explain": "Article 41(2) sets the age at 45; the President is elected by both Houses and the four Provincial Assemblies."
+    },
+    {
+      "id": "co-038",
+      "q": "A Senator's term of office is:",
+      "options": [
+        "4 years",
+        "6 years",
+        "5 years",
+        "3 years"
+      ],
+      "answer": 1,
+      "explain": "Senators serve six years, and half of them retire every three years."
+    },
+    {
+      "id": "co-039",
+      "q": "A Money Bill can be introduced only in the:",
+      "options": [
+        "Senate",
+        "Joint sitting of Parliament",
+        "National Assembly",
+        "Council of Common Interests"
+      ],
+      "answer": 2,
+      "explain": "Under Article 73, the Senate can only make recommendations on it, within 14 days."
+    },
+    {
+      "id": "co-040",
+      "q": "An Ordinance issued by the President, if not approved, lapses after:",
+      "options": [
+        "90 days",
+        "60 days",
+        "180 days",
+        "120 days"
+      ],
+      "answer": 3,
+      "explain": "Under Article 89, it must be laid before the National Assembly and lapses after 120 days."
+    },
+    {
+      "id": "co-041",
+      "q": "An amendment to the Constitution must be passed by each House of Parliament with:",
+      "options": [
+        "A two-thirds majority of its total membership",
+        "A simple majority of members present",
+        "Three-fourths of its total membership",
+        "A majority in a joint sitting"
+      ],
+      "answer": 0,
+      "explain": "Article 239 sets this rule."
+    },
+    {
+      "id": "co-042",
+      "q": "The Council of Common Interests is chaired by the:",
+      "options": [
+        "President",
+        "Prime Minister",
+        "Chairman Senate",
+        "Chief Justice of Pakistan"
+      ],
+      "answer": 1,
+      "explain": "Under Article 153 its members are the Prime Minister, the four Chief Ministers and three federal members."
+    },
+    {
+      "id": "co-043",
+      "q": "The National Finance Commission, which shares tax revenue between the Federation and the provinces, is set up under:",
+      "options": [
+        "Article 153",
+        "Article 156",
+        "Article 160",
+        "Article 172"
+      ],
+      "answer": 2,
+      "explain": "It must be constituted at intervals of not more than five years."
+    },
+    {
+      "id": "co-044",
+      "q": "The Council of Islamic Ideology has between:",
+      "options": [
+        "5 and 10 members",
+        "10 and 25 members",
+        "12 and 15 members",
+        "8 and 20 members"
+      ],
+      "answer": 3,
+      "explain": "Article 228 also says at least one member must be a woman."
+    },
+    {
+      "id": "co-045",
+      "q": "Under the Constitution, the national language of Pakistan is Urdu according to:",
+      "options": [
+        "Article 251",
+        "Article 260",
+        "Article 242",
+        "Article 228"
+      ],
+      "answer": 0,
+      "explain": "Article 251 also allows English for official purposes until arrangements are made to replace it."
+    }
+  ]
+}

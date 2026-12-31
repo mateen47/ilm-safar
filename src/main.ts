@@ -3,6 +3,7 @@ import { Runner, NORMAL_MODE, type RunStats, type RunMode } from './game/runner'
 import { loadContent, getSource, setSource, type LoadedContent } from './content/loader';
 import type { ExamDef, Pack, Question } from './content/types';
 import { openAtlas } from './atlas/atlas';
+import { openConstitution } from './constitution/constitution';
 import { STUDY, matchUp, tugOfWar, climbK2, stopArcade, type StudyKind, type GameResult, type Answered as ArcadeAnswered } from './games/arcade';
 import { mockPaper, playMockHero } from './games/mock';
 import { Capacitor } from '@capacitor/core';
@@ -282,26 +283,34 @@ function home() {
           </div>
           <em>›</em>
         </button>
+        <button class="exam live atlas-row" id="constitution" style="--c:#ffb74d">
+          <i>📜</i>
+          <div class="ex-txt">
+            <div class="et">Constitution</div>
+            <div class="es">1935 to today as a GitHub-style history, and the 1973 Constitution article by article</div>
+            <span class="tag">Explore · tap · quiz</span>
+          </div>
+          <em>›</em>
+        </button>
       </div>
       <p class="fine">Content ${esc(content.manifest.updated)} · v${content.manifest.version} · ${content.origin === 'remote' ? 'synced online' : content.origin === 'cache' ? 'offline copy' : 'built-in'}</p>
     </main>`, 'menu');
   ui.querySelectorAll<HTMLButtonElement>('[data-exam]').forEach((b) =>
     b.addEventListener('click', () => openExam(exams.find((e) => e.id === b.dataset.exam)!)));
   document.getElementById('cont-exam')?.addEventListener('click', () => last && openExam(last));
-  $('#atlas').addEventListener('click', () => {
-    runner.stop();
-    void openAtlas({
-      show, home, esc,
-      addXp(n) {
-        const lad = ladderFor(localStorage.getItem(LAST_EXAM) ?? undefined);
-        const before = rankFor(profile.xp, lad).name;
-        profile.xp += n;
-        saveProfile(profile);
-        const after = rankFor(profile.xp, lad).name;
-        return after !== before ? after : null;
-      },
-    });
-  });
+  const sectionEnv = {
+    show, home, esc,
+    addXp(n: number) {
+      const lad = ladderFor(localStorage.getItem(LAST_EXAM) ?? undefined);
+      const before = rankFor(profile.xp, lad).name;
+      profile.xp += n;
+      saveProfile(profile);
+      const after = rankFor(profile.xp, lad).name;
+      return after !== before ? after : null;
+    },
+  };
+  $('#atlas').addEventListener('click', () => { runner.stop(); void openAtlas(sectionEnv); });
+  $('#constitution').addEventListener('click', () => { runner.stop(); void openConstitution(sectionEnv); });
   $('#settings').addEventListener('click', settings);
 }
 
