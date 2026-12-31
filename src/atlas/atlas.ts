@@ -4,7 +4,8 @@
  * Capitals, Pin the city (Pakistan), and for organisations a member tour, Build the bloc, and a quiz.
  * Places you miss come back sooner (a small Leitner box per place, kept in localStorage).
  */
-import { MapView, type Shape } from './map';
+import { MapView, type Shape, type Line } from './map';
+import { riversScreen, passesScreen, flagsScreen, orgHistory, historyHome, flagImg } from './more';
 import { later, every, shuffle, onKey } from '../games/arcade';
 
 export interface AtlasEnv {
@@ -15,17 +16,20 @@ export interface AtlasEnv {
   addXp(n: number): string | null;
 }
 
-interface Country extends Shape { cont: string; sub: string; cap?: string; cp?: [number, number] }
-interface World { w: number; h: number; disputed: { d: string; label: string }; countries: Country[] }
+export interface Country extends Shape { cont: string; sub: string; cap?: string; cp?: [number, number] }
+export interface River extends Line { fact: string }
+export interface World { w: number; h: number; disputed: { d: string; label: string }; countries: Country[]; rivers?: River[] }
 interface Region extends Shape { cap?: string }
-interface City { n: string; xy: [number, number]; ll: [number, number] }
-interface Pak { w: number; h: number; kmPerUnit: number; regions: Region[]; around: Shape[]; cities: City[] }
-interface Bloc { id: string; name: string; full: string; color: string; founded: string; hq: string; pakistan: string; members: string[]; facts: string[] }
-interface Blocs { reviewed: string; blocs: Bloc[] }
+export interface City { n: string; xy: [number, number]; ll: [number, number] }
+export interface Pass { n: string; xy: [number, number]; links: string; fact: string }
+export interface Pak { w: number; h: number; kmPerUnit: number; regions: Region[]; around: Shape[]; cities: City[]; rivers?: River[]; passes?: Pass[] }
+export interface TimelineStep { y: number; add: string[]; left: string[]; note: string }
+export interface Bloc { id: string; name: string; full: string; color: string; founded: string; hq: string; pakistan: string; members: string[]; facts: string[]; timeline?: TimelineStep[] }
+export interface Blocs { reviewed: string; blocs: Bloc[] }
 
 const base = import.meta.env.BASE_URL;
 const cache = new Map<string, Promise<unknown>>();
-const load = <T>(f: string) => {
+export const load = <T>(f: string) => {
   if (!cache.has(f)) cache.set(f, fetch(`${base}atlas/${f}`).then((r) => { if (!r.ok) throw new Error(f); return r.json(); }));
   return cache.get(f) as Promise<T>;
 };
@@ -35,16 +39,16 @@ const MEM_KEY = 'ilm.atlas.v1';
 let mem: Record<string, number> = (() => { try { return JSON.parse(localStorage.getItem(MEM_KEY) || '{}'); } catch { return {}; } })();
 const saveMem = () => { try { localStorage.setItem(MEM_KEY, JSON.stringify(mem)); } catch { /* full */ } };
 const box = (k: string) => mem[k] ?? -1; // -1 = never seen
-function learn(k: string, right: boolean) { mem[k] = right ? Math.min(5, Math.max(0, box(k)) + 1) : 0; saveMem(); }
+export function learn(k: string, right: boolean) { mem[k] = right ? Math.min(5, Math.max(0, box(k)) + 1) : 0; saveMem(); }
 /** Unseen and missed places first, with some shuffle so rounds differ. */
-function pickKeys<T>(items: T[], key: (t: T) => string, n: number): T[] {
+export function pickKeys<T>(items: T[], key: (t: T) => string, n: number): T[] {
   return items.map((t) => ({ t, s: box(key(t)) + Math.random() * 1.6 })).sort((a, b) => a.s - b.s).slice(0, n).map((x) => x.t);
 }
-const mastery = (keys: string[]) => keys.length ? keys.reduce((a, k) => a + Math.min(3, Math.max(0, box(k))) / 3, 0) / keys.length : 0;
+export const mastery = (keys: string[]) => keys.length ? keys.reduce((a, k) => a + Math.min(3, Math.max(0, box(k))) / 3, 0) / keys.length : 0;
 
 // ---------------- the maps ----------------
-interface MapDef { id: string; title: string; icon: string; blurb: string; set?: (c: Country) => boolean; /** left out when zooming to fit */ noFit?: string[] }
-const MAPS: MapDef[] = [
+export interface MapDef { id: string; title: string; icon: string; blurb: string; set?: (c: Country) => boolean; /** left out when zooming to fit */ noFit?: string[] }
+export const MAPS: MapDef[] = [
   { id: 'pakistan', title: 'Pakistan', icon: '🏔️', blurb: 'Provinces, territories and cities' },
   { id: 'south-asia', title: 'South Asia', icon: '🧭', blurb: 'Pakistan and its neighbours', set: (c) => c.sub === 'Southern Asia' },
   { id: 'middle-east', title: 'Middle East', icon: '🕌', blurb: 'Gulf, Levant, Turkey and the Caucasus', set: (c) => c.sub === 'Western Asia' || c.id === 'EGY' },
@@ -55,11 +59,11 @@ const MAPS: MapDef[] = [
   { id: 'oceania', title: 'Oceania', icon: '🏝️', blurb: 'Australia and the Pacific islands', set: (c) => c.cont === 'Oceania' },
   { id: 'world', title: 'Whole world', icon: '🗺️', blurb: 'Every country, for the brave', set: () => true },
 ];
-const COLOR = '#4dd0e1';
+export const COLOR = '#4dd0e1';
 const fitOf = (def: MapDef, set: Country[]) => (def.id === 'world' ? undefined : set.filter((c) => !def.noFit?.includes(c.id)).map((c) => c.id));
 
-let env!: AtlasEnv;
-const E = (s: string) => env.esc(s);
+export let env!: AtlasEnv;
+export const E = (s: string) => env.esc(s);
 
 /** Entry point: the Atlas screen. */
 export async function openAtlas(e: AtlasEnv) {
@@ -83,48 +87,71 @@ export async function openAtlas(e: AtlasEnv) {
         <button class="at-card" data-map="${m.id}"><i>${m.icon}</i><div><b>${m.title}</b><span>${m.blurb} · ${m.id === 'pakistan' ? `${pak?.cities.length ?? 0} cities` : `${quiz.filter(m.set!).length} countries`}</span>
           <div class="ex-prog"><u style="width:${Math.max(2, p * 100)}%"></u></div><small>${p > 0 ? `${Math.round(p * 100)}% learned` : 'Not started'}</small></div></button>`; }).join('')}
       </div>
+      <h2>Rivers, passes and flags</h2>
+      <div class="at-maps">
+        ${[['rivers-pk', '🌊', 'Rivers of Pakistan', `The Indus and its tributaries · ${pak?.rivers?.length ?? 0} rivers`, mastery((pak?.rivers ?? []).map((r) => `rv:${r.id}`))],
+           ['passes', '⛰️', 'Mountain passes', `Khyber, Khunjerab, Bolan and more · ${pak?.passes?.length ?? 0} passes`, mastery((pak?.passes ?? []).map((x) => `ps:${x.n}`))],
+           ['rivers-world', '🏞️', 'World rivers', `Nile, Amazon, Yangtze and more · ${world.rivers?.length ?? 0} rivers`, mastery((world.rivers ?? []).map((r) => `rvw:${r.id}`))],
+           ['flags', '🏳️', 'Flags', `${quiz.length} countries: name them, find them`, mastery(quiz.map((c) => `fl:${c.id}`))]]
+          .map(([id, i, t, sub, p]) => `<button class="at-card" data-more="${id}"><i>${i}</i><div><b>${t}</b><span>${sub}</span>
+          <div class="ex-prog"><u style="width:${Math.max(2, (p as number) * 100)}%"></u></div><small>${(p as number) > 0 ? `${Math.round((p as number) * 100)}% learned` : 'Not started'}</small></div></button>`).join('')}
+      </div>
       <h2>World organisations</h2>
       <p class="fine at-note">See each bloc on the map, tour its members, then build it from memory.</p>
       <button class="at-quizall" id="blocquiz">❓ <b>Organisations quiz</b><span>Which bloc has its HQ in Jakarta? Which one is Azerbaijan in?</span></button>
       <div class="at-blocs">${blocs.blocs.map((b) => `
         <button class="at-bloc" data-bloc="${b.id}" style="--bc:${b.color}"><b>${E(b.name)}</b><span>${b.members.length} members${b.members.includes('PAK') ? ' · 🇵🇰 member' : ''}</span></button>`).join('')}
       </div>
-      <p class="fine">Maps: Natural Earth (public domain), Pakistan's official view of borders. Organisations reviewed ${E(blocs.reviewed)}.</p>
+      <h2>Organisation history</h2>
+      <p class="fine at-note">Watch each organisation grow on the map, year by year, then test yourself on who joined when.</p>
+      <div class="at-blocs">${blocs.blocs.filter((b) => b.timeline).map((b) => `
+        <button class="at-bloc" data-hist="${b.id}" style="--bc:${b.color}"><b>${E(b.name)}</b><span>${b.timeline![0].y} → today</span></button>`).join('')}
+      </div>
+      <h2>History and wars</h2>
+      <button class="at-quizall" id="history">⚔️ <b>History and wars on the map</b><span>Partition, 1965, 1971, the world wars, the Cold War pacts and more: see who was on which side</span></button>
+      <p class="fine">Maps: Natural Earth (public domain), Pakistan's official view of borders. Flags: flag-icons (MIT). Organisations reviewed ${E(blocs.reviewed)}.</p>
     </main>`, 'menu');
   document.getElementById('back')!.onclick = env.home;
   document.querySelectorAll<HTMLButtonElement>('[data-map]').forEach((b) => (b.onclick = () => mapScreen(b.dataset.map!)));
   document.querySelectorAll<HTMLButtonElement>('[data-bloc]').forEach((b) => (b.onclick = () => blocScreen(blocs.blocs.find((x) => x.id === b.dataset.bloc)!)));
   document.getElementById('blocquiz')!.onclick = () => blocQuiz();
+  document.querySelectorAll<HTMLButtonElement>('[data-hist]').forEach((b) => (b.onclick = () => orgHistory(blocs.blocs.find((x) => x.id === b.dataset.hist)!)));
+  document.querySelectorAll<HTMLButtonElement>('[data-more]').forEach((b) => (b.onclick = () => {
+    const k = b.dataset.more!;
+    if (k === 'rivers-pk') void riversScreen('pk'); else if (k === 'rivers-world') void riversScreen('world');
+    else if (k === 'passes') void passesScreen(); else void flagsScreen();
+  }));
+  document.getElementById('history')!.onclick = () => historyHome();
 }
 
 // ---------------- shared screen bits ----------------
-function frame(title: string, color: string, body: string, side = '') {
+export function frame(title: string, color: string, body: string, side = '') {
   env.show(`
     <div class="arcade atlas-game" style="--c:${color}">
       <div class="ar-top"><button class="icon" id="quit" title="Back">✕</button><div class="ar-title">${title}</div>${side}</div>
       ${body}
     </div>`, 'menu arcade-on');
 }
-async function worldMap(host: HTMLElement, fitIds?: string[], dimOthers?: Set<string>) {
+export async function worldMap(host: HTMLElement, fitIds?: string[], dimOthers?: Set<string>) {
   const w = await load<World>('world.json');
   const m = new MapView(host, { w: w.w, h: w.h, shapes: w.countries, disputed: w.disputed });
   if (fitIds?.length) m.fit(fitIds);
   if (dimOthers) for (const c of w.countries) if (!c.x && !dimOthers.has(c.id)) m.mark(c.id, 'dim');
   return { m, w };
 }
-async function pakMap(host: HTMLElement) {
+export async function pakMap(host: HTMLElement) {
   const p = await load<Pak>('pakistan.json');
   const m = new MapView(host, { w: p.w, h: p.h, shapes: p.regions, context: p.around });
   return { m, p };
 }
-function toast(text: string, kind: 'good' | 'bad' | '' = '') {
+export function toast(text: string, kind: 'good' | 'bad' | '' = '') {
   const t = document.getElementById('at-toast'); if (!t) return;
   t.textContent = text; t.className = `at-toast show ${kind}`;
   clearTimeout((t as any)._h); (t as any)._h = window.setTimeout(() => (t.className = 'at-toast'), 1500);
 }
 
-interface Outcome { title: string; color: string; headline: string; stats: [string, string][]; xp: number; missed: string[]; again: () => void; back: () => void }
-function results(o: Outcome) {
+export interface Outcome { title: string; color: string; headline: string; stats: [string, string][]; xp: number; missed: string[]; again: () => void; back: () => void }
+export function results(o: Outcome) {
   const promo = env.addXp(o.xp);
   env.show(`
     <main class="results" style="--c:${o.color}">
@@ -219,7 +246,7 @@ async function explore(def: MapDef) {
     if (!c) return;
     m.clearMarks('sel'); m.mark(c.id, 'sel'); m.clearLabels(); m.labelPlace(c.id);
     const mine = blocs.filter((b) => b.members.includes(c.id));
-    info.innerHTML = `<h3>${E(c.n)}</h3><p>${c.cap ? `Capital: <b>${E(c.cap)}</b> · ` : ''}${E(c.sub)}</p>
+    info.innerHTML = `<h3>${flagImg(c.id, 'at-flag-s')}${E(c.n)}</h3><p>${c.cap ? `Capital: <b>${E(c.cap)}</b> · ` : ''}${E(c.sub)}</p>
       ${mine.length ? `<div class="at-chips">${mine.map((b) => `<button data-bloc="${b.id}" style="--bc:${b.color}">${E(b.name)}</button>`).join('')}</div>` : ''}`;
     info.querySelectorAll<HTMLButtonElement>('[data-bloc]').forEach((b) => (b.onclick = () => blocScreen(blocs.find((x) => x.id === b.dataset.bloc)!)));
     learn(`w:${c.id}`, true);
@@ -229,7 +256,7 @@ async function explore(def: MapDef) {
 /** 1 = always labelled, 2 = labelled once zoomed in a little, 3 = only when zoomed in a lot. */
 const MAJOR = ['Karachi', 'Lahore', 'Islamabad', 'Peshawar', 'Quetta', 'Gilgit', 'Muzaffarabad', 'Multan', 'Gwadar', 'Faisalabad', 'Hyderabad', 'Skardu', 'Turbat', 'Zhob', 'Dalbandin'];
 const MID = ['Sukkur', 'Bahawalpur', 'Chitral', 'Dera Ismail Khan', 'Sialkot', 'Abbottabad', 'Larkana', 'Khuzdar', 'Nok Kundi', 'Panjgur', 'Chaman', 'Sibi', 'Dera Ghazi Khan', 'Rahim Yar Khan', 'Nawabshah', 'Mingora (Swat)', 'Hunza', 'Pasni', 'Gujranwala', 'Sargodha', 'Bannu', 'Badin'];
-const cityRank = (n: string) => (MAJOR.includes(n) ? 1 : MID.includes(n) ? 2 : 3);
+export const cityRank = (n: string) => (MAJOR.includes(n) ? 1 : MID.includes(n) ? 2 : 3);
 
 // ---------------- Place it / Find it / Capitals ----------------
 interface Target { id: string; name: string; key: string; prompt: string }
@@ -403,7 +430,7 @@ async function pinCity() {
 }
 
 // ---------------- organisations ----------------
-async function blocScreen(b: Bloc) {
+export async function blocScreen(b: Bloc) {
   frame(`${E(b.name)}`, b.color, `
     <p class="at-lead"><b>${E(b.full)}</b></p>
     <div class="at-mapbox" id="mapbox"><div class="at-toast" id="at-toast"></div></div>
@@ -417,21 +444,23 @@ async function blocScreen(b: Bloc) {
     <div class="at-modes two">
       <button class="mode" id="tour"><b>▶ Tour the members</b><span>Each member lights up on the map</span></button>
       <button class="mode" id="build"><b>🧩 Build the bloc</b><span>Tap every member from memory</span></button>
+      ${b.timeline ? '<button class="mode" id="hist"><b>📜 History</b><span>Watch it grow, year by year</span></button>' : ''}
     </div>
     <h3 class="at-h3">Members</h3>
     <div class="at-chips" id="members"></div>`);
   document.getElementById('quit')!.onclick = () => openAtlas(env);
   const { m, w } = await worldMap(document.getElementById('mapbox')!, b.members);
   m.root.style.setProperty('--bc', b.color);
-  for (const id of b.members) m.mark(id, 'bloc');
+  for (const id of b.members) { m.mark(id, 'bloc'); m.labelPlace(id, 'small'); }
   const name = (id: string) => w.countries.find((c) => c.id === id)?.n ?? id;
   const sorted = [...b.members].sort((x, y) => name(x).localeCompare(name(y)));
   const list = document.getElementById('members')!;
   list.innerHTML = sorted.map((id) => `<button data-c="${id}" style="--bc:${b.color}">${E(name(id))}</button>`).join('');
-  list.querySelectorAll<HTMLButtonElement>('[data-c]').forEach((x) => (x.onclick = () => { m.clearLabels(); m.labelPlace(x.dataset.c!); m.flash(x.dataset.c!, 'pulse', 1400); }));
+  const relabel = (top?: string) => { m.clearLabels(); for (const id of b.members) m.labelPlace(id, 'small'); if (top) m.labelPlace(top, 'top', undefined, 1e9); };
+  list.querySelectorAll<HTMLButtonElement>('[data-c]').forEach((x) => (x.onclick = () => { relabel(x.dataset.c!); m.flash(x.dataset.c!, 'pulse', 1400); }));
   m.onTap = (id) => {
     if (!id) return;
-    m.clearLabels(); m.labelPlace(id);
+    relabel(id);
     toast(b.members.includes(id) ? `✓ ${name(id)} is a member` : `${name(id)} is not a member`, b.members.includes(id) ? 'good' : '');
   };
   let touring = false;
@@ -442,13 +471,14 @@ async function blocScreen(b: Bloc) {
     m.clearLabels();
     sorted.forEach((id, k) => later(() => {
       m.mark(id, 'bloc'); m.flash(id, 'pulse', 700);
-      if (b.members.length <= 12) m.labelPlace(id); else { m.clearLabels(); m.labelPlace(id); }
+      m.unlabel(id); m.labelPlace(id, k === sorted.length - 1 ? 'small' : 'top', undefined, 1e6 + k);
       list.querySelector(`[data-c="${id}"]`)?.classList.add('lit');
       if (k === sorted.length - 1) later(() => (touring = false), 600);
     }, 250 + k * (b.members.length > 20 ? 380 : 650)));
     list.querySelectorAll('.lit').forEach((x) => x.classList.remove('lit'));
   };
   document.getElementById('build')!.onclick = () => buildBloc(b);
+  const h = document.getElementById('hist'); if (h) h.onclick = () => orgHistory(b);
 }
 
 async function buildBloc(b: Bloc) {
@@ -472,7 +502,7 @@ async function buildBloc(b: Bloc) {
     if (over) return; over = true;
     const missed = b.members.filter((id) => !found.has(id));
     for (const id of missed) { m.mark(id, 'miss'); learn(`bloc:${b.id}:${id}`, false); }
-    if (missed.length && missed.length <= 15) missed.forEach((id) => m.labelPlace(id, 'miss'));
+    missed.forEach((id) => m.labelPlace(id, 'miss', undefined, 2e6));
     toast(missed.length ? `${missed.length} left: shown in red` : 'All members found!', missed.length ? 'bad' : 'good');
     later(() => results({
       title: `Build ${b.name}`, color: b.color,
@@ -485,7 +515,7 @@ async function buildBloc(b: Bloc) {
     if (over || !id || found.has(id)) return;
     if (b.members.includes(id)) {
       found.add(id); learn(`bloc:${b.id}:${id}`, true);
-      m.mark(id, 'bloc'); m.labelPlace(id, 'ok'); later(() => m.unlabel(id), 1400);
+      m.mark(id, 'bloc'); m.labelPlace(id, 'ok', undefined, 1e6 + found.size);
       toast(`✓ ${name(id)}`, 'good');
       draw();
       if (found.size === b.members.length) end(false);
@@ -527,17 +557,19 @@ async function blocQuiz() {
     <div class="at-bar"><span id="at-n"></span><span></span><b id="at-score">0</b></div>
     <div class="at-mapbox" id="mapbox"><div class="at-toast" id="at-toast"></div></div>
     <div class="at-q" id="q"></div>
-    <div class="at-opts" id="opts"></div>`);
+    <div class="at-opts" id="opts"></div>
+    <div class="at-names" id="names"></div>`);
   document.getElementById('quit')!.onclick = () => openAtlas(env);
   const { m } = await worldMap(document.getElementById('mapbox')!);
+  const $names = document.getElementById('names')!;
   let i = 0, right = 0, busy = false;
   const missed: string[] = [];
   const show = () => {
     if (i >= qs.length) return finish();
     busy = false;
     const q = qs[i];
-    m.clearMarks('bloc', 'sel'); m.clearLabels();
-    if (q.focus) { m.fit([q.focus], 0.9, 140); m.mark(q.focus, 'sel'); m.labelPlace(q.focus); }
+    m.clearMarks('bloc', 'sel', 'pick'); m.clearLabels(); $names.innerHTML = '';
+    if (q.focus) { m.fit([q.focus], 0.9, 140); m.mark(q.focus, 'sel'); m.labelPlace(q.focus, 'top', undefined, 1e9); }
     document.getElementById('at-n')!.textContent = `${i + 1} / ${qs.length}`;
     document.getElementById('q')!.textContent = q.q;
     const opts = shuffle([q.ans, ...q.opts]);
@@ -558,10 +590,17 @@ async function blocQuiz() {
     // show the right bloc on the map
     m.root.style.setProperty('--bc', q.ans.color);
     m.clearLabels();
-    for (const id of q.ans.members) m.mark(id, 'bloc');
+    for (const id of q.ans.members) { m.mark(id, 'bloc'); m.labelPlace(id, 'small'); }
+    if (q.focus) m.labelPlace(q.focus, 'top', undefined, 1e9);
+    // a wrong pick: show that bloc's members too, outlined, so the two can be compared
+    if (!ok) for (const id of b.members) if (!q.ans.members.includes(id)) m.mark(id, 'pick');
     m.fit(q.ans.members);
+    $names.innerHTML = `<small><b style="color:${q.ans.color}">${E(q.ans.name)}</b> · ${q.ans.members.length} members${ok ? '' : ` · outlined: ${E(b.name)}`}</small>`
+      + `<div>${q.ans.members.map(name).sort().map((n) => `<span>${E(n)}</span>`).join('')}</div>`
+      + `<button class="primary at-next" id="next">${i + 1 >= qs.length ? 'See results' : 'Next →'}</button>`;
+    document.getElementById('next')!.onclick = () => { i++; show(); };
+    onKey((e) => { if (e.key === 'Enter') document.getElementById('next')?.click(); });
     toast(`${ok ? '✓' : '✕'} ${q.ans.name}: ${q.ans.members.length} members`, ok ? 'good' : 'bad');
-    i++; later(show, 2200);
   };
   const finish = () => results({
     title: 'Organisations quiz', color: COLOR, headline: `${right} of ${qs.length} right`,

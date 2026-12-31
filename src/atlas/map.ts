@@ -14,6 +14,8 @@ export interface Shape {
   dis?: 1;
 }
 export interface Pin { id: string; xy: [number, number]; label?: string }
+/** A line feature such as a river (pre-projected path). */
+export interface Line { id: string; n: string; d: string }
 type Box = [number, number, number, number]; // x, y, w, h
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -32,12 +34,14 @@ export class MapView {
   private dots: SVGGElement;
   private pinsG: SVGGElement;
   private labels: SVGGElement;
+  private linesG: SVGGElement;
+  private lineEls = new Map<string, SVGPathElement>();
   private shapes = new Map<string, Shape>();
   private paths = new Map<string, SVGPathElement>();
   private dotEls = new Map<string, SVGCircleElement>();
   private view: Box;
   private full: Box;
-  onTap: (id: string | null, pt: [number, number]) => void = () => {};
+  onTap: (id: string | null, pt: [number, number], screen: [number, number]) => void = () => {};
 
   constructor(host: HTMLElement, opts: { w: number; h: number; shapes: Shape[]; context?: Shape[]; disputed?: { d: string; label: string }; fit?: Box }) {
     this.full = [0, 0, opts.w, opts.h];
@@ -67,9 +71,10 @@ export class MapView {
       this.dotEls.set(s.id, c);
       this.dots.append(c);
     }
+    this.linesG = el('g', { class: 'am-rivers' });
     this.pinsG = el('g', { class: 'am-pins' });
     this.labels = el('g', { class: 'am-labels' });
-    this.svg.append(ctx, this.land, this.dots, this.pinsG, this.labels);
+    this.svg.append(ctx, this.land, this.linesG, this.dots, this.pinsG, this.labels);
     const zoom = document.createElement('div');
     zoom.className = 'am-zoom';
     zoom.innerHTML = '<button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="fit" aria-label="Fit">⤢</button>';
@@ -147,6 +152,24 @@ export class MapView {
     }
     for (const t of this.labels.querySelectorAll<SVGGElement>('g')) t.setAttribute('transform', `translate(${t.dataset.x} ${t.dataset.y}) scale(${u})`);
     for (const t of this.pinsG.querySelectorAll<SVGGElement>('g')) t.setAttribute('transform', `translate(${t.dataset.x} ${t.dataset.y}) scale(${u})`);
+    this.queueDeclutter();
+  }
+  private dq = 0;
+  private queueDeclutter() {
+    if (this.dq) return;
+    this.dq = requestAnimationFrame(() => { this.dq = 0; this.declutter(); });
+  }
+  /** Hide labels that would overlap a more important one; zooming in brings them back. */
+  private declutter() {
+    const gs = [...this.labels.querySelectorAll<SVGGElement>('g')];
+    if (gs.length < 2) { gs.forEach((g) => (g.style.visibility = '')); return; }
+    const boxes = gs.map((g) => ({ g, p: Number(g.dataset.p || 0), r: g.getBoundingClientRect() })).sort((a, b) => b.p - a.p);
+    const kept: DOMRect[] = [];
+    for (const { g, r } of boxes) {
+      const hit = kept.some((k) => r.left < k.right + 2 && r.right > k.left - 2 && r.top < k.bottom && r.bottom > k.top);
+      g.style.visibility = hit ? 'hidden' : '';
+      if (!hit) kept.push(r);
+    }
   }
   private zoomBy(f: number, at?: [number, number]) {
     const [x, y, w, h] = this.view;
@@ -191,7 +214,7 @@ export class MapView {
     const up = (e: PointerEvent) => {
       if (!pts.has(e.pointerId)) return;
       pts.delete(e.pointerId);
-      if (pts.size === 0 && moved < 6) this.onTap(this.idAt(e.clientX, e.clientY), this.toMap(e.clientX, e.clientY));
+      if (pts.size === 0 && moved < 6) this.onTap(this.idAt(e.clientX, e.clientY), this.toMap(e.clientX, e.clientY), [e.clientX, e.clientY]);
       if (pts.size === 0) pinch0 = 0;
     };
     this.svg.addEventListener('pointerup', up);
@@ -224,18 +247,21 @@ export class MapView {
     window.setTimeout(() => this.mark(id, cls, false), ms);
   }
   /** A text label pinned to a place (or a point); it keeps its screen size while zooming. */
-  label(key: string, text: string, at: [number, number], cls = '') {
+  label(key: string, text: string, at: [number, number], cls = '', prio = 0) {
     this.unlabel(key);
     const g = el('g', { 'data-k': key, class: cls });
-    g.dataset.x = String(at[0]); g.dataset.y = String(at[1]);
+    g.dataset.x = String(at[0]); g.dataset.y = String(at[1]); g.dataset.p = String(prio);
     const t = el('text', { 'text-anchor': 'middle', y: 4 });
     t.textContent = text;
     g.append(t);
     this.labels.append(g);
     this.apply();
   }
-  labelPlace(id: string, cls = '', text?: string) {
-    const s = this.shapes.get(id); if (s) this.label(id, text ?? s.n, s.c, cls);
+  /** Label a place at its centre. Bigger places win when labels collide, unless `prio` says otherwise. */
+  labelPlace(id: string, cls = '', text?: string, prio?: number) {
+    const s = this.shapes.get(id); if (!s) return;
+    const area = s.b ? (s.b[2] - s.b[0]) * (s.b[3] - s.b[1]) : 0;
+    this.label(id, text ?? s.n, s.c, cls, prio ?? area);
   }
   unlabel(key: string) { this.labels.querySelector(`[data-k="${CSS.escape(key)}"]`)?.remove(); }
   clearLabels() { this.labels.replaceChildren(); }
@@ -252,4 +278,63 @@ export class MapView {
     this.pinsG.prepend(l);
   }
   clearPins() { this.pinsG.replaceChildren(); }
+  /** The tappable pin (class `tap`) nearest to a screen point, within a finger's reach. */
+  pinAt(cx: number, cy: number, reachPx = 24): string | null {
+    const [x, y] = this.toMap(cx, cy), reach = reachPx * this.upp();
+    let best: string | null = null, bd = reach;
+    for (const g of this.pinsG.querySelectorAll<SVGGElement>('g.tap')) {
+      const d = Math.hypot(Number(g.dataset.x) - x, Number(g.dataset.y) - y);
+      if (d < bd) { bd = d; best = g.dataset.k ?? null; }
+    }
+    return best;
+  }
+  /** Add or replace the text next to a pin. */
+  pinText(id: string, text: string) {
+    const g = this.pinsG.querySelector(`[data-k="${CSS.escape(id)}"]`); if (!g) return;
+    g.querySelector('text')?.remove();
+    const t = el('text', { x: 10, y: 4 }); t.textContent = text; g.append(t);
+  }
+  /** Fill a place with its own colour (for maps with several groups, such as the sides in a war). */
+  paint(id: string, color: string | null) {
+    for (const e of [this.paths.get(id), this.dotEls.get(id)]) {
+      if (!e) continue;
+      if (color) { e.style.setProperty('--pc', color); e.classList.add('paint'); } else e.classList.remove('paint');
+    }
+  }
+  pinMark(id: string, cls: string, on = true) { this.pinsG.querySelector(`[data-k="${CSS.escape(id)}"]`)?.classList.toggle(cls, on); }
+
+  // ---------------- lines (rivers) ----------------
+  setLines(lines: Line[]) {
+    this.linesG.replaceChildren(); this.lineEls.clear();
+    for (const l of lines) {
+      const g = el('g');
+      const vis = el('path', { d: l.d, class: 'vis' });
+      g.append(vis, el('path', { d: l.d, class: 'hit', 'data-rv': l.id }));
+      this.lineEls.set(l.id, vis);
+      this.linesG.append(g);
+    }
+  }
+  /** The line under a screen point (lines have a wide invisible edge so they are easy to tap). */
+  lineAt(cx: number, cy: number): string | null {
+    for (const e of document.elementsFromPoint(cx, cy)) { const id = e.getAttribute('data-rv'); if (id && this.svg.contains(e)) return id; }
+    return null;
+  }
+  lineMark(id: string, cls: string, on = true) { this.lineEls.get(id)?.classList.toggle(cls, on); }
+  clearLineMarks(...cls: string[]) { for (const p of this.lineEls.values()) p.classList.remove(...cls); }
+  /** A point half-way along the line, for its label. */
+  lineMid(id: string): [number, number] | null {
+    const p = this.lineEls.get(id); if (!p) return null;
+    const q = p.getPointAtLength(p.getTotalLength() * 0.5);
+    return [q.x, q.y];
+  }
+  /** Zoom so the whole line is in view. */
+  fitLine(id: string, pad = 0.15) {
+    const p = this.lineEls.get(id); if (!p) return;
+    const b = p.getBBox();
+    const w = Math.max(40, b.width) * (1 + pad * 2), h = Math.max(30, b.height) * (1 + pad * 2);
+    this.setView([b.x + b.width / 2 - w / 2, b.y + b.height / 2 - h / 2, w, h]);
+  }
+  /** Zoom to a box, or back to the starting view; the ⤢ button still returns to the start. */
+  reset(box?: [number, number, number, number]) { this.setView(box ?? this.home); }
+  get homeBox(): [number, number, number, number] { return [...this.home] as [number, number, number, number]; }
 }

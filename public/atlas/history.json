@@ -1,0 +1,680 @@
+{
+ "reviewed": "2026-12-31",
+ "events": [
+  {
+   "id": "partition",
+   "kind": "history",
+   "era": "South Asia",
+   "title": "Partition of India",
+   "years": "1947",
+   "start": 1947,
+   "sides": [
+    {
+     "name": "Pakistan (West and East)",
+     "color": "#2fbf71",
+     "members": [
+      "PAK",
+      "BGD"
+     ]
+    },
+    {
+     "name": "India",
+     "color": "#ff9f1c",
+     "members": [
+      "IND"
+     ]
+    }
+   ],
+   "summary": "British India was divided into two independent states, Pakistan and India, under the Indian Independence Act 1947.",
+   "facts": [
+    "Pakistan became independent on 14 August 1947.",
+    "The Radcliffe Line drew the border through Punjab and Bengal.",
+    "East Pakistan became Bangladesh in 1971."
+   ]
+  },
+  {
+   "id": "war-1948",
+   "kind": "war",
+   "era": "South Asia",
+   "title": "First Kashmir War",
+   "years": "1947–1948",
+   "start": 1947,
+   "sides": [
+    {
+     "name": "Pakistan",
+     "color": "#2fbf71",
+     "members": [
+      "PAK"
+     ]
+    },
+    {
+     "name": "India",
+     "color": "#ff9f1c",
+     "members": [
+      "IND"
+     ]
+    }
+   ],
+   "summary": "Fighting over Jammu and Kashmir began in October 1947. A UN-arranged ceasefire took effect on 1 January 1949.",
+   "facts": [
+    "UN Security Council Resolution 47 (April 1948) called for a plebiscite in Kashmir.",
+    "The ceasefire line later became the Line of Control.",
+    "Azad Jammu and Kashmir and Gilgit-Baltistan are on Pakistan’s side of the line."
+   ]
+  },
+  {
+   "id": "war-1965",
+   "kind": "war",
+   "era": "South Asia",
+   "title": "Indo-Pakistan War of 1965",
+   "years": "1965",
+   "start": 1965,
+   "sides": [
+    {
+     "name": "Pakistan",
+     "color": "#2fbf71",
+     "members": [
+      "PAK"
+     ]
+    },
+    {
+     "name": "India",
+     "color": "#ff9f1c",
+     "members": [
+      "IND"
+     ]
+    }
+   ],
+   "summary": "India attacked across the international border at Lahore on 6 September 1965. A UN ceasefire came on 23 September.",
+   "facts": [
+    "Pakistan marks 6 September as Defence Day.",
+    "The Tashkent Declaration (10 January 1966) was signed by Ayub Khan and Lal Bahadur Shastri.",
+    "The Soviet premier Alexei Kosygin mediated at Tashkent."
+   ]
+  },
+  {
+   "id": "war-1971",
+   "kind": "war",
+   "era": "South Asia",
+   "title": "War of 1971",
+   "years": "1971",
+   "start": 1971,
+   "sides": [
+    {
+     "name": "Pakistan",
+     "color": "#2fbf71",
+     "members": [
+      "PAK"
+     ]
+    },
+    {
+     "name": "India",
+     "color": "#ff9f1c",
+     "members": [
+      "IND"
+     ]
+    },
+    {
+     "name": "East Pakistan, became Bangladesh",
+     "color": "#c77dff",
+     "members": [
+      "BGD"
+     ]
+    }
+   ],
+   "summary": "War in December 1971 ended with the separation of East Pakistan, which became Bangladesh.",
+   "facts": [
+    "The fighting lasted from 3 to 16 December 1971.",
+    "The Simla Agreement (2 July 1972) was signed by Zulfikar Ali Bhutto and Indira Gandhi.",
+    "Under Simla, the ceasefire line in Kashmir became the Line of Control."
+   ]
+  },
+  {
+   "id": "kargil",
+   "kind": "war",
+   "era": "South Asia",
+   "title": "Kargil conflict",
+   "years": "1999",
+   "start": 1999,
+   "sides": [
+    {
+     "name": "Pakistan",
+     "color": "#2fbf71",
+     "members": [
+      "PAK"
+     ]
+    },
+    {
+     "name": "India",
+     "color": "#ff9f1c",
+     "members": [
+      "IND"
+     ]
+    }
+   ],
+   "summary": "Fighting on the heights near Kargil, along the Line of Control, from May to July 1999.",
+   "facts": [
+    "Kargil lies in Ladakh, part of the disputed region.",
+    "It ended after the Washington Declaration of 4 July 1999 (Nawaz Sharif and Bill Clinton).",
+    "It came months after the Lahore Declaration of February 1999."
+   ]
+  },
+  {
+   "id": "ww1",
+   "kind": "war",
+   "era": "World",
+   "title": "First World War",
+   "years": "1914–1918",
+   "start": 1914,
+   "sides": [
+    {
+     "name": "Allies",
+     "color": "#4dabf7",
+     "members": [
+      "FRA",
+      "GBR",
+      "RUS",
+      "ITA",
+      "USA",
+      "JPN",
+      "SRB",
+      "BEL",
+      "ROU",
+      "GRC",
+      "PRT",
+      "MNE",
+      "BRA",
+      "CHN",
+      "CAN",
+      "AUS",
+      "NZL",
+      "ZAF",
+      "IND",
+      "PAK",
+      "BGD"
+     ]
+    },
+    {
+     "name": "Central Powers",
+     "color": "#ff6b6b",
+     "members": [
+      "DEU",
+      "AUT",
+      "HUN",
+      "CZE",
+      "SVK",
+      "BIH",
+      "HRV",
+      "SVN",
+      "TUR",
+      "SYR",
+      "IRQ",
+      "LBN",
+      "JOR",
+      "PSX",
+      "BGR"
+     ]
+    }
+   ],
+   "summary": "A world war between the Allies and the Central Powers, set off by the killing of Archduke Franz Ferdinand in Sarajevo in June 1914.",
+   "facts": [
+    "The Treaty of Versailles (1919) made peace with Germany.",
+    "The Ottoman Empire’s defeat led to the Khilafat Movement in India (1919–1924).",
+    "The League of Nations was set up in 1920."
+   ],
+   "note": "Drawn on today’s borders, so empires (Austria-Hungary, the Ottoman and Russian Empires, British India) are shown roughly."
+  },
+  {
+   "id": "ww2",
+   "kind": "war",
+   "era": "World",
+   "title": "Second World War",
+   "years": "1939–1945",
+   "start": 1939,
+   "sides": [
+    {
+     "name": "Allies",
+     "color": "#4dabf7",
+     "members": [
+      "GBR",
+      "FRA",
+      "USA",
+      "RUS",
+      "UKR",
+      "BLR",
+      "MDA",
+      "EST",
+      "LVA",
+      "LTU",
+      "GEO",
+      "ARM",
+      "AZE",
+      "KAZ",
+      "UZB",
+      "TKM",
+      "KGZ",
+      "TJK",
+      "CHN",
+      "POL",
+      "CAN",
+      "AUS",
+      "NZL",
+      "ZAF",
+      "IND",
+      "PAK",
+      "BGD",
+      "NOR",
+      "NLD",
+      "BEL",
+      "GRC",
+      "SRB",
+      "HRV",
+      "BIH",
+      "SVN",
+      "MKD",
+      "MNE",
+      "BRA",
+      "MEX",
+      "ETH"
+     ]
+    },
+    {
+     "name": "Axis",
+     "color": "#ff6b6b",
+     "members": [
+      "DEU",
+      "ITA",
+      "JPN",
+      "HUN",
+      "ROU",
+      "BGR"
+     ]
+    }
+   ],
+   "summary": "The deadliest war in history, between the Allies and the Axis. It began when Germany invaded Poland on 1 September 1939.",
+   "facts": [
+    "It ended in Europe on 8 May 1945 and in Asia on 2 September 1945.",
+    "The United Nations was founded on 24 October 1945.",
+    "The Lahore Resolution (1940) was passed during the war."
+   ],
+   "note": "Drawn on today’s borders: the Soviet Union is shown as its 15 republics, Yugoslavia as its successor states. Several Axis partners later switched sides."
+  },
+  {
+   "id": "ussr-1991",
+   "kind": "history",
+   "era": "World",
+   "title": "Break-up of the Soviet Union",
+   "years": "1991",
+   "start": 1991,
+   "sides": [
+    {
+     "name": "Russia",
+     "color": "#ff6b6b",
+     "members": [
+      "RUS"
+     ]
+    },
+    {
+     "name": "The other 14 republics",
+     "color": "#ffd166",
+     "members": [
+      "UKR",
+      "BLR",
+      "MDA",
+      "EST",
+      "LVA",
+      "LTU",
+      "GEO",
+      "ARM",
+      "AZE",
+      "KAZ",
+      "UZB",
+      "TKM",
+      "KGZ",
+      "TJK"
+     ]
+    }
+   ],
+   "summary": "The Soviet Union dissolved on 26 December 1991 into 15 independent countries.",
+   "facts": [
+    "The Baltic states (Estonia, Latvia, Lithuania) broke away first.",
+    "Five Central Asian republics became independent: Kazakhstan, Uzbekistan, Turkmenistan, Kyrgyzstan, Tajikistan.",
+    "Most of the new states joined ECO in 1992."
+   ]
+  },
+  {
+   "id": "africa-1960",
+   "kind": "history",
+   "era": "World",
+   "title": "Year of Africa",
+   "years": "1960",
+   "start": 1960,
+   "sides": [
+    {
+     "name": "Independent in 1960",
+     "color": "#2fbf71",
+     "members": [
+      "CMR",
+      "TGO",
+      "MDG",
+      "COD",
+      "SOM",
+      "BEN",
+      "NER",
+      "BFA",
+      "CIV",
+      "TCD",
+      "CAF",
+      "COG",
+      "GAB",
+      "SEN",
+      "MLI",
+      "NGA",
+      "MRT"
+     ]
+    }
+   ],
+   "summary": "Seventeen African countries became independent in 1960, most of them from France.",
+   "facts": [
+    "Nigeria, the most populous, became independent from Britain on 1 October 1960.",
+    "The Belgian Congo became independent on 30 June 1960.",
+    "Ghana (1957) is often called the first sub-Saharan colony to become independent."
+   ]
+  },
+  {
+   "id": "korea",
+   "kind": "war",
+   "era": "Cold War",
+   "title": "Korean War",
+   "years": "1950–1953",
+   "start": 1950,
+   "sides": [
+    {
+     "name": "South Korea and the UN Command",
+     "color": "#4dabf7",
+     "members": [
+      "KOR",
+      "USA",
+      "GBR",
+      "CAN",
+      "AUS",
+      "NZL",
+      "TUR",
+      "PHL",
+      "THA",
+      "ETH",
+      "COL",
+      "GRC",
+      "FRA",
+      "BEL",
+      "NLD",
+      "ZAF",
+      "LUX"
+     ]
+    },
+    {
+     "name": "North Korea and its backers",
+     "color": "#ff6b6b",
+     "members": [
+      "PRK",
+      "CHN",
+      "RUS"
+     ]
+    }
+   ],
+   "summary": "North Korea invaded the South on 25 June 1950. The armistice of 27 July 1953 ended the fighting but no peace treaty was signed.",
+   "facts": [
+    "The armistice was signed at Panmunjom.",
+    "The border is roughly the 38th parallel.",
+    "China sent \"volunteers\"; the Soviet Union gave arms and air support."
+   ]
+  },
+  {
+   "id": "seato-cento",
+   "kind": "alliance",
+   "era": "Cold War",
+   "title": "SEATO and CENTO",
+   "years": "1954–1979",
+   "start": 1954,
+   "sides": [
+    {
+     "name": "SEATO (1954–1977)",
+     "color": "#4dabf7",
+     "members": [
+      "USA",
+      "FRA",
+      "AUS",
+      "NZL",
+      "PHL",
+      "THA"
+     ]
+    },
+    {
+     "name": "CENTO (1955–1979)",
+     "color": "#ffd166",
+     "members": [
+      "TUR",
+      "IRN",
+      "IRQ"
+     ]
+    },
+    {
+     "name": "In both",
+     "color": "#2fbf71",
+     "members": [
+      "PAK",
+      "GBR"
+     ]
+    }
+   ],
+   "summary": "Pakistan joined two Western defence pacts against Soviet influence: SEATO in 1954 and the Baghdad Pact, later CENTO, in 1955.",
+   "facts": [
+    "SEATO was set up by the Manila Pact, 8 September 1954.",
+    "The Baghdad Pact became CENTO after Iraq left in 1959.",
+    "Pakistan left SEATO in 1972 and CENTO in 1979."
+   ]
+  },
+  {
+   "id": "cold-war",
+   "kind": "alliance",
+   "era": "Cold War",
+   "title": "NATO and the Warsaw Pact",
+   "years": "1955–1991",
+   "start": 1955,
+   "sides": [
+    {
+     "name": "NATO (1955)",
+     "color": "#4dabf7",
+     "members": [
+      "USA",
+      "CAN",
+      "GBR",
+      "FRA",
+      "ITA",
+      "BEL",
+      "NLD",
+      "LUX",
+      "DNK",
+      "NOR",
+      "ISL",
+      "PRT",
+      "GRC",
+      "TUR"
+     ]
+    },
+    {
+     "name": "Warsaw Pact",
+     "color": "#ff6b6b",
+     "members": [
+      "RUS",
+      "UKR",
+      "BLR",
+      "MDA",
+      "EST",
+      "LVA",
+      "LTU",
+      "GEO",
+      "ARM",
+      "AZE",
+      "KAZ",
+      "UZB",
+      "TKM",
+      "KGZ",
+      "TJK",
+      "POL",
+      "CZE",
+      "SVK",
+      "HUN",
+      "ROU",
+      "BGR",
+      "ALB"
+     ]
+    }
+   ],
+   "summary": "The two military blocs of the Cold War in Europe. The Warsaw Pact was formed on 14 May 1955 and dissolved in 1991.",
+   "facts": [
+    "West Germany joined NATO in 1955 and East Germany was in the Warsaw Pact (Germany is not coloured here).",
+    "Albania stopped taking part in 1961 and left in 1968.",
+    "Pakistan was a member of SEATO and CENTO, not NATO."
+   ],
+   "note": "Drawn on today’s borders: the Soviet Union is shown as its 15 republics."
+  },
+  {
+   "id": "afghan",
+   "kind": "war",
+   "era": "Cold War",
+   "title": "Soviet–Afghan War",
+   "years": "1979–1989",
+   "start": 1979,
+   "sides": [
+    {
+     "name": "Soviet Union",
+     "color": "#ff6b6b",
+     "members": [
+      "RUS",
+      "UKR",
+      "BLR",
+      "MDA",
+      "EST",
+      "LVA",
+      "LTU",
+      "GEO",
+      "ARM",
+      "AZE",
+      "KAZ",
+      "UZB",
+      "TKM",
+      "KGZ",
+      "TJK"
+     ]
+    },
+    {
+     "name": "Afghanistan (battleground)",
+     "color": "#ffd166",
+     "members": [
+      "AFG"
+     ]
+    },
+    {
+     "name": "Backed the Afghan resistance",
+     "color": "#2fbf71",
+     "members": [
+      "PAK",
+      "USA",
+      "SAU",
+      "CHN",
+      "GBR",
+      "EGY"
+     ]
+    }
+   ],
+   "summary": "Soviet troops entered Afghanistan in December 1979 and left by 15 February 1989. Millions of Afghan refugees came to Pakistan.",
+   "facts": [
+    "The Geneva Accords were signed on 14 April 1988 by Pakistan and Afghanistan.",
+    "The United States and the Soviet Union were the guarantors at Geneva.",
+    "Pakistan hosted more than three million refugees."
+   ]
+  },
+  {
+   "id": "iran-iraq",
+   "kind": "war",
+   "era": "Middle East",
+   "title": "Iran–Iraq War",
+   "years": "1980–1988",
+   "start": 1980,
+   "sides": [
+    {
+     "name": "Iran",
+     "color": "#2fbf71",
+     "members": [
+      "IRN"
+     ]
+    },
+    {
+     "name": "Iraq",
+     "color": "#ff6b6b",
+     "members": [
+      "IRQ"
+     ]
+    }
+   ],
+   "summary": "Iraq invaded Iran on 22 September 1980. The war ended with a ceasefire on 20 August 1988.",
+   "facts": [
+    "The ceasefire followed UN Security Council Resolution 598.",
+    "The Shatt al-Arab waterway was a central dispute.",
+    "It was one of the longest conventional wars of the 20th century."
+   ]
+  },
+  {
+   "id": "gulf-1991",
+   "kind": "war",
+   "era": "Middle East",
+   "title": "Gulf War",
+   "years": "1990–1991",
+   "start": 1990,
+   "sides": [
+    {
+     "name": "Iraq",
+     "color": "#ff6b6b",
+     "members": [
+      "IRQ"
+     ]
+    },
+    {
+     "name": "Kuwait (invaded)",
+     "color": "#ffd166",
+     "members": [
+      "KWT"
+     ]
+    },
+    {
+     "name": "Coalition",
+     "color": "#4dabf7",
+     "members": [
+      "USA",
+      "GBR",
+      "FRA",
+      "SAU",
+      "EGY",
+      "SYR",
+      "PAK",
+      "ARE",
+      "QAT",
+      "BHR",
+      "OMN",
+      "ITA",
+      "CAN",
+      "MAR",
+      "BGD"
+     ]
+    }
+   ],
+   "summary": "Iraq invaded Kuwait on 2 August 1990. A US-led coalition freed Kuwait by 28 February 1991.",
+   "facts": [
+    "The air war, Operation Desert Storm, began on 17 January 1991.",
+    "UN Security Council Resolution 678 authorised the use of force.",
+    "Pakistan sent troops to defend Saudi Arabia."
+   ]
+  }
+ ]
+}

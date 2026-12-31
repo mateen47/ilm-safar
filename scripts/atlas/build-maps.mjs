@@ -130,3 +130,106 @@ fs.writeFileSync(`${OUT}/pakistan.json`, JSON.stringify({ w: PF.W, h: PF.H, kmPe
 console.log('world', countries.length, 'quiz', countries.filter((c) => !c.x).length, 'bytes', fs.statSync(`${OUT}/world.json`).size);
 console.log('pakistan regions', regions.map((r) => r.id).join(','), 'cities', cities.length, 'missing', missing.join(', '), 'bytes', fs.statSync(`${OUT}/pakistan.json`).size);
 console.log('no capital:', countries.filter((c) => !c.x && !c.cap).map((c) => c.id).join(','));
+
+// ---------- Rivers and passes ----------
+const RV = `${SRC}/ne_10m_rivers_lake_centerlines/ne_10m_rivers_lake_centerlines.shp`;
+const WORLD_RIVERS = {
+  Nile: [['Nile'], 'The longest river in the world, about 6,650 km. It flows north into the Mediterranean.'],
+  Amazon: [['Amazonas'], 'Carries more water than any other river, through Brazil to the Atlantic.'],
+  Yangtze: [['Yangtze', 'Chang Jiang'], 'The longest river in Asia. The Three Gorges Dam is on it.'],
+  'Yellow River (Huang He)': [['Huang'], "Called 'China's sorrow' for its deadly floods."],
+  Mississippi: [['Mississippi'], 'Drains most of the central United States into the Gulf of Mexico.'],
+  Missouri: [['Missouri'], 'The longest river in the United States; it joins the Mississippi.'],
+  Danube: [['Danube', 'Donau'], 'Flows past four capitals: Vienna, Bratislava, Budapest and Belgrade.'],
+  Rhine: [['Rhine'], 'Western Europe\'s great trade river, from the Alps to the North Sea.'],
+  Volga: [['Volga'], 'The longest river in Europe; it ends in the Caspian Sea.'],
+  Ganges: [['Ganges'], 'Sacred to Hindus; it forms the world\'s largest delta with the Brahmaputra.'],
+  Brahmaputra: [['Brahmaputra'], 'Called the Tsangpo in Tibet and the Jamuna in Bangladesh.'],
+  Indus: [['Indus'], 'Pakistan\'s lifeline, rising in Tibet and reaching the Arabian Sea.'],
+  Tigris: [['Tigris'], 'With the Euphrates it bounds Mesopotamia; Baghdad stands on it.'],
+  Euphrates: [['Euphrates'], 'Joins the Tigris to form the Shatt al-Arab.'],
+  Mekong: [['Mekong'], 'Flows through six countries, from Tibet to Vietnam.'],
+  Congo: [['Congo'], 'The deepest river in the world; it crosses the Equator twice.'],
+  Niger: [['Niger'], 'West Africa\'s main river, curving through Mali and Nigeria.'],
+  Zambezi: [['Zambezi'], 'Victoria Falls is on it, on the Zambia–Zimbabwe border.'],
+  'Amu Darya': [['Amu Darya'], 'The ancient Oxus; it once fed the Aral Sea.'],
+  'Syr Darya': [['Syr Darya'], 'The ancient Jaxartes, also flowing towards the Aral Sea.'],
+  Helmand: [['Helmand'], 'Afghanistan\'s longest river; its water is shared with Iran.'],
+  Ob: [['Ob'], 'A great Siberian river flowing north to the Arctic Ocean.'],
+  Yenisei: [['Yenisey'], 'Siberian river to the Arctic; Lake Baikal drains into it.'],
+  Lena: [['Lena'], 'Flows north through eastern Siberia to the Laptev Sea.'],
+  Amur: [['Amur'], 'Forms much of the border between Russia and China.'],
+  Murray: [['Murray'], 'Australia\'s longest river.'],
+  Jordan: [['Jordan'], 'Flows into the Dead Sea, the lowest point on land.'],
+  Orinoco: [['Orinoco'], 'Venezuela\'s main river.'],
+  Mackenzie: [['Mackenzie'], 'Canada\'s longest river, flowing to the Arctic.'],
+  'Rio Grande': [['Rio Grande'], 'Forms part of the border between the United States and Mexico.'],
+  Thames: [['Thames'], 'London stands on it.'],
+  Seine: [['Seine'], 'Paris stands on it.'],
+  Ural: [['Ural'], 'Often taken as part of the boundary between Europe and Asia.'],
+  Tarim: [['Tarim'], 'Runs along the Taklamakan Desert in Xinjiang.'],
+};
+const KEEP = { Jordan: (x) => x > 34 && x < 37, 'Rio Grande': (x) => x < -95, Murray: (x) => x > 130, Don: (x) => x > 36 && x < 46, Ural: (x) => x > 48 && x < 62, Niger: (x) => x > -13 && x < 12, Congo: (x) => x > 10 && x < 34, Ob: (x) => x > 60, Indus: (x) => x > 60 };
+const rawR = read((await run(`-i ${RV} -o r.json format=geojson geojson-type=FeatureCollection`))['r.json']);
+const lon0 = (f) => (f.geometry.type === 'LineString' ? f.geometry.coordinates[0][0] : f.geometry.coordinates[0][0][0]);
+const worldRiverFeatures = [];
+for (const [n, [names, fact]] of Object.entries(WORLD_RIVERS))
+  for (const f of rawR.features) if (names.includes(f.properties.name) && (!KEEP[n] || KEEP[n](lon0(f)))) worldRiverFeatures.push({ ...f, properties: { rid: n, fact } });
+const wr = read((await run(`-i in.json -simplify 6% -proj robinson -o o.json format=geojson geojson-type=FeatureCollection`, { 'in.json': JSON.stringify({ type: 'FeatureCollection', features: worldRiverFeatures }) }))['o.json']);
+const wrivers = Object.entries(WORLD_RIVERS).map(([n, [, fact]]) => ({ id: n, n, fact, d: wr.features.filter((f) => f.properties.rid === n).map((f) => F.path(f.geometry)).join('') })).filter((r) => r.d);
+const worldOut = JSON.parse(fs.readFileSync(`${OUT}/world.json`, 'utf8'));
+// ISO alpha-2 isn't needed: flags are stored by the same id as the countries (public/atlas/flags/<id>.svg).
+worldOut.rivers = wrivers;
+fs.writeFileSync(`${OUT}/world.json`, JSON.stringify(worldOut));
+
+// Pakistan: Natural Earth has the big Punjab rivers; the others are drawn through the towns they pass (lon, lat).
+const PK_NE = {
+  Indus: 'Pakistan\'s longest river, about 3,180 km, from Tibet to the Arabian Sea near Thatta. Tarbela Dam is on it.',
+  Jhelum: 'A western river, given to Pakistan by the Indus Waters Treaty (1960). Mangla Dam is on it.',
+  Chenab: 'A western river under the 1960 treaty. The Jhelum joins it at Trimmu.',
+  Ravi: 'An eastern river, given to India by the 1960 treaty. It flows past Lahore.',
+  Sutlej: 'An eastern river under the 1960 treaty. It meets the Chenab at Panjnad.',
+  Beas: 'An eastern river under the 1960 treaty; it flows wholly in India and joins the Sutlej.',
+};
+const PK_HAND = {
+  Kabul: [[[68.4, 34.45], [69.17, 34.53], [69.7, 34.45], [70.45, 34.43], [71.03, 34.23], [71.35, 34.17], [71.73, 34.05], [71.98, 34.0], [72.23, 33.9]],
+    'Rises in Afghanistan and joins the Indus at Attock. Warsak Dam is on it.'],
+  Swat: [[[72.57, 35.48], [72.55, 35.2], [72.36, 34.77], [72.03, 34.65], [71.85, 34.4], [71.73, 34.15], [71.8, 34.04]], 'Runs through the Swat valley and joins the Kabul River near Charsadda.'],
+  Gilgit: [[[72.55, 36.07], [73.4, 36.23], [73.9, 36.05], [74.31, 35.92], [74.62, 35.68]], 'Joins the Indus near Bunji, where the Karakoram, Himalaya and Hindu Kush meet.'],
+  Hunza: [[[75.42, 36.85], [74.82, 36.69], [74.66, 36.32], [74.45, 36.15], [74.35, 35.93]], 'Flows from the Khunjerab area past Karimabad to the Gilgit River. Attabad Lake formed on it in 2010.'],
+  Neelum: [[[74.83, 34.63], [74.35, 34.82], [73.9, 34.58], [73.6, 34.45], [73.47, 34.37]], 'Called the Kishanganga upstream; it joins the Jhelum at Muzaffarabad.'],
+  Chitral: [[[73.3, 36.85], [72.52, 36.29], [72.0, 36.0], [71.79, 35.85], [71.79, 35.56], [71.5, 35.2], [71.15, 34.87], [70.9, 34.6], [70.48, 34.43]], 'Called the Kunar in Afghanistan; it joins the Kabul River near Jalalabad.'],
+};
+const pkFeat = [];
+for (const f of rawR.features) if (PK_NE[f.properties.name] && lon0(f) > 60 && lon0(f) < 82) pkFeat.push({ ...f, properties: { rid: f.properties.name } });
+for (const [n, [pts]] of Object.entries(PK_HAND)) pkFeat.push({ type: 'Feature', properties: { rid: n }, geometry: { type: 'LineString', coordinates: pts } });
+const pr = read((await run(`-i in.json -clip bbox=58,22,82,38 -simplify 25% -proj ${JSON.stringify(PROJ)} -o o.json format=geojson geojson-type=FeatureCollection`, { 'in.json': JSON.stringify({ type: 'FeatureCollection', features: pkFeat }) }))['o.json']);
+const prFacts = { ...PK_NE, ...Object.fromEntries(Object.entries(PK_HAND).map(([k, v]) => [k, v[1]])) };
+const privers = Object.keys(prFacts).map((n) => ({ id: n, n, fact: prFacts[n], d: pr.features.filter((f) => f.properties.rid === n).map((f) => PF.path(f.geometry)).join('') })).filter((r) => r.d);
+
+// Mountain passes (approximate locations, lat, lon).
+const PASSES = [
+  ['Khunjerab Pass', 36.85, 75.42, 'Gilgit-Baltistan with Xinjiang, China', 'At 4,693 m, one of the highest paved border crossings in the world, on the Karakoram Highway.'],
+  ['Khyber Pass', 34.09, 71.1, 'Peshawar with Afghanistan (Torkham)', 'The historic gateway to the subcontinent, used by many invaders.'],
+  ['Bolan Pass', 29.8, 67.4, 'Sibi with Quetta', 'A route through the Brahui range in Balochistan, taken by the railway to Quetta.'],
+  ['Khojak Pass', 30.8, 66.6, 'Quetta with Chaman and Kandahar', 'The Khojak Tunnel (1891) carries the railway under it.'],
+  ['Lowari Pass', 35.35, 71.8, 'Dir with Chitral', 'Snowbound in winter; the Lowari Tunnel now runs beneath it.'],
+  ['Babusar Pass', 35.15, 74.05, 'Kaghan valley with Chilas', 'About 4,173 m high, linking Khyber Pakhtunkhwa with Gilgit-Baltistan.'],
+  ['Shandur Pass', 36.07, 72.55, 'Chitral with Gilgit', 'Home of the Shandur polo festival, on one of the highest polo grounds in the world.'],
+  ['Kilik Pass', 37.09, 74.68, 'Hunza with Xinjiang, China', 'An old Silk Road route over the Karakoram.'],
+  ['Mintaka Pass', 37.0, 74.85, 'Hunza with Xinjiang, China', 'An ancient caravan route into China.'],
+  ['Broghil Pass', 36.88, 73.3, 'Chitral with the Wakhan Corridor', 'Leads into Afghanistan\'s narrow Wakhan strip.'],
+  ['Malakand Pass', 34.58, 71.93, 'Mardan with Swat', 'The gateway to the Swat valley.'],
+  ['Kohat Pass', 33.53, 71.47, 'Peshawar with Kohat', 'The Kohat Tunnel now bypasses it.'],
+  ['Gomal Pass', 32.0, 69.4, 'Dera Ismail Khan with Afghanistan', 'A trade route used by Powindah traders.'],
+  ['Tochi Pass', 32.95, 69.6, 'Bannu with Afghanistan (Khost)', 'Through North Waziristan.'],
+  ['Karakoram Pass', 35.51, 77.82, 'Ladakh with Xinjiang, China', 'At about 5,540 m, an old caravan route on the disputed frontier.'],
+];
+const passIn = { type: 'FeatureCollection', features: PASSES.map(([n, la, lo]) => ({ type: 'Feature', properties: { n }, geometry: { type: 'Point', coordinates: [lo, la] } })) };
+const pp = read((await run(`-i p.json -proj ${JSON.stringify(PROJ)} -o q.json format=geojson geojson-type=FeatureCollection`, { 'p.json': JSON.stringify(passIn) }))['q.json']);
+const passes = PASSES.map(([n, , , links, fact], k) => ({ n, xy: PF.pt(pp.features[k].geometry.coordinates), links, fact }));
+const pakOut = JSON.parse(fs.readFileSync(`${OUT}/pakistan.json`, 'utf8'));
+Object.assign(pakOut, { rivers: privers, passes });
+fs.writeFileSync(`${OUT}/pakistan.json`, JSON.stringify(pakOut));
+console.log('world rivers', wrivers.length, wrivers.map((r) => r.n).join(','), '| pk rivers', privers.map((r) => r.n).join(','), '| passes', passes.length,
+  '| bytes', fs.statSync(`${OUT}/world.json`).size, fs.statSync(`${OUT}/pakistan.json`).size);
