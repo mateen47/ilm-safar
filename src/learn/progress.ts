@@ -16,10 +16,12 @@ export interface Profile {
   streak: number;
   lastDaily: string; // YYYY-MM-DD
   cards: Record<string, Card>;
+  /** Personal best score per game mode and exam, e.g. "blitz:pms". */
+  best: Record<string, number>;
 }
 
 function blank(): Profile {
-  return { xp: 0, bestScore: 0, streak: 0, lastDaily: '', cards: {} };
+  return { xp: 0, bestScore: 0, streak: 0, lastDaily: '', cards: {}, best: {} };
 }
 
 export function loadProfile(): Profile {

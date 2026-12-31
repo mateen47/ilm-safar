@@ -188,3 +188,19 @@ code { background: rgba(255,255,255,.08); padding: 1px 5px; border-radius: 4px; 
 .qtext, .ins-q, .ins-why, .ins-hook, .review p, .rp-q { unicode-bidi: plaintext; text-align: start; }
 .ins-row b, .lanes button, .review summary { unicode-bidi: plaintext; }
 .qtext.ur, .rp-q.ur, .ur .ins-q, .ur .ins-why, .ur .ins-hook, .rv.ur summary, .rv.ur p { line-height: 2; }
+
+/* ---------- game variants ---------- */
+.variant { border-color: color-mix(in srgb, var(--c) 45%, transparent); background: linear-gradient(135deg, color-mix(in srgb, var(--c) 18%, transparent), var(--panel)); }
+.variant b i { font-style: normal; }
+.variant em { font-style: normal; font-size: 12px; color: var(--c); font-weight: 600; }
+.qtext { white-space: pre-line; }
+.count.low { color: var(--bad); font-weight: 700; animation: pulse .6s infinite alternate; }
+@keyframes pulse { to { transform: scale(1.15); } }
+.toast.bad { background: rgba(48,10,20,.88); border-color: rgba(255,77,109,.6); }
+.toast.bad b { color: var(--bad); }
+.promo.dim { color: var(--dim); }
+.bossbar { width: 100%; max-width: 620px; margin: 8px auto 0; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: #ff9be8; }
+.bossbar div { flex: 1; height: 10px; border-radius: 6px; background: rgba(255,255,255,.12); overflow: hidden; }
+.bossbar i { display: block; height: 100%; background: linear-gradient(90deg, #ff4dd2, #b388ff); transition: width .5s; box-shadow: 0 0 12px #ff4dd2; }
+.bossbar.angry { color: #ff6b6b; }
+.bossbar.angry i { background: linear-gradient(90deg, #ff4d6d, #ffb347); box-shadow: 0 0 14px #ff4d6d; }

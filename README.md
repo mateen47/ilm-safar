@@ -25,6 +25,11 @@ Controls: ← → / A D to steer · 1–4 jump to a lane · hold Space (or the F
 - **Insight freeze**: on a wrong answer you see your choice, the right answer, the reasoning and a memory hook.
 - **Spaced repetition**: Leitner boxes (0, 1, 3, 7, 16, 35 days). Runs serve due questions first, then new ones. **Revision Run** plays only due questions.
 - **Daily Gauntlet**: the same 10 questions for everyone that day, with a streak.
+- **Game modes**, each with a personal best per exam:
+  - ⚡ **Blitz**: 60 seconds, no hearts and no freeze. Right +2 s, wrong −5 s and the answer flashes up; explanations wait for the results.
+  - 🔥 **Survival**: one heart, endless questions, faster and with less reading time on every streak.
+  - ⚖️ **Fact or Fake**: each question with one claimed answer and two lanes, Fact or Fake. Misses go into revision; right calls don't count towards mastery or the shared stats, since a 50/50 guess proves less.
+  - 👾 **Boss Battle**: a Guardian with 8 HP above the tunnel. Right answers fire at it, wrong ones let it hit you; at half HP it turns red and gives you less time to read.
 - **Ranks** follow your exam: civil service (Aspirant up to Chief Secretary) for PMS and CSS, medical (Pre-Med Student up to Consultant) for MDCAT, engineering (Pre-Eng Student up to Chief Engineer) for ECAT.
 - **Readable gates**: answer signs scale with distance, so you can read them from the moment they appear. They settle onto their gates as they arrive.
 - **Mastery rings** for each subject.

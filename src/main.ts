@@ -1,5 +1,5 @@
 import './style.css';
-import { Runner, type RunStats } from './game/runner';
+import { Runner, NORMAL_MODE, type RunStats, type RunMode } from './game/runner';
 import { loadContent, getSource, setSource, type LoadedContent } from './content/loader';
 import type { ExamDef, Pack, Question } from './content/types';
 import { Capacitor } from '@capacitor/core';
@@ -80,7 +80,7 @@ document.addEventListener('click', (e) => {
   const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-report]');
   if (!b) return;
   e.preventDefault();
-  const q = run?.questions.find((x) => x.id === b.dataset.report) ?? [...content.packs.values()].flatMap((p) => p.questions).find((x) => x.id === b.dataset.report);
+  const q = run?.answered.map((a) => a.q).find((x) => x.id === b.dataset.report) ?? [...content.packs.values()].flatMap((p) => p.questions).find((x) => x.id === b.dataset.report);
   if (q) openReport(q, b.dataset.chosen ? Number(b.dataset.chosen) : undefined);
 });
 function sourceLine(q: Question): string {
@@ -111,11 +111,58 @@ $('#view').addEventListener('webglcontextlost', (e) => {
   $('#reload').addEventListener('click', () => location.reload());
 });
 let content: LoadedContent;
+// Dev builds only: lets tests step the game frame by frame from the console.
+if (import.meta.env.DEV) Object.assign(window, { __ilm: { get runner() { return runner; }, get run() { return run; } } });
 let profile: Profile = loadProfile();
 let exam: ExamDef | null = null;
 
 interface Answered { q: Question; chosen: number; correct: boolean }
-interface RunCtx { title: string; color: string; questions: Question[]; answered: Answered[]; daily: boolean; again: () => void }
+interface RunCtx { title: string; color: string; answered: Answered[]; daily: boolean; kind: Kind; mode: RunMode; again: () => void }
+
+// ---------------- game variants ----------------
+type Kind = 'normal' | 'blitz' | 'survival' | 'fof' | 'boss';
+interface Variant { title: string; icon: string; color: string; blurb: string; mode: RunMode }
+const VARIANTS: Record<Exclude<Kind, 'normal'>, Variant> = {
+  blitz: { title: 'Blitz', icon: '⚡', color: '#ffd166', blurb: '60 seconds on the clock. Right +2 s, wrong −5 s.',
+    mode: { hearts: 1, freezeOnWrong: false, timeLimit: 60, timeRight: 2, timeWrong: 5, readK: 0.7, ramp: 0.5 } },
+  survival: { title: 'Survival', icon: '🔥', color: '#ff4d6d', blurb: 'One heart, endless questions. It keeps getting faster.',
+    mode: { hearts: 1, freezeOnWrong: true, readK: 1, readDecay: 0.03, ramp: 0.9 } },
+  fof: { title: 'Fact or Fake', icon: '⚖️', color: '#4dd0e1', blurb: 'Is the claimed answer right? Two lanes, 15 calls.',
+    mode: { hearts: 3, freezeOnWrong: true, readK: 0.75, ramp: 0.7 } },
+  boss: { title: 'Boss Battle', icon: '👾', color: '#ff4dd2', blurb: 'Every right answer strikes the Guardian. 8 hits to win.',
+    mode: { hearts: 3, freezeOnWrong: true, readK: 1, ramp: 0.6, bossHp: 8 } },
+};
+const bestKey = (kind: Kind, examId?: string) => `${kind}:${examId ?? 'all'}`;
+
+/** Endless question supply: weakest and unseen first, reshuffled each time the pool runs out. */
+function endless(pool: Question[]): { next: () => Question | undefined; first: Question[] } {
+  let bag = pickRun(profile, pool, pool.length);
+  const first = bag.slice(0, 50);
+  return {
+    first,
+    next: () => {
+      if (!pool.length) return undefined;
+      if (!bag.length) bag = pickRun(profile, pool, pool.length);
+      return shuffleOptions(bag.shift()!);
+    },
+  };
+}
+
+/** Fact or Fake: show the question with one answer (right half the time) and ask True or False. */
+function factOrFake(q: Question): Question {
+  const real = Math.random() < 0.5;
+  const wrong = q.options.map((_, i) => i).filter((i) => i !== q.answer);
+  const claim = q.options[real ? q.answer : wrong[Math.floor(Math.random() * wrong.length)]];
+  return {
+    ...q,
+    q: `${q.q}\n➜ ${claim}`,
+    options: ['✓ Fact', '✗ Fake'],
+    answer: real ? 0 : 1,
+    explain: `${real ? 'That claim is right.' : `The right answer is ${q.options[q.answer]}.`} ${q.explain}`,
+    fof: true,
+  } as Question;
+}
+const isFof = (q: Question) => !!(q as Question & { fof?: boolean }).fof;
 let run: RunCtx | null = null;
 
 function packsOf(e: ExamDef): Pack[] {
@@ -192,6 +239,15 @@ function examScreen() {
         <button class="mode" id="mixed"><b>Mixed Sprint</b><span>All subjects, weakest first.</span></button>
         <button class="mode" id="revise" ${due ? '' : 'disabled'}><b>Revision Run${due ? ` · ${due}` : ''}</b><span>${due ? 'Questions due for review.' : 'Nothing due. Play more to fill this.'}</span></button>
       </div>
+      <h2>Game modes</h2>
+      <div class="modes variants">
+        ${(Object.keys(VARIANTS) as (keyof typeof VARIANTS)[]).map((k) => {
+          const v = VARIANTS[k];
+          const best = profile.best[bestKey(k, e.id)];
+          return `<button class="mode variant" data-kind="${k}" style="--c:${v.color}">
+            <b><i>${v.icon}</i> ${v.title}</b><span>${v.blurb}</span>${best ? `<em>Best ${best}</em>` : ''}</button>`;
+        }).join('')}
+      </div>
       <h2>Subjects</h2>
       <div class="planets">
         ${packs.map((p) => `
@@ -212,6 +268,11 @@ function examScreen() {
   });
   $('#daily').addEventListener('click', () =>
     startRun({ title: 'Daily Gauntlet', color: '#ff7a59', pool: all, fixed: pickDaily(all, today(), RUN_LEN), daily: true }));
+  ui.querySelectorAll<HTMLButtonElement>('[data-kind]').forEach((b) => {
+    const kind = b.dataset.kind as keyof typeof VARIANTS;
+    const v = VARIANTS[kind];
+    b.addEventListener('click', () => startRun({ title: `${e.title} · ${v.title}`, color: v.color, pool: all, kind }));
+  });
   ui.querySelectorAll<HTMLButtonElement>('[data-pack]').forEach((b) =>
     b.addEventListener('click', () => {
       const p = content.packs.get(b.dataset.pack!)!;
@@ -225,12 +286,24 @@ function shuffleOptions(q: Question): Question {
   return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
 }
 
-function startRun(o: { title: string; color: string; pool: Question[]; fixed?: Question[]; daily?: boolean }) {
-  const qs = (o.fixed ?? pickRun(profile, o.pool, RUN_LEN)).map(shuffleOptions);
-  if (!qs.length) return;
-  run = { title: o.title, color: o.color, questions: qs, answered: [], daily: !!o.daily, again: () => startRun(o) };
+function startRun(o: { title: string; color: string; pool: Question[]; fixed?: Question[]; daily?: boolean; kind?: Kind }) {
+  const kind = o.kind ?? 'normal';
+  const mode = kind === 'normal' ? NORMAL_MODE : VARIANTS[kind].mode;
+  let source: Question[] | (() => Question | undefined);
+  let preview: Question[];
+  if (kind === 'blitz' || kind === 'survival' || kind === 'boss') {
+    const e = endless(o.pool);
+    source = e.next;
+    preview = e.first;
+  } else if (kind === 'fof') {
+    source = preview = pickRun(profile, o.pool, 15).map(factOrFake);
+  } else {
+    source = preview = (o.fixed ?? pickRun(profile, o.pool, RUN_LEN)).map(shuffleOptions);
+  }
+  if (!preview.length) return;
+  run = { title: o.title, color: o.color, answered: [], daily: !!o.daily, kind, mode, again: () => startRun(o) };
   stats = {};
-  fetchStats(qs.map((q) => q.id)).then((s) => (stats = s));
+  if (kind !== 'fof') fetchStats(preview.map((q) => q.id)).then((s) => (stats = s));
   runner.setAccent(o.color);
   show(`
     <div class="hud" style="--c:${o.color}">
@@ -240,6 +313,7 @@ function startRun(o: { title: string; color: string; pool: Question[]; fixed?: Q
         <div class="count" id="count"></div>
         <div class="score"><b id="score">0</b><span id="combo"></span></div>
       </div>
+      ${mode.bossHp ? `<div class="bossbar" id="bossbar"><span>👾 Guardian</span><div><i id="bosshp"></i></div></div>` : ''}
       <div class="qcard" id="qcard"><div class="qtitle">${esc(o.title)}</div><div class="qtext" id="qtext">Get ready…</div>
         <div class="qbar"><i id="qbar"></i></div></div>
       <div class="toast" id="toast"></div>
@@ -262,7 +336,7 @@ function startRun(o: { title: string; color: string; pool: Question[]; fixed?: Q
   fb.addEventListener('pointerup', off);
   fb.addEventListener('pointerleave', off);
 
-  runner.start(qs, {
+  runner.start(source, {
     onQuestion(q) {
       $('#toast').className = 'toast';
       $('#qtext').textContent = q.q;
@@ -275,14 +349,25 @@ function startRun(o: { title: string; color: string; pool: Question[]; fixed?: Q
     onAnswer(q, chosen, correct, st) {
       hud(st);
       run!.answered.push({ q, chosen, correct });
-      record(profile, q.id, correct);
+      // A true/false call is weaker evidence than picking from four, so Fact or Fake only
+      // counts misses towards revision and stays out of the shared per-question stats.
+      if (!isFof(q)) { record(profile, q.id, correct); queueAnswer(q.id, correct); }
+      else if (!correct) record(profile, q.id, false);
       saveProfile(profile);
-      queueAnswer(q.id, correct);
       $('#lanes').innerHTML = '';
-      if (correct) {
+      if (!correct && !run!.mode.freezeOnWrong) {
+        // Blitz: no freeze. Flash the answer and keep moving; explanations wait for the results.
+        const t = $('#toast');
+        t.innerHTML = `<b>✕ −${run!.mode.timeWrong ?? 0}s</b>${esc(q.options[q.answer])}`;
+        t.className = 'toast show bad';
+        clearTimeout((t as any)._h);
+        (t as any)._h = setTimeout(() => (t.className = 'toast'), 1500);
+      } else if (correct) {
         const t = $('#toast');
         // Short on purpose: the explanation waits for the results screen so it never covers the next gates.
-        t.innerHTML = `<b>✓ Correct${st.combo > 1 ? ` · ${st.combo}× combo` : ''}</b>`;
+        const bonus = run!.mode.timeRight ? ` · +${run!.mode.timeRight}s` : '';
+        const hit = run!.mode.bossHp ? (st.bossHp ? ' · Hit!' : ' · Guardian down!') : '';
+        t.innerHTML = `<b>✓ Correct${st.combo > 1 ? ` · ${st.combo}× combo` : ''}${bonus}${hit}</b>`;
         t.className = 'toast show good';
         clearTimeout((t as any)._h);
         (t as any)._h = setTimeout(() => (t.className = 'toast'), 1300);
@@ -307,7 +392,7 @@ function startRun(o: { title: string; color: string; pool: Question[]; fixed?: Q
       }
     },
     onEnd(st, cleared) { results(st, cleared); },
-  });
+  }, mode);
 }
 
 function cont() {
@@ -319,13 +404,22 @@ function cont() {
 
 let lastHud = '';
 function hud(st: RunStats) {
+  if (!document.getElementById('count')) return;
   const key = `${st.hearts}|${st.score}|${st.combo}|${st.index}`;
   if (key !== lastHud) {
     lastHud = key;
-    $('#hearts').innerHTML = [0, 1, 2].map((i) => `<span class="${i < st.hearts ? '' : 'lost'}">♥</span>`).join('');
-    $('#count').textContent = `${Math.min(st.index + 1, st.total)} / ${st.total}`;
+    const m = run?.mode ?? NORMAL_MODE;
+    $('#hearts').innerHTML = m.timeLimit ? '' : Array.from({ length: m.hearts }, (_, i) => `<span class="${i < st.hearts ? '' : 'lost'}">♥</span>`).join('');
+    $('#count').textContent = st.total ? `${Math.min(st.index + 1, st.total)} / ${st.total}` : m.timeLimit ? '' : `#${st.index + 1}`;
+    const hp = document.getElementById('bosshp');
+    if (hp) { hp.style.width = `${(st.bossHp / st.bossMax) * 100}%`; hp.parentElement!.parentElement!.classList.toggle('angry', st.bossHp <= st.bossMax / 2); }
     $('#score').textContent = String(st.score);
     $('#combo').textContent = st.combo > 1 ? `${st.combo}×` : '';
+  }
+  if (run?.mode.timeLimit) {
+    const c = $('#count');
+    const secs = Math.ceil(st.timeLeft);
+    if (c.textContent !== `⏱ ${secs}s`) { c.textContent = `⏱ ${secs}s`; c.classList.toggle('low', secs <= 10); }
   }
   const bar = document.getElementById('qbar');
   if (bar) bar.style.width = `${Math.max(0, Math.min(1, st.progress)) * 100}%`;
@@ -338,6 +432,15 @@ function results(st: RunStats, cleared: boolean) {
   const r = run!;
   const acc = st.index ? st.correct / st.index : 0;
   const stars = !cleared ? 0 : acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1;
+  const endless = r.kind === 'blitz' || r.kind === 'survival';
+  const key = bestKey(r.kind, exam?.id);
+  const prevBest = profile.best[key] ?? 0;
+  const newBest = r.kind !== 'normal' && st.score > prevBest;
+  if (newBest) profile.best[key] = st.score;
+  const headline = r.kind === 'blitz' ? `Time's up · ${st.correct} right`
+    : r.kind === 'survival' ? `Survived ${st.correct} question${st.correct === 1 ? '' : 's'}`
+    : r.kind === 'boss' ? (cleared ? 'Guardian defeated' : 'The Guardian won')
+    : cleared ? 'Stage cleared' : 'Out of hearts';
   const xp = Math.round(st.score / 4) + (r.daily && cleared ? 150 : 0);
   const prevRank = rankFor(profile.xp, ladderFor(exam?.id)).name;
   profile.xp += xp;
@@ -349,8 +452,8 @@ function results(st: RunStats, cleared: boolean) {
   show(`
     <main class="results" style="--c:${r.color}">
       <div class="res-card">
-        <div class="stars">${[0, 1, 2].map((i) => `<span class="${i < stars ? 'on' : ''}">★</span>`).join('')}</div>
-        <h1>${cleared ? 'Stage cleared' : 'Out of hearts'}</h1>
+        ${endless ? '' : `<div class="stars">${[0, 1, 2].map((i) => `<span class="${i < stars ? 'on' : ''}">★</span>`).join('')}</div>`}
+        <h1>${esc(headline)}</h1>
         <div class="res-sub">${esc(r.title)}</div>
         <div class="res-stats">
           <div><b>${st.score}</b><span>score</span></div>
@@ -358,6 +461,7 @@ function results(st: RunStats, cleared: boolean) {
           <div><b>${st.bestCombo}×</b><span>best combo</span></div>
           <div><b>+${xp}</b><span>XP</span></div>
         </div>
+        ${newBest ? `<div class="promo">🏆 New personal best${prevBest ? ` (was ${prevBest})` : ''}</div>` : r.kind !== 'normal' && prevBest ? `<div class="promo dim">Best: ${prevBest}</div>` : ''}
         ${newRank !== prevRank ? `<div class="promo">Promoted to <b>${esc(newRank)}</b></div>` : ''}
         ${r.daily ? `<div class="promo">🔥 Streak: ${profile.streak} day${profile.streak === 1 ? '' : 's'}</div>` : ''}
         <div class="res-actions">

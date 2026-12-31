@@ -13,7 +13,31 @@ export interface RunStats {
   focus: number; // 0..1
   focusing: boolean;
   progress: number; // 0..1 how close the gates are
+  timeLeft: number; // seconds, Blitz only
+  bossHp: number;
+  bossMax: number;
 }
+
+/** How a run plays. The game variants (Blitz, Survival, Fact or Fake, Boss Battle) are presets of this. */
+export interface RunMode {
+  hearts: number;
+  /** Stop time on a miss to show the explanation. Off in Blitz, where it would break the clock. */
+  freezeOnWrong: boolean;
+  /** Seconds on the clock (Blitz). Right/wrong answers add or remove time. */
+  timeLimit?: number;
+  timeRight?: number;
+  timeWrong?: number;
+  /** Multiplies reading time. Lower is harder. */
+  readK: number;
+  /** Each combo step shortens reading time by this fraction (Survival), down to 55%. */
+  readDecay?: number;
+  /** Extra speed per combo step. */
+  ramp: number;
+  /** Boss Battle: the guardian's hit points. */
+  bossHp?: number;
+}
+
+export const NORMAL_MODE: RunMode = { hearts: 3, freezeOnWrong: true, readK: 1, ramp: 0.7 };
 
 export interface RunCallbacks {
   onQuestion(q: Question, stats: RunStats): void;
@@ -23,6 +47,8 @@ export interface RunCallbacks {
 }
 
 type Phase = 'idle' | 'gap' | 'gates' | 'paused' | 'ended';
+interface Bolt { mesh: THREE.Mesh; from: THREE.Vector3; to: THREE.Vector3; t: number; dur: number; onHit: () => void }
+const BOSS_POS = new THREE.Vector3(0, 19, -178);
 
 const LANE_W = 2.25;
 const PLAYER_Z = 0;
@@ -70,7 +96,14 @@ export class Runner {
   private readonly P_MAX = 900;
 
   private phase: Phase = 'idle';
-  private queue: Question[] = [];
+  private next: () => Question | undefined = () => undefined;
+  private mode: RunMode = NORMAL_MODE;
+  private endPending: { t: number; cleared: boolean } | null = null;
+  private boss: THREE.Group | null = null;
+  private bossCore!: THREE.Mesh;
+  private bossShell!: THREE.Mesh;
+  private bossHit = 0;
+  private bolts: Bolt[] = [];
   private cb: RunCallbacks | null = null;
   private gate: Gate | null = null;
   private orbs: Orb[] = [];
@@ -100,7 +133,9 @@ export class Runner {
   }
 
   private freshStats(total: number): RunStats {
-    return { index: 0, total, score: 0, combo: 0, bestCombo: 0, hearts: 3, correct: 0, focus: 0.6, focusing: false, progress: 0 };
+    const m = this.mode;
+    return { index: 0, total, score: 0, combo: 0, bestCombo: 0, hearts: m.hearts, correct: 0, focus: 0.6, focusing: false, progress: 0,
+      timeLeft: m.timeLimit ?? 0, bossHp: m.bossHp ?? 0, bossMax: m.bossHp ?? 0 };
   }
 
   // ---------- scene ----------
@@ -254,21 +289,81 @@ export class Runner {
   setFocus(on: boolean) { this.focusHeld = on; }
 
   // ---------- run flow ----------
-  start(questions: Question[], cb: RunCallbacks) {
+  /** questions: a fixed list, or a function that hands out the next question (endless modes). */
+  start(questions: Question[] | (() => Question | undefined), cb: RunCallbacks, mode: RunMode = NORMAL_MODE) {
     this.clearGate();
-    this.orbs.forEach((o) => this.scene.remove(o.mesh));
-    this.orbs = [];
-    this.queue = [...questions];
+    this.clearExtras();
+    if (Array.isArray(questions)) { const q = [...questions]; this.next = () => q.shift(); }
+    else this.next = questions;
+    this.mode = mode;
     this.cb = cb;
-    this.stats = this.freshStats(questions.length);
+    this.stats = this.freshStats(Array.isArray(questions) ? questions.length : 0);
     this.speed = 12;
+    this.endPending = null;
+    if (mode.bossHp) this.buildBoss();
     this.enter('gap');
   }
 
   stop() {
     this.clearGate();
+    this.clearExtras();
+    this.endPending = null;
     this.phase = 'idle';
     this.cb = null;
+  }
+
+  private clearExtras() {
+    this.orbs.forEach((o) => this.scene.remove(o.mesh));
+    this.orbs = [];
+    this.bolts.forEach((b) => this.dropBolt(b));
+    this.bolts = [];
+    if (this.boss) {
+      this.scene.remove(this.boss);
+      this.boss.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); } });
+      this.boss = null;
+    }
+  }
+
+  private dropBolt(b: Bolt) {
+    this.scene.remove(b.mesh);
+    b.mesh.geometry.dispose();
+    (b.mesh.material as THREE.Material).dispose();
+  }
+
+  // ---------- boss ----------
+  private buildBoss() {
+    const g = new THREE.Group();
+    this.bossCore = new THREE.Mesh(
+      new THREE.DodecahedronGeometry(6.5, 0),
+      new THREE.MeshBasicMaterial({ color: '#b388ff', fog: false, toneMapped: false }),
+    );
+    this.bossShell = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(12, 1),
+      new THREE.MeshBasicMaterial({ color: '#ff4dd2', wireframe: true, transparent: true, opacity: 0.7, fog: false }),
+    );
+    const halo = new THREE.Mesh(
+      new THREE.TorusGeometry(17, 0.35, 8, 64),
+      new THREE.MeshBasicMaterial({ color: '#ff4dd2', transparent: true, opacity: 0.6, fog: false }),
+    );
+    g.add(this.bossCore, this.bossShell, halo);
+    g.position.copy(BOSS_POS);
+    this.boss = g;
+    this.scene.add(g);
+  }
+
+  private fire(from: THREE.Vector3, to: THREE.Vector3, hex: string, dur: number, onHit: () => void) {
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.45, 12, 8), new THREE.MeshBasicMaterial({ color: hex, fog: false, toneMapped: false }));
+    mesh.position.copy(from);
+    this.scene.add(mesh);
+    this.bolts.push({ mesh, from: from.clone(), to: to.clone(), t: 0, dur, onHit });
+  }
+
+  /** End after a short beat so the last hit or the clock's final second can be seen. */
+  private finish(cleared: boolean, delay = 1.1) {
+    if (this.endPending || this.phase === 'ended') return;
+    this.clearGate();
+    this.endPending = { t: delay, cleared };
+    this.enter('gap');
   }
 
   resume() {
@@ -300,9 +395,10 @@ export class Runner {
       panels.push(panel);
       frames.push(l, r);
     });
-    // Reading time scales with how much there is to read.
+    // Reading time scales with how much there is to read, and with the mode.
     const words = (q.q + ' ' + q.options.join(' ')).split(/\s+/).length;
-    const readSec = THREE.MathUtils.clamp(3 + words * 0.14, 4.5, 9);
+    const decay = Math.max(0.55, 1 - (this.mode.readDecay ?? 0) * this.stats.combo);
+    const readSec = THREE.MathUtils.clamp(3 + words * 0.14, 4.5, 9) * this.mode.readK * decay;
     this.gateStartZ = -Math.min(readSec * this.speed, 165);
     group.position.z = this.gateStartZ;
     this.scene.add(group);
@@ -341,19 +437,33 @@ export class Runner {
     const chosen = THREE.MathUtils.clamp(Math.round(this.playerX / LANE_W + (this.lanes - 1) / 2), 0, this.lanes - 1);
     const correct = chosen === g.q.answer;
     const st = this.stats;
+    const m = this.mode;
     st.index++;
     if (correct) {
       st.correct++;
       st.combo++;
       st.bestCombo = Math.max(st.bestCombo, st.combo);
       st.score += 100 + 25 * Math.min(st.combo - 1, 8);
-      this.speed = Math.min(12 + st.combo * 0.7, 21);
+      this.speed = Math.min(12 + st.combo * m.ramp, m.ramp > 0.7 ? 26 : 21);
+      if (m.timeLimit) st.timeLeft += m.timeRight ?? 0;
+      if (this.boss && st.bossHp > 0) {
+        st.bossHp--;
+        const last = st.bossHp === 0;
+        this.fire(new THREE.Vector3(this.playerX, 1.2, PLAYER_Z - 1), this.boss.position, '#5cff9d', 0.55, () => {
+          this.bossHit = 0.3;
+          this.burst(this.boss!.position.x, this.boss!.position.y, this.boss!.position.z, last ? '#ffffff' : '#5cff9d', last ? 600 : 120);
+          if (last) { this.boss!.visible = false; this.screenFlash('rgba(255,255,255,0.5)'); }
+        });
+        if (st.bossHp === m.bossHp! / 2) this.enrage();
+      }
       this.burst(this.laneX(chosen), 2.9, g.panels[chosen].position.z + g.group.position.z, '#5cff9d', 140);
       this.screenFlash('rgba(92,255,157,0.25)');
     } else {
       st.combo = 0;
-      st.hearts--;
+      if (!m.timeLimit) st.hearts--;
+      else st.timeLeft = Math.max(0, st.timeLeft - (m.timeWrong ?? 0));
       this.speed = 12;
+      if (this.boss) this.fire(this.boss.position, new THREE.Vector3(this.playerX, 1, PLAYER_Z), '#ff4d6d', 0.45, () => { this.shake = 0.6; });
       this.shake = 0.5;
       this.burst(this.laneX(chosen), 2.9, g.group.position.z, '#ff4d6d', 90);
       this.burst(this.laneX(g.q.answer), 2.9, g.group.position.z, '#5cff9d', 50);
@@ -361,17 +471,21 @@ export class Runner {
     }
     this.clearGate();
     this.cb?.onAnswer(g.q, chosen, correct, { ...st });
-    if (correct) this.afterAnswer();
+    if (correct || !m.freezeOnWrong) this.afterAnswer();
     else this.enter('paused');
+  }
+
+  private enrage() {
+    (this.bossCore.material as THREE.MeshBasicMaterial).color.set('#ff4d6d');
+    (this.bossShell.material as THREE.MeshBasicMaterial).color.set('#ffb347');
+    this.mode = { ...this.mode, readK: this.mode.readK * 0.8 };
   }
 
   private afterAnswer() {
     const st = this.stats;
-    if (st.hearts <= 0 || this.queue.length === 0) {
-      this.enter('ended');
-      this.cb?.onEnd({ ...st }, st.hearts > 0);
-      return;
-    }
+    if (this.boss && st.bossHp <= 0) return this.finish(true, 1.6);
+    if (st.hearts <= 0) return this.finish(false, this.mode.freezeOnWrong ? 0 : 0.8);
+    if (this.mode.timeLimit && st.timeLeft <= 0) return this.finish(true, 0.6);
     this.enter('gap');
   }
 
@@ -439,11 +553,27 @@ export class Runner {
 
     // Phases
     this.phaseT += dt;
-    if (this.phase === 'gap' && this.phaseT > 0.9) {
-      const q = this.queue.shift()!;
-      this.spawnGate(q);
-      this.enter('gates');
-      this.cb?.onQuestion(q, { ...st });
+    if (this.endPending) {
+      this.endPending.t -= rawDt;
+      if (this.endPending.t <= 0) {
+        const { cleared } = this.endPending;
+        this.endPending = null;
+        this.enter('ended');
+        this.cb?.onEnd({ ...st }, cleared);
+      }
+    } else if (this.phase === 'gap' && this.phaseT > 0.9) {
+      const q = this.next();
+      if (!q) this.finish(st.hearts > 0, 0);
+      else {
+        this.spawnGate(q);
+        this.enter('gates');
+        this.cb?.onQuestion(q, { ...st });
+      }
+    }
+    // Blitz clock runs on real time, so holding Focus still costs seconds.
+    if (this.mode.timeLimit && running && !this.endPending) {
+      st.timeLeft = Math.max(0, st.timeLeft - rawDt);
+      if (st.timeLeft <= 0) this.finish(true, 0.6);
     }
     if (this.phase === 'gates' && this.gate) {
       this.gate.group.position.z += move;
@@ -478,6 +608,26 @@ export class Runner {
     }
     this.orbs = this.orbs.filter((o) => o.alive);
 
+    // Boss and bolts
+    if (this.boss) {
+      const angry = st.bossHp <= st.bossMax / 2;
+      this.boss.position.y = BOSS_POS.y + Math.sin(t * (angry ? 2.2 : 1.2)) * 1.2;
+      this.boss.position.x = Math.sin(t * (angry ? 0.9 : 0.5)) * 8;
+      this.bossShell.rotation.x += rawDt * (angry ? 1.6 : 0.6);
+      this.bossShell.rotation.y += rawDt * (angry ? 2.0 : 0.8);
+      this.bossCore.rotation.y -= rawDt * 1.2;
+      this.bossHit = Math.max(0, this.bossHit - rawDt);
+      this.boss.scale.setScalar(1 + this.bossHit * 0.6);
+    }
+    for (const b of this.bolts) {
+      b.t += rawDt / b.dur;
+      b.mesh.position.lerpVectors(b.from, b.to, Math.min(1, b.t));
+      b.mesh.position.y += Math.sin(Math.min(1, b.t) * Math.PI) * 3;
+      if (Math.random() < 0.8) this.emit(b.mesh.position.x, b.mesh.position.y, b.mesh.position.z, 0, 0, 0, (b.mesh.material as THREE.MeshBasicMaterial).color, 0.35);
+      if (b.t >= 1) { this.dropBolt(b); b.onHit(); }
+    }
+    this.bolts = this.bolts.filter((b) => b.t < 1);
+
     // Particles
     for (let i = 0; i < this.P_MAX; i++) {
       if (this.pLife[i] <= 0) continue;
@@ -508,7 +658,9 @@ export class Runner {
       if (this.flash.t <= 0) this.flash.el.style.opacity = '0';
     }
 
-    if (running) this.cb?.onHud(st);
+    // Re-check the phase: the run may have ended (and the results screen replaced the HUD) during this frame.
+    const p = this.phase as Phase;
+    if (p === 'gap' || p === 'gates' || p === 'paused') this.cb?.onHud(st);
     this.renderer.render(this.scene, this.camera);
   }
 }
