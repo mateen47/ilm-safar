@@ -8,10 +8,10 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
-    namespace = "com.revolvinggames.ilmsafar"
+    namespace = "com.ilmsafar.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.revolvinggames.ilmsafar"
+        applicationId "com.ilmsafar.app"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode 1
         versionName "1.0"
