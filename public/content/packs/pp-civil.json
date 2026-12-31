@@ -8,16 +8,15 @@
   "questions": [
     {
       "id": "ppc-001",
-      "q": "The Objectives Resolution was passed by the Constituent Assembly of Pakistan in:",
+      "q": "The Objectives Resolution was made a substantive part of the 1973 Constitution as Article:",
       "options": [
-        "March 1949",
-        "August 1947",
-        "March 1956",
-        "April 1973"
+        "2A",
+        "6",
+        "25",
+        "227"
       ],
       "answer": 0,
-      "explain": "Moved by Liaquat Ali Khan and passed on 12 March 1949, it set out the principles for future constitutions. It became a substantive part of the constitution through Article 2A in 1985.",
-      "hook": "Objectives first (1949), then the first constitution (1956)."
+      "explain": "Article 2A was inserted in 1985. Before that the Resolution was only the preamble."
     },
     {
       "id": "ppc-002",
@@ -254,16 +253,16 @@
     },
     {
       "id": "ppc-021",
-      "q": "A 200 m long train running at 72 km/h passes a pole in:",
+      "q": "A 150 m long train crosses a 250 m bridge at 72 km/h. It takes:",
       "options": [
-        "10 seconds",
         "20 seconds",
-        "7.2 seconds",
-        "14 seconds"
+        "12.5 seconds",
+        "7.5 seconds",
+        "30 seconds"
       ],
       "answer": 0,
-      "explain": "72 km/h = 72 × 1000 ÷ 3600 = 20 m/s. To pass a pole the train covers its own length: 200 ÷ 20 = 10 s.",
-      "hook": "km/h to m/s: multiply by 5/18."
+      "explain": "72 km/h = 20 m/s. To cross the bridge it covers its own length plus the bridge: 400 m ÷ 20 = 20 s.",
+      "hook": "Train + bridge, then divide by speed."
     },
     {
       "id": "ppc-022",
@@ -374,6 +373,416 @@
       ],
       "answer": 0,
       "explain": "Article 6 makes abrogating or subverting the Constitution by force high treason. Article 25 is equality of citizens, and Article 62 covers qualifications of members of Parliament."
+    },
+    {
+      "id": "ppc-031",
+      "q": "The Lahore Resolution of 23 March 1940 was moved by:",
+      "options": [
+        "A. K. Fazlul Haq",
+        "Liaquat Ali Khan",
+        "Chaudhry Rahmat Ali",
+        "Allama Iqbal"
+      ],
+      "answer": 0,
+      "explain": "Fazlul Haq, then Chief Minister of Bengal, moved the resolution at Minto Park (now Iqbal Park), Lahore. Minar-e-Pakistan now stands there."
+    },
+    {
+      "id": "ppc-032",
+      "q": "The Khilafat Movement (1919–24) was led mainly by:",
+      "options": [
+        "Maulana Muhammad Ali Jauhar and Maulana Shaukat Ali",
+        "Sir Syed Ahmad Khan",
+        "Allama Iqbal",
+        "Nawab Salimullah Khan"
+      ],
+      "answer": 0,
+      "explain": "The Ali Brothers led the campaign to protect the Ottoman caliphate after the First World War. It ended when Turkey abolished the caliphate in 1924."
+    },
+    {
+      "id": "ppc-033",
+      "q": "The Government of India Act 1935 is best known for introducing:",
+      "options": [
+        "Provincial autonomy",
+        "Separate electorates for the first time",
+        "Dominion status",
+        "The partition of India"
+      ],
+      "answer": 0,
+      "explain": "It gave elected ministries control of the provinces, and the 1937 elections were held under it. Separate electorates dated from 1909."
+    },
+    {
+      "id": "ppc-034",
+      "q": "The Lucknow Pact of 1916 was an agreement between the Muslim League and the:",
+      "options": [
+        "Indian National Congress",
+        "British Government",
+        "Unionist Party",
+        "Khilafat Committee"
+      ],
+      "answer": 0,
+      "explain": "Congress accepted separate electorates for Muslims. Jinnah, a member of both parties then, was called the Ambassador of Hindu-Muslim Unity."
+    },
+    {
+      "id": "ppc-035",
+      "q": "The Muslim League observed a \"Day of Deliverance\" in December 1939 when:",
+      "options": [
+        "The Congress ministries resigned",
+        "Pakistan was created",
+        "The Lahore Resolution was passed",
+        "The Cripps Mission failed"
+      ],
+      "answer": 0,
+      "explain": "Jinnah called on Muslims to mark 22 December 1939 after the Congress provincial ministries (1937–39) resigned."
+    },
+    {
+      "id": "ppc-036",
+      "q": "The Muslim League observed Direct Action Day on:",
+      "options": [
+        "16 August 1946",
+        "23 March 1940",
+        "3 June 1947",
+        "14 August 1947"
+      ],
+      "answer": 0,
+      "explain": "The League called it after the Cabinet Mission Plan broke down. 3 June 1947 is the date of the partition plan."
+    },
+    {
+      "id": "ppc-037",
+      "q": "The Partition of Bengal (1905) was annulled in:",
+      "options": [
+        "1911",
+        "1909",
+        "1919",
+        "1906"
+      ],
+      "answer": 0,
+      "explain": "King George V announced the annulment at the Delhi Durbar of 1911, a blow to the Muslims of East Bengal."
+    },
+    {
+      "id": "ppc-038",
+      "q": "Separate electorates for Muslims were first granted by the:",
+      "options": [
+        "Indian Councils Act 1909 (Minto-Morley Reforms)",
+        "Government of India Act 1919",
+        "Government of India Act 1935",
+        "Indian Independence Act 1947"
+      ],
+      "answer": 0,
+      "explain": "The 1909 Act, known by the names of Viceroy Minto and Secretary of State Morley, accepted the Simla Deputation's demand."
+    },
+    {
+      "id": "ppc-039",
+      "q": "The Cabinet Mission came to India in:",
+      "options": [
+        "1946",
+        "1942",
+        "1945",
+        "1947"
+      ],
+      "answer": 0,
+      "explain": "It proposed a three-tier federation with groups of provinces. The Cripps Mission came in 1942.",
+      "hook": "Cripps 1942, Cabinet Mission 1946."
+    },
+    {
+      "id": "ppc-040",
+      "q": "Pakistan's first Prime Minister, Liaquat Ali Khan, was assassinated in 1951 in:",
+      "options": [
+        "Rawalpindi",
+        "Karachi",
+        "Lahore",
+        "Dhaka"
+      ],
+      "answer": 0,
+      "explain": "He was shot on 16 October 1951 while addressing a rally at Company Bagh, Rawalpindi, now called Liaquat Bagh."
+    },
+    {
+      "id": "ppc-041",
+      "q": "The minimum age to be elected President of Pakistan is:",
+      "options": [
+        "45 years",
+        "35 years",
+        "40 years",
+        "25 years"
+      ],
+      "answer": 0,
+      "explain": "Article 41(2) requires a Muslim of at least 45 years who is qualified to be a member of the National Assembly."
+    },
+    {
+      "id": "ppc-042",
+      "q": "The minimum age to be elected to the National Assembly is:",
+      "options": [
+        "25 years",
+        "18 years",
+        "21 years",
+        "30 years"
+      ],
+      "answer": 0,
+      "explain": "Article 62 sets 25 years for the National Assembly and 30 years for the Senate. Voters must be 18.",
+      "hook": "Vote at 18, Assembly at 25, Senate at 30, President at 45."
+    },
+    {
+      "id": "ppc-043",
+      "q": "Members of the Senate of Pakistan are elected for:",
+      "options": [
+        "6 years",
+        "5 years",
+        "4 years",
+        "3 years"
+      ],
+      "answer": 0,
+      "explain": "Senators serve six years, and half of them retire every three years, so the Senate is never dissolved."
+    },
+    {
+      "id": "ppc-044",
+      "q": "Article 25-A, added by the 18th Amendment, guarantees free and compulsory education for children aged:",
+      "options": [
+        "5 to 16",
+        "6 to 14",
+        "4 to 18",
+        "5 to 12"
+      ],
+      "answer": 0,
+      "explain": "The state must provide free and compulsory education to all children from 5 to 16 years, in the manner set by law."
+    },
+    {
+      "id": "ppc-045",
+      "q": "Which Article of the 1973 Constitution declares Urdu the national language?",
+      "options": [
+        "Article 251",
+        "Article 2",
+        "Article 31",
+        "Article 140"
+      ],
+      "answer": 0,
+      "explain": "Article 251 makes Urdu the national language and lets English be used for official purposes until arrangements are made to replace it."
+    },
+    {
+      "id": "ppc-046",
+      "q": "The Durand Line, drawn in 1893, forms the border between Pakistan and:",
+      "options": [
+        "Afghanistan",
+        "Iran",
+        "India",
+        "China"
+      ],
+      "answer": 0,
+      "explain": "It was agreed between Sir Mortimer Durand and Amir Abdur Rahman Khan of Afghanistan."
+    },
+    {
+      "id": "ppc-047",
+      "q": "The narrow Wakhan Corridor of Afghanistan separates Pakistan from:",
+      "options": [
+        "Tajikistan",
+        "China",
+        "Uzbekistan",
+        "Kyrgyzstan"
+      ],
+      "answer": 0,
+      "explain": "The strip, in places about 13 km wide, lies between Pakistan's Chitral and Gilgit regions and Tajikistan."
+    },
+    {
+      "id": "ppc-048",
+      "q": "The Hijri calendar was introduced during the caliphate of:",
+      "options": [
+        "Hazrat Umar (RA)",
+        "Hazrat Abu Bakr (RA)",
+        "Hazrat Usman (RA)",
+        "Hazrat Ali (RA)"
+      ],
+      "answer": 0,
+      "explain": "Umar (RA) adopted it around 638 CE, counting from the year of the Hijrah."
+    },
+    {
+      "id": "ppc-049",
+      "q": "The Battle of Yarmouk (636 CE) was fought between the Muslims and the:",
+      "options": [
+        "Byzantine Empire",
+        "Sassanid Persians",
+        "Quraysh of Makkah",
+        "Mongols"
+      ],
+      "answer": 0,
+      "explain": "Under Khalid bin Walid (RA), the Muslims defeated the Byzantines and opened Syria. Qadisiyyah, against the Persians, came the same period."
+    },
+    {
+      "id": "ppc-050",
+      "q": "The Prophet's (PBUH) Last Sermon was delivered during the Farewell Hajj at:",
+      "options": [
+        "Mount Arafat",
+        "Mina",
+        "Masjid al-Nabawi",
+        "Quba"
+      ],
+      "answer": 0,
+      "explain": "It was delivered at Arafat in 10 AH (632 CE) and set out equality, the sanctity of life and property, and the rights of women."
+    },
+    {
+      "id": "ppc-051",
+      "q": "Acid rain is caused mainly by oxides of:",
+      "options": [
+        "Sulphur and nitrogen",
+        "Carbon and hydrogen",
+        "Oxygen only",
+        "Helium and argon"
+      ],
+      "answer": 0,
+      "explain": "SO₂ and NOₓ from burning fuel form sulphuric and nitric acids in rain, damaging forests, lakes and buildings."
+    },
+    {
+      "id": "ppc-052",
+      "q": "The normal pH of human blood is about:",
+      "options": [
+        "7.4",
+        "6.4",
+        "8.4",
+        "5.5"
+      ],
+      "answer": 0,
+      "explain": "Blood is slightly alkaline, kept between about 7.35 and 7.45 by buffers."
+    },
+    {
+      "id": "ppc-053",
+      "q": "Simple interest on Rs 5,000 at 8% a year for 3 years is:",
+      "options": [
+        "Rs 1,200",
+        "Rs 1,000",
+        "Rs 1,500",
+        "Rs 400"
+      ],
+      "answer": 0,
+      "explain": "SI = P × R × T ÷ 100 = 5,000 × 8 × 3 ÷ 100 = Rs 1,200."
+    },
+    {
+      "id": "ppc-054",
+      "q": "A is twice as old as B. In 10 years, their ages will add up to 50. A's age now is:",
+      "options": [
+        "20",
+        "10",
+        "30",
+        "25"
+      ],
+      "answer": 0,
+      "explain": "Let B = x and A = 2x. Then (2x + 10) + (x + 10) = 50, so 3x = 30, x = 10 and A = 20."
+    },
+    {
+      "id": "ppc-055",
+      "q": "If 3x − 7 = 11, then x equals:",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "4/3"
+      ],
+      "answer": 0,
+      "explain": "3x = 18, so x = 6."
+    },
+    {
+      "id": "ppc-056",
+      "q": "Choose the correctly spelled word:",
+      "options": [
+        "Embarrass",
+        "Embarass",
+        "Embaress",
+        "Emberrass"
+      ],
+      "answer": 0,
+      "explain": "Embarrass has a double r and a double s."
+    },
+    {
+      "id": "ppc-057",
+      "q": "Choose the word closest in meaning to CANDID:",
+      "options": [
+        "Frank",
+        "Secretive",
+        "Sweet",
+        "Cautious"
+      ],
+      "answer": 0,
+      "explain": "Candid means open and honest in what one says."
+    },
+    {
+      "id": "ppc-058",
+      "q": "Choose the word opposite in meaning to OBSOLETE:",
+      "options": [
+        "Current",
+        "Outdated",
+        "Archaic",
+        "Old-fashioned"
+      ],
+      "answer": 0,
+      "explain": "Obsolete means no longer in use, so its opposite is current or in use. The other options are its synonyms."
+    },
+    {
+      "id": "ppc-059",
+      "q": "\"A bolt from the blue\" means:",
+      "options": [
+        "A complete surprise",
+        "A stroke of lightning",
+        "A sad event",
+        "A clever idea"
+      ],
+      "answer": 0,
+      "explain": "Like lightning from a clear sky, it is something sudden and unexpected."
+    },
+    {
+      "id": "ppc-060",
+      "q": "Fill in the blank: \"She is fond ___ music.\"",
+      "options": [
+        "of",
+        "for",
+        "with",
+        "about"
+      ],
+      "answer": 0,
+      "explain": "Fond takes the preposition \"of\"."
+    },
+    {
+      "id": "ppc-061",
+      "q": "The World Trade Organization (WTO) is headquartered in:",
+      "options": [
+        "Geneva",
+        "New York",
+        "Washington, D.C.",
+        "Brussels"
+      ],
+      "answer": 0,
+      "explain": "The WTO, set up in 1995 to replace GATT, is based in Geneva. The IMF and World Bank are in Washington."
+    },
+    {
+      "id": "ppc-062",
+      "q": "The UN Charter was signed in June 1945 at:",
+      "options": [
+        "San Francisco",
+        "New York",
+        "London",
+        "Yalta"
+      ],
+      "answer": 0,
+      "explain": "Delegates of 50 nations signed it in San Francisco on 26 June 1945. It came into force on 24 October 1945, now UN Day."
+    },
+    {
+      "id": "ppc-063",
+      "q": "The Radcliffe Award of 1947 decided the:",
+      "options": [
+        "Boundary between India and Pakistan in Punjab and Bengal",
+        "Accession of Kashmir",
+        "Sharing of river waters",
+        "Division of the armed forces"
+      ],
+      "answer": 0,
+      "explain": "Sir Cyril Radcliffe drew the line. It was announced on 17 August 1947, after independence, and gave Gurdaspur's key tehsils to India."
+    },
+    {
+      "id": "ppc-064",
+      "q": "The SAARC Charter was signed in 1985 in:",
+      "options": [
+        "Dhaka",
+        "Kathmandu",
+        "Islamabad",
+        "Colombo"
+      ],
+      "answer": 0,
+      "explain": "Seven South Asian leaders signed it in Dhaka in December 1985. The SAARC Secretariat is in Kathmandu."
     }
   ]
 }

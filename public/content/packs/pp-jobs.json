@@ -141,15 +141,15 @@
     },
     {
       "id": "ppj-012",
-      "q": "Which of these is an operating system?",
+      "q": "The Android operating system is developed by:",
       "options": [
-        "Linux",
-        "Microsoft Word",
-        "Python",
-        "Google"
+        "Google",
+        "Apple",
+        "Microsoft",
+        "Samsung"
       ],
       "answer": 0,
-      "explain": "Linux is an operating system, like Windows, macOS and Android. Word is an application, Python a programming language and Google a company."
+      "explain": "Google leads Android's development. Apple makes iOS and Microsoft makes Windows."
     },
     {
       "id": "ppj-013",
@@ -165,15 +165,15 @@
     },
     {
       "id": "ppj-014",
-      "q": "Which of these is an input device?",
+      "q": "USB stands for:",
       "options": [
-        "Scanner",
-        "Printer",
-        "Monitor",
-        "Speaker"
+        "Universal Serial Bus",
+        "United System Board",
+        "Universal Storage Box",
+        "Unified Serial Backup"
       ],
       "answer": 0,
-      "explain": "A scanner sends data into the computer. Printers, monitors and speakers are output devices."
+      "explain": "USB is the standard port and cable for connecting devices and charging."
     },
     {
       "id": "ppj-015",
@@ -261,15 +261,15 @@
     },
     {
       "id": "ppj-022",
-      "q": "The smallest country in the world by area is:",
+      "q": "The longest mountain range on land is the:",
       "options": [
-        "Vatican City",
-        "Monaco",
-        "Maldives",
-        "San Marino"
+        "Andes",
+        "Himalayas",
+        "Rocky Mountains",
+        "Alps"
       ],
       "answer": 0,
-      "explain": "Vatican City, inside Rome, covers about 0.44 km². Monaco is second."
+      "explain": "The Andes run about 7,000 km along the west of South America. The Himalayas are the highest, not the longest."
     },
     {
       "id": "ppj-023",
@@ -322,15 +322,15 @@
     },
     {
       "id": "ppj-027",
-      "q": "Find the odd one out: 3, 5, 7, 9, 11",
+      "q": "Find the odd one out: Lahore, Karachi, Quetta, Kabul",
       "options": [
-        "9",
-        "3",
-        "7",
-        "11"
+        "Kabul",
+        "Lahore",
+        "Karachi",
+        "Quetta"
       ],
       "answer": 0,
-      "explain": "All the others are prime numbers. 9 = 3 × 3 is not."
+      "explain": "Kabul is in Afghanistan. The others are provincial capitals of Pakistan."
     },
     {
       "id": "ppj-028",
@@ -367,6 +367,369 @@
       ],
       "answer": 0,
       "explain": "It stands in Karachi, the city where Jinnah was born and died. Ziarat Residency is where he spent his last days of illness."
+    },
+    {
+      "id": "ppj-031",
+      "q": "Pakistan's nuclear tests of 28 May 1998 were carried out in the hills of district:",
+      "options": [
+        "Chagai",
+        "Tharparkar",
+        "Gwadar",
+        "Khuzdar"
+      ],
+      "answer": 0,
+      "explain": "The tests were conducted in the Ras Koh Hills in Chagai district, Balochistan."
+    },
+    {
+      "id": "ppj-032",
+      "q": "Youm-e-Takbeer is observed every year on:",
+      "options": [
+        "28 May",
+        "23 March",
+        "6 September",
+        "14 August"
+      ],
+      "answer": 0,
+      "explain": "It marks Pakistan's nuclear tests of 28 May 1998."
+    },
+    {
+      "id": "ppj-033",
+      "q": "Defence Day of Pakistan is observed on:",
+      "options": [
+        "6 September",
+        "28 May",
+        "7 September",
+        "25 December"
+      ],
+      "answer": 0,
+      "explain": "It honours the defence of the country in the 1965 war. 7 September is Air Force Day."
+    },
+    {
+      "id": "ppj-034",
+      "q": "Tarbela Dam is built on the river:",
+      "options": [
+        "Indus",
+        "Jhelum",
+        "Kabul",
+        "Chenab"
+      ],
+      "answer": 0,
+      "explain": "Tarbela, in Khyber Pakhtunkhwa, is on the Indus and is one of the largest earth-filled dams in the world.",
+      "hook": "Tarbela on the Indus, Mangla on the Jhelum."
+    },
+    {
+      "id": "ppj-035",
+      "q": "Mangla Dam is built on the river:",
+      "options": [
+        "Jhelum",
+        "Indus",
+        "Chenab",
+        "Ravi"
+      ],
+      "answer": 0,
+      "explain": "Mangla, in Mirpur, Azad Kashmir, was completed in 1967 under the Indus Waters Treaty works."
+    },
+    {
+      "id": "ppj-036",
+      "q": "The Khewra Salt Mine lies in the:",
+      "options": [
+        "Salt Range",
+        "Karakoram Range",
+        "Kirthar Range",
+        "Sulaiman Range"
+      ],
+      "answer": 0,
+      "explain": "Khewra in Jhelum district is the largest salt mine in Pakistan and famous for pink Himalayan salt."
+    },
+    {
+      "id": "ppj-037",
+      "q": "Pakistan's largest coal reserves are at:",
+      "options": [
+        "Thar",
+        "Lakhra",
+        "Makarwal",
+        "Duki"
+      ],
+      "answer": 0,
+      "explain": "The Thar coalfield in Sindh holds one of the largest lignite reserves in the world."
+    },
+    {
+      "id": "ppj-038",
+      "q": "Sui in Balochistan is famous for:",
+      "options": [
+        "Natural gas",
+        "Copper",
+        "Coal",
+        "Gold"
+      ],
+      "answer": 0,
+      "explain": "Gas was found at Sui in 1952, and \"Sui gas\" became the common name for piped gas in Pakistan."
+    },
+    {
+      "id": "ppj-039",
+      "q": "Takht-i-Bahi, a UNESCO World Heritage Site near Mardan, is the remains of a:",
+      "options": [
+        "Buddhist monastery",
+        "Mughal fort",
+        "Hindu temple",
+        "Sikh gurdwara"
+      ],
+      "answer": 0,
+      "explain": "It is a Buddhist monastic complex from about the 1st century CE, of the Gandhara period."
+    },
+    {
+      "id": "ppj-040",
+      "q": "Mohenjo-daro, a city of the Indus Valley Civilisation, is in district:",
+      "options": [
+        "Larkana",
+        "Sahiwal",
+        "Thatta",
+        "Sukkur"
+      ],
+      "answer": 0,
+      "explain": "Mohenjo-daro is in Larkana district, Sindh. Harappa is in Sahiwal district, Punjab.",
+      "hook": "Mohenjo-daro in Sindh, Harappa in Punjab."
+    },
+    {
+      "id": "ppj-041",
+      "q": "Rohtas Fort near Jhelum was built by:",
+      "options": [
+        "Sher Shah Suri",
+        "Akbar",
+        "Babur",
+        "Ranjit Singh"
+      ],
+      "answer": 0,
+      "explain": "Sher Shah Suri built it in the 1540s to check the Gakhars and block Humayun's return. It is a UNESCO site."
+    },
+    {
+      "id": "ppj-042",
+      "q": "Minar-e-Pakistan was designed by:",
+      "options": [
+        "Nasreddin Murat-Khan",
+        "Mehdi Ali Mirza",
+        "Vedat Dalokay",
+        "Abdul Rahman Chughtai"
+      ],
+      "answer": 0,
+      "explain": "Nasreddin Murat-Khan designed the tower, completed in 1968. Vedat Dalokay designed the Faisal Mosque."
+    },
+    {
+      "id": "ppj-043",
+      "q": "The Recycle Bin in Windows holds:",
+      "options": [
+        "Deleted files that can still be restored",
+        "Files waiting to be printed",
+        "Downloaded programs",
+        "Backup copies of all files"
+      ],
+      "answer": 0,
+      "explain": "Deleted files stay in the Recycle Bin until it is emptied. Shift + Delete skips it."
+    },
+    {
+      "id": "ppj-044",
+      "q": "RAM is best described as:",
+      "options": [
+        "Temporary memory that is cleared when the power goes off",
+        "Permanent storage for files",
+        "A type of printer",
+        "Memory that can only be read"
+      ],
+      "answer": 0,
+      "explain": "Random Access Memory holds what the computer is working on and is volatile. ROM keeps its contents without power."
+    },
+    {
+      "id": "ppj-045",
+      "q": "The file extension commonly used for Microsoft Excel workbooks is:",
+      "options": [
+        ".xlsx",
+        ".docx",
+        ".pptx",
+        ".pdf"
+      ],
+      "answer": 0,
+      "explain": ".xlsx is Excel, .docx Word and .pptx PowerPoint."
+    },
+    {
+      "id": "ppj-046",
+      "q": "In email, \"CC\" stands for:",
+      "options": [
+        "Carbon copy",
+        "Computer copy",
+        "Central contact",
+        "Copy confirm"
+      ],
+      "answer": 0,
+      "explain": "CC sends a copy to others, visible to all recipients. BCC (blind carbon copy) hides those recipients."
+    },
+    {
+      "id": "ppj-047",
+      "q": "The shortcut Ctrl + P is used to:",
+      "options": [
+        "Print",
+        "Paste",
+        "Save",
+        "Open a new page"
+      ],
+      "answer": 0,
+      "explain": "Ctrl+P opens the print dialog. Ctrl+V pastes."
+    },
+    {
+      "id": "ppj-048",
+      "q": "The Holy Prophet (PBUH) was born in Makkah in the Year of the Elephant, about:",
+      "options": [
+        "570 CE",
+        "610 CE",
+        "622 CE",
+        "632 CE"
+      ],
+      "answer": 0,
+      "explain": "He was born around 570 CE. 610 CE is the first revelation, 622 the Hijrah and 632 his passing."
+    },
+    {
+      "id": "ppj-049",
+      "q": "The Kaaba was rebuilt by Prophet Ibrahim (AS) together with:",
+      "options": [
+        "Prophet Ismail (AS)",
+        "Prophet Ishaq (AS)",
+        "Prophet Musa (AS)",
+        "Prophet Nuh (AS)"
+      ],
+      "answer": 0,
+      "explain": "The Quran (Al-Baqarah 2:127) describes Ibrahim and Ismail (AS) raising its foundations."
+    },
+    {
+      "id": "ppj-050",
+      "q": "Laylat al-Qadr falls in the month of:",
+      "options": [
+        "Ramadan",
+        "Shaban",
+        "Muharram",
+        "Rajab"
+      ],
+      "answer": 0,
+      "explain": "The Night of Power is sought in the last ten nights of Ramadan. The Quran calls it better than a thousand months."
+    },
+    {
+      "id": "ppj-051",
+      "q": "The largest freshwater lake in Pakistan is:",
+      "options": [
+        "Manchar Lake",
+        "Saiful Muluk",
+        "Keenjhar Lake",
+        "Satpara Lake"
+      ],
+      "answer": 0,
+      "explain": "Manchar Lake in Jamshoro district, Sindh, is fed by the Indus and hill torrents. Keenjhar supplies water to Karachi."
+    },
+    {
+      "id": "ppj-052",
+      "q": "Pakistan's first satellite, launched in 1990, was named:",
+      "options": [
+        "Badr-1",
+        "Paksat-1R",
+        "PRSS-1",
+        "Shaheen-1"
+      ],
+      "answer": 0,
+      "explain": "Badr-1 was built by SUPARCO and launched from China in July 1990. Paksat-1R (2011) is a communications satellite and PRSS-1 (2018) a remote-sensing one."
+    },
+    {
+      "id": "ppj-053",
+      "q": "The capital of Malaysia is:",
+      "options": [
+        "Kuala Lumpur",
+        "Jakarta",
+        "Singapore",
+        "Manila"
+      ],
+      "answer": 0,
+      "explain": "Kuala Lumpur is the capital. Jakarta is Indonesia's capital and Manila the Philippines'."
+    },
+    {
+      "id": "ppj-054",
+      "q": "The Strait of Hormuz connects the Persian Gulf with the:",
+      "options": [
+        "Gulf of Oman",
+        "Red Sea",
+        "Caspian Sea",
+        "Gulf of Aden"
+      ],
+      "answer": 0,
+      "explain": "It lies between Iran and Oman. A large share of the world's seaborne oil passes through it."
+    },
+    {
+      "id": "ppj-055",
+      "q": "The square root of 1,764 is:",
+      "options": [
+        "42",
+        "44",
+        "38",
+        "48"
+      ],
+      "answer": 0,
+      "explain": "42 × 42 = 1,764."
+    },
+    {
+      "id": "ppj-056",
+      "q": "A car covers 150 km in 2.5 hours. Its average speed is:",
+      "options": [
+        "60 km/h",
+        "50 km/h",
+        "75 km/h",
+        "65 km/h"
+      ],
+      "answer": 0,
+      "explain": "Speed = distance ÷ time = 150 ÷ 2.5 = 60 km/h."
+    },
+    {
+      "id": "ppj-057",
+      "q": "A price rises from Rs 200 to Rs 250. The percentage increase is:",
+      "options": [
+        "25%",
+        "20%",
+        "50%",
+        "30%"
+      ],
+      "answer": 0,
+      "explain": "The rise is Rs 50, and 50 ÷ 200 × 100 = 25%. (20% would be measured from Rs 250.)",
+      "hook": "Percent change is always on the old value."
+    },
+    {
+      "id": "ppj-058",
+      "q": "\"Mirat-ul-Uroos\", often called the first Urdu novel, was written by:",
+      "options": [
+        "Deputy Nazir Ahmad",
+        "Ratan Nath Sarshar",
+        "Mirza Hadi Ruswa",
+        "Premchand"
+      ],
+      "answer": 0,
+      "explain": "Published in 1869, it tells of the sisters Akbari and Asghari and the value of educating women."
+    },
+    {
+      "id": "ppj-059",
+      "q": "\"Ab-e-Hayat\", a classic history of Urdu poetry, was written by:",
+      "options": [
+        "Muhammad Husain Azad",
+        "Altaf Hussain Hali",
+        "Shibli Nomani",
+        "Sir Syed Ahmad Khan"
+      ],
+      "answer": 0,
+      "explain": "Azad published it in 1880. Hali's \"Muqaddama-e-Sher-o-Shairi\" is the other landmark of early Urdu criticism."
+    },
+    {
+      "id": "ppj-060",
+      "q": "Pakistan won the ICC Cricket World Cup in:",
+      "options": [
+        "1992",
+        "1987",
+        "1996",
+        "1999"
+      ],
+      "answer": 0,
+      "explain": "Led by Imran Khan, Pakistan beat England in the final in Melbourne in March 1992."
     }
   ]
 }

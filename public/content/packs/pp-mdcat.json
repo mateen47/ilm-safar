@@ -32,29 +32,27 @@
     },
     {
       "id": "ppm-003",
-      "q": "The universal donor blood group is:",
+      "q": "A person with blood group AB has in their plasma:",
       "options": [
-        "O negative",
-        "AB positive",
-        "A negative",
-        "B positive"
+        "Neither anti-A nor anti-B antibodies",
+        "Anti-A antibodies only",
+        "Anti-B antibodies only",
+        "Both anti-A and anti-B antibodies"
       ],
       "answer": 0,
-      "explain": "O negative red cells carry no A, B or Rh(D) antigens, so they can be given in emergencies to anyone. AB positive is the universal recipient.",
-      "hook": "O-neg gives to all; AB-pos takes from all."
+      "explain": "AB red cells carry both antigens, so the plasma carries neither antibody. Group O has both."
     },
     {
       "id": "ppm-004",
-      "q": "Bile is produced by the:",
+      "q": "Fats are digested in the small intestine by the enzyme:",
       "options": [
-        "Liver",
-        "Gall bladder",
-        "Pancreas",
-        "Stomach"
+        "Lipase",
+        "Amylase",
+        "Pepsin",
+        "Maltase"
       ],
       "answer": 0,
-      "explain": "The liver makes bile and the gall bladder stores and concentrates it. Bile salts emulsify fats in the duodenum.",
-      "hook": "Liver makes, gall bladder stores."
+      "explain": "Pancreatic lipase breaks fats into fatty acids and glycerol, helped by bile salts that emulsify them."
     },
     {
       "id": "ppm-005",
@@ -120,27 +118,27 @@
     },
     {
       "id": "ppm-010",
-      "q": "Crossing over between homologous chromosomes occurs during:",
+      "q": "Mitosis produces:",
       "options": [
-        "Prophase I of meiosis",
-        "Metaphase of mitosis",
-        "Anaphase II of meiosis",
-        "Telophase I of meiosis"
+        "Two genetically identical daughter cells",
+        "Four haploid daughter cells",
+        "Two haploid daughter cells",
+        "Four genetically different cells"
       ],
       "answer": 0,
-      "explain": "In prophase I (pachytene), non-sister chromatids exchange segments at chiasmata, creating genetic variation."
+      "explain": "Mitosis copies the cell for growth and repair, keeping the chromosome number. Meiosis gives four haploid, varied cells."
     },
     {
       "id": "ppm-011",
-      "q": "The pH of pure water at 25 °C is:",
+      "q": "In a solution of pH 4, the hydrogen ion concentration is:",
       "options": [
-        "7",
-        "0",
-        "1",
-        "14"
+        "10⁻⁴ mol/dm³",
+        "4 mol/dm³",
+        "10⁴ mol/dm³",
+        "0.4 mol/dm³"
       ],
       "answer": 0,
-      "explain": "Pure water has [H⁺] = 10⁻⁷ mol/dm³ at 25 °C, so pH = 7 (neutral)."
+      "explain": "pH = −log[H⁺], so [H⁺] = 10⁻ᵖᴴ = 10⁻⁴ mol/dm³."
     },
     {
       "id": "ppm-012",
@@ -168,16 +166,15 @@
     },
     {
       "id": "ppm-014",
-      "q": "The hybridisation of each carbon in ethyne (C₂H₂) is:",
+      "q": "A molecule of ethene (C₂H₄) has:",
       "options": [
-        "sp",
-        "sp²",
-        "sp³",
-        "sp³d"
+        "5 sigma bonds and 1 pi bond",
+        "4 sigma bonds and 2 pi bonds",
+        "6 sigma bonds and no pi bond",
+        "5 sigma bonds and 2 pi bonds"
       ],
       "answer": 0,
-      "explain": "Each carbon forms one sigma bond to H and a triple bond (one sigma, two pi) to the other carbon. The molecule is linear (180°).",
-      "hook": "Single bonds sp³, double sp², triple sp."
+      "explain": "There are four C–H sigma bonds, and the C=C double bond is one sigma plus one pi."
     },
     {
       "id": "ppm-015",
@@ -265,15 +262,15 @@
     },
     {
       "id": "ppm-022",
-      "q": "The speed of light in a vacuum is about:",
+      "q": "When light passes from air into glass, its speed:",
       "options": [
-        "3 × 10⁸ m/s",
-        "3 × 10⁶ m/s",
-        "3 × 10⁵ m/s",
-        "340 m/s"
+        "Decreases",
+        "Increases",
+        "Stays the same",
+        "Becomes zero"
       ],
       "answer": 0,
-      "explain": "Light travels at about 3.0 × 10⁸ m/s (299,792 km/s). 340 m/s is roughly the speed of sound in air."
+      "explain": "Glass has a higher refractive index (n = c/v ≈ 1.5), so light slows to about 2 × 10⁸ m/s and bends towards the normal."
     },
     {
       "id": "ppm-023",
@@ -339,15 +336,15 @@
     },
     {
       "id": "ppm-028",
-      "q": "Find the next number: 3, 9, 27, 81, ?",
+      "q": "Find the missing number: 1, 4, 9, 16, ?, 36",
       "options": [
-        "243",
-        "162",
-        "108",
-        "324"
+        "25",
+        "20",
+        "24",
+        "30"
       ],
       "answer": 0,
-      "explain": "Each term is three times the one before: 81 × 3 = 243."
+      "explain": "These are the squares 1², 2², 3², 4², so the missing one is 5² = 25."
     },
     {
       "id": "ppm-029",
@@ -373,6 +370,378 @@
       ],
       "answer": 0,
       "explain": "g ≈ 9.8 m/s² at the surface. On the Moon it is about 1.6 m/s²."
+    },
+    {
+      "id": "ppm-031",
+      "q": "Antibodies are produced by:",
+      "options": [
+        "B lymphocytes (plasma cells)",
+        "T lymphocytes",
+        "Neutrophils",
+        "Red blood cells"
+      ],
+      "answer": 0,
+      "explain": "Activated B cells become plasma cells that secrete antibodies. T cells give cell-mediated immunity."
+    },
+    {
+      "id": "ppm-032",
+      "q": "The longest bone in the human body is the:",
+      "options": [
+        "Femur",
+        "Tibia",
+        "Humerus",
+        "Fibula"
+      ],
+      "answer": 0,
+      "explain": "The femur (thigh bone) is the longest and strongest bone."
+    },
+    {
+      "id": "ppm-033",
+      "q": "Balance and coordination of movement are controlled by the:",
+      "options": [
+        "Cerebellum",
+        "Medulla oblongata",
+        "Cerebrum",
+        "Hypothalamus"
+      ],
+      "answer": 0,
+      "explain": "The cerebellum fine-tunes posture and movement. The medulla controls breathing and heart rate."
+    },
+    {
+      "id": "ppm-034",
+      "q": "The rate of breathing is controlled mainly by the:",
+      "options": [
+        "Medulla oblongata",
+        "Cerebellum",
+        "Thalamus",
+        "Pituitary gland"
+      ],
+      "answer": 0,
+      "explain": "Respiratory centres in the medulla respond mainly to carbon dioxide levels in the blood."
+    },
+    {
+      "id": "ppm-035",
+      "q": "Proteins are modified and packaged for secretion by the:",
+      "options": [
+        "Golgi apparatus",
+        "Lysosomes",
+        "Nucleolus",
+        "Centrioles"
+      ],
+      "answer": 0,
+      "explain": "Proteins made on rough ER go to the Golgi apparatus, which modifies, sorts and packs them into vesicles."
+    },
+    {
+      "id": "ppm-036",
+      "q": "Glycolysis takes place in the:",
+      "options": [
+        "Cytoplasm",
+        "Mitochondrial matrix",
+        "Inner mitochondrial membrane",
+        "Nucleus"
+      ],
+      "answer": 0,
+      "explain": "Glycolysis splits glucose into two pyruvate molecules in the cytoplasm. The Krebs cycle runs in the mitochondrial matrix."
+    },
+    {
+      "id": "ppm-037",
+      "q": "A person with the genotype Aa is:",
+      "options": [
+        "Heterozygous",
+        "Homozygous dominant",
+        "Homozygous recessive",
+        "Haploid"
+      ],
+      "answer": 0,
+      "explain": "Two different alleles make a heterozygote. AA is homozygous dominant and aa homozygous recessive."
+    },
+    {
+      "id": "ppm-038",
+      "q": "Most enzymes are:",
+      "options": [
+        "Proteins",
+        "Lipids",
+        "Carbohydrates",
+        "Nucleic acids"
+      ],
+      "answer": 0,
+      "explain": "Enzymes are mostly globular proteins. A few RNA molecules (ribozymes) also act as catalysts."
+    },
+    {
+      "id": "ppm-039",
+      "q": "The contractile unit of a myofibril is the:",
+      "options": [
+        "Sarcomere",
+        "Sarcolemma",
+        "Myosin head",
+        "Tendon"
+      ],
+      "answer": 0,
+      "explain": "A sarcomere runs from one Z line to the next. It shortens as actin filaments slide past myosin."
+    },
+    {
+      "id": "ppm-040",
+      "q": "Oxygenated blood is carried from the lungs to the heart by the:",
+      "options": [
+        "Pulmonary veins",
+        "Pulmonary artery",
+        "Aorta",
+        "Vena cava"
+      ],
+      "answer": 0,
+      "explain": "The pulmonary veins are the only veins carrying oxygenated blood, into the left atrium."
+    },
+    {
+      "id": "ppm-041",
+      "q": "The hormone that reduces urine output by making the kidney reabsorb more water is:",
+      "options": [
+        "ADH (antidiuretic hormone)",
+        "Insulin",
+        "Thyroxine",
+        "Glucagon"
+      ],
+      "answer": 0,
+      "explain": "ADH, released from the posterior pituitary, makes the collecting ducts more permeable to water."
+    },
+    {
+      "id": "ppm-042",
+      "q": "Malaria is caused by:",
+      "options": [
+        "Plasmodium, a protozoan",
+        "A virus",
+        "A bacterium",
+        "A fungus"
+      ],
+      "answer": 0,
+      "explain": "Plasmodium is spread by the bite of the female Anopheles mosquito."
+    },
+    {
+      "id": "ppm-043",
+      "q": "Immunity gained from a vaccine is:",
+      "options": [
+        "Artificially acquired active immunity",
+        "Naturally acquired passive immunity",
+        "Artificially acquired passive immunity",
+        "Innate immunity"
+      ],
+      "answer": 0,
+      "explain": "The vaccine makes the body produce its own antibodies and memory cells (active). Injected ready-made antibodies give passive immunity."
+    },
+    {
+      "id": "ppm-044",
+      "q": "Which of these is a prokaryote?",
+      "options": [
+        "Escherichia coli",
+        "Amoeba",
+        "Yeast",
+        "Paramecium"
+      ],
+      "answer": 0,
+      "explain": "E. coli is a bacterium, with no nucleus. The others are eukaryotes."
+    },
+    {
+      "id": "ppm-045",
+      "q": "The H–C–H bond angle in methane is about:",
+      "options": [
+        "109.5°",
+        "120°",
+        "180°",
+        "104.5°"
+      ],
+      "answer": 0,
+      "explain": "Four bond pairs around carbon spread out tetrahedrally at 109.5°. Water is 104.5° because of its lone pairs."
+    },
+    {
+      "id": "ppm-046",
+      "q": "Which of these molecules is trigonal planar?",
+      "options": [
+        "BF₃",
+        "NH₃",
+        "H₂O",
+        "CH₄"
+      ],
+      "answer": 0,
+      "explain": "Boron has three bond pairs and no lone pair, so BF₃ is flat with 120° angles. NH₃ is pyramidal because of its lone pair."
+    },
+    {
+      "id": "ppm-047",
+      "q": "When zinc reacts with dilute hydrochloric acid, the gas given off is:",
+      "options": [
+        "Hydrogen",
+        "Chlorine",
+        "Oxygen",
+        "Carbon dioxide"
+      ],
+      "answer": 0,
+      "explain": "Zn + 2HCl → ZnCl₂ + H₂. Reactive metals displace hydrogen from dilute acids."
+    },
+    {
+      "id": "ppm-048",
+      "q": "The number of electrons in a sodium ion (Na⁺) is:",
+      "options": [
+        "10",
+        "11",
+        "12",
+        "1"
+      ],
+      "answer": 0,
+      "explain": "Sodium has 11 electrons. It loses one to form Na⁺, which has 10, the neon configuration."
+    },
+    {
+      "id": "ppm-049",
+      "q": "The formula of ethanol is:",
+      "options": [
+        "C₂H₅OH",
+        "CH₃OH",
+        "CH₃COOH",
+        "C₂H₆"
+      ],
+      "answer": 0,
+      "explain": "Ethanol is a two-carbon alcohol. CH₃OH is methanol, CH₃COOH ethanoic acid and C₂H₆ ethane."
+    },
+    {
+      "id": "ppm-050",
+      "q": "For N₂ + 3H₂ ⇌ 2NH₃, raising the pressure shifts the equilibrium:",
+      "options": [
+        "Towards more ammonia",
+        "Towards more nitrogen and hydrogen",
+        "Nowhere; pressure has no effect",
+        "Towards more nitrogen only"
+      ],
+      "answer": 0,
+      "explain": "By Le Chatelier's principle, it moves to the side with fewer gas molecules: 4 on the left, 2 on the right."
+    },
+    {
+      "id": "ppm-051",
+      "q": "The element with the electronic configuration 2, 8, 1 is:",
+      "options": [
+        "Sodium",
+        "Magnesium",
+        "Potassium",
+        "Lithium"
+      ],
+      "answer": 0,
+      "explain": "2 + 8 + 1 = 11 electrons: sodium, in Group 1, Period 3."
+    },
+    {
+      "id": "ppm-052",
+      "q": "Which of these compounds is an aldehyde?",
+      "options": [
+        "CH₃CHO",
+        "CH₃COCH₃",
+        "CH₃COOH",
+        "CH₃OH"
+      ],
+      "answer": 0,
+      "explain": "CH₃CHO is ethanal. CH₃COCH₃ is a ketone (propanone), CH₃COOH an acid and CH₃OH an alcohol."
+    },
+    {
+      "id": "ppm-053",
+      "q": "The SI unit of electric charge is the:",
+      "options": [
+        "Coulomb",
+        "Ampere",
+        "Volt",
+        "Ohm"
+      ],
+      "answer": 0,
+      "explain": "1 coulomb is the charge carried by a current of 1 ampere in 1 second (Q = It)."
+    },
+    {
+      "id": "ppm-054",
+      "q": "The SI unit of work and energy is the:",
+      "options": [
+        "Joule",
+        "Watt",
+        "Newton",
+        "Pascal"
+      ],
+      "answer": 0,
+      "explain": "1 joule is the work done when a force of 1 N moves a body 1 m in its direction."
+    },
+    {
+      "id": "ppm-055",
+      "q": "Short sight (myopia) is corrected with a:",
+      "options": [
+        "Concave (diverging) lens",
+        "Convex (converging) lens",
+        "Cylindrical lens",
+        "Plane glass"
+      ],
+      "answer": 0,
+      "explain": "In myopia the image forms in front of the retina. A diverging lens moves it back. Long sight needs a convex lens."
+    },
+    {
+      "id": "ppm-056",
+      "q": "A body is in complete equilibrium when:",
+      "options": [
+        "The net force and the net torque on it are both zero",
+        "Only the net force on it is zero",
+        "It is moving at constant acceleration",
+        "Only the net torque on it is zero"
+      ],
+      "answer": 0,
+      "explain": "The first condition (ΣF = 0) stops linear acceleration and the second (Στ = 0) stops rotational acceleration."
+    },
+    {
+      "id": "ppm-057",
+      "q": "In a vacuum, a feather and a stone dropped together:",
+      "options": [
+        "Fall with the same acceleration",
+        "Fall at different rates, stone first",
+        "Float",
+        "Fall at different rates, feather first"
+      ],
+      "answer": 0,
+      "explain": "Without air resistance every body falls with the same acceleration g, whatever its mass."
+    },
+    {
+      "id": "ppm-058",
+      "q": "Choose the correct sentence:",
+      "options": [
+        "The dog wagged its tail.",
+        "The dog wagged it's tail.",
+        "The dog wagged its' tail.",
+        "The dog wagged it is tail."
+      ],
+      "answer": 0,
+      "explain": "\"Its\" is the possessive. \"It's\" means \"it is\" or \"it has\"."
+    },
+    {
+      "id": "ppm-059",
+      "q": "Choose the word closest in meaning to METICULOUS:",
+      "options": [
+        "Very careful",
+        "Careless",
+        "Quick",
+        "Generous"
+      ],
+      "answer": 0,
+      "explain": "Meticulous means showing great attention to detail."
+    },
+    {
+      "id": "ppm-060",
+      "q": "Find the next number: 2, 3, 5, 8, 12, 17, ?",
+      "options": [
+        "23",
+        "22",
+        "24",
+        "21"
+      ],
+      "answer": 0,
+      "explain": "The gaps are 1, 2, 3, 4, 5, so the next gap is 6: 17 + 6 = 23."
+    },
+    {
+      "id": "ppm-061",
+      "q": "Ali is taller than Babar, and Babar is taller than Kamran. Who is the shortest?",
+      "options": [
+        "Kamran",
+        "Ali",
+        "Babar",
+        "Cannot be told"
+      ],
+      "answer": 0,
+      "explain": "Ali > Babar > Kamran, so Kamran is the shortest."
     }
   ]
 }
