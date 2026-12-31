@@ -1,6 +1,6 @@
-// Study games that play differently from the 3D runner: Match Up, Tug of War and Climb K2.
-// They are plain HTML (no WebGL), use the same question packs, and feed the same spaced
-// repetition: every answer a player actually gives is recorded through ctx.answer().
+// Study games that play differently from the 3D runner: Match Up, Tug of War and Climb K2,
+// each with its own variants. They are plain HTML (no WebGL), use the same question packs,
+// and feed the same spaced repetition: answers a player actually gives go through ctx.answer().
 import type { Question } from '../content/types';
 
 export type StudyKind = 'match' | 'tug' | 'ladder';
@@ -33,9 +33,9 @@ export interface Ctx {
 }
 
 export const STUDY: Record<StudyKind, { title: string; icon: string; color: string; blurb: string }> = {
-  match: { title: 'Match Up', icon: '🧩', color: '#7c9cff', blurb: 'Link 6 questions to their answers. Fast and few mistakes scores most.' },
-  tug: { title: 'Tug of War', icon: '🪢', color: '#ffa94d', blurb: 'Race Ustad Bot. Answer right first to pull the rope your way.' },
-  ladder: { title: 'Climb K2', icon: '🏔️', color: '#5cff9d', blurb: '12 questions, harder each step. Safe camps, three lifelines, 8,611 m.' },
+  match: { title: 'Match Up', icon: '🧩', color: '#7c9cff', blurb: 'Link questions to answers. Classic, 90-second Rush or face-down Memory.' },
+  tug: { title: 'Tug of War', icon: '🪢', color: '#ffa94d', blurb: 'Race Ustad Bot to the right answer. Single match, Best of 3 or Sudden death.' },
+  ladder: { title: 'Climb K2', icon: '🏔️', color: '#5cff9d', blurb: '12 questions to 8,611 m, harder each step. Classic, Alpine style or Speed climb.' },
 };
 
 // ---------------- timers and keys, cleared whenever the game screen goes away ----------------
@@ -67,6 +67,15 @@ function frame(ctx: Ctx, kind: StudyKind, body: string, side = '') {
     </div>`);
 }
 
+interface VariantCard { id: string; name: string; blurb: string; best?: string }
+/** The first screen of each study game: pick how to play it. */
+function chooser(ctx: Ctx, kind: StudyKind, list: VariantCard[], go: (id: string) => void, intro = '') {
+  const el = frame(ctx, kind, `<div class="ar-choose">${intro}
+    <div class="tug-levels">${list.map((v) => `<button class="mode" data-v="${v.id}"><b>${v.name}</b><span>${v.blurb}</span>${v.best ? `<em>${v.best}</em>` : ''}</button>`).join('')}</div></div>`);
+  el.querySelector('#quit')!.addEventListener('click', ctx.quit);
+  el.querySelectorAll<HTMLButtonElement>('[data-v]').forEach((b) => b.addEventListener('click', () => go(b.dataset.v!)));
+}
+
 function notEnough(ctx: Ctx, kind: StudyKind) {
   const el = frame(ctx, kind, `<p class="ar-empty">Not enough questions here for ${STUDY[kind].title}. Try another exam.</p>`);
   el.querySelector('#quit')!.addEventListener('click', ctx.quit);
@@ -74,92 +83,209 @@ function notEnough(ctx: Ctx, kind: StudyKind) {
 
 // =====================================================================================
 // 🧩 Match Up: questions on the left, shuffled answers on the right. Tap one of each.
+//   classic  one board of 6, against the clock
+//   rush     90 seconds, boards of 4 one after another
+//   memory   12 face-down cards (6 questions, 6 answers): find the pairs
 // =====================================================================================
-export function matchUp(ctx: Ctx) {
-  stopArcade();
-  const N = 6;
-  const qs: Question[] = [];
-  const used = new Set<string>();
-  for (const q of ctx.pick(80, (x) => x.q.length <= 120 && x.options[x.answer].length <= 48)) {
-    const a = q.options[q.answer].trim().toLowerCase();
-    if (used.has(a)) continue; // two cards with the same answer would be ambiguous
-    used.add(a);
-    qs.push(q);
-    if (qs.length === N) break;
-  }
-  if (qs.length < 4) return notEnough(ctx, 'match');
+type MatchV = 'classic' | 'rush' | 'memory';
+const RUSH_T = 90;
+const matchable = (x: Question) => x.q.length <= 120 && x.options[x.answer].length <= 48;
 
-  const order = shuffle(qs.map((_, i) => i));
-  const missed = new Map<number, string>(); // question index -> first wrong answer picked
-  const done = new Set<number>();
-  let selQ: number | null = null, selA: number | null = null, mistakes = 0;
+/** Takes up to n questions from the front of `list` whose answers all differ. */
+function takeBoard(list: Question[], n: number): Question[] {
+  const out: Question[] = [];
+  const used = new Set<string>();
+  for (let i = 0; i < list.length && out.length < n;) {
+    const a = list[i].options[list[i].answer].trim().toLowerCase();
+    if (used.has(a)) { i++; continue; } // two cards with the same answer would be ambiguous
+    used.add(a);
+    out.push(list.splice(i, 1)[0]);
+  }
+  return out;
+}
+
+export function matchUp(ctx: Ctx, v?: MatchV) {
+  stopArcade();
+  if (!v) {
+    const b = (k: string, f: (n: number) => string) => { const n = ctx.best(k); return n ? f(n) : undefined; };
+    return chooser(ctx, 'match', [
+      { id: 'classic', name: '🧩 Classic', blurb: 'One board of 6 pairs. Fast and few mistakes scores most.', best: b('match', (n) => `Best ${n}`) },
+      { id: 'rush', name: '⏱️ Rush', blurb: `${RUSH_T} seconds. Clear boards of 4 one after another. Every pair counts.`, best: b('match-rush', (n) => `Best ${n} pairs`) },
+      { id: 'memory', name: '🃏 Memory', blurb: '12 cards face down: 6 questions, 6 answers. Flip two at a time to find the pairs.', best: b('match-memory', (n) => `Best ${n}`) },
+    ], (id) => matchUp(ctx, id as MatchV));
+  }
+  if (v === 'memory') return memoryMatch(ctx);
+  const rush = v === 'rush';
+  const deck = ctx.pick(rush ? 200 : 80, matchable);
+  if (deck.length < 4) return notEnough(ctx, 'match');
+
+  const answered: Answered[] = [];
+  let mistakes = 0, pairs = 0, boards = 0;
   const start = Date.now();
   const secs = () => Math.floor((Date.now() - start) / 1000);
+  let qs: Question[] = [];
+  let missed = new Map<number, string>(); // question index on this board -> first wrong answer picked
+  let done = new Set<number>();
 
-  const el = frame(ctx, 'match', `
-    <p class="ar-lead">Tap a question, then its answer.</p>
-    <div class="mu-grid">
+  const el = frame(ctx, 'match', `<p class="ar-lead">Tap a question, then its answer.</p><div id="mu-board"></div>`,
+    `<div class="ar-meta">${rush ? '<span id="mu-p">0 pairs</span>' : ''}<span id="mu-t">${rush ? `${RUSH_T}s` : '0s'}</span><span id="mu-m">0 mistakes</span></div>`);
+  el.querySelector('#quit')!.addEventListener('click', () => { stopArcade(); ctx.quit(); });
+  every(() => {
+    const t = el.querySelector('#mu-t');
+    if (!t) return;
+    if (!rush) { t.textContent = `${secs()}s`; return; }
+    const left = RUSH_T - secs();
+    t.textContent = `${Math.max(0, left)}s`;
+    t.classList.toggle('low', left <= 10);
+    if (left <= 0) finish();
+  }, 250);
+
+  const board = () => {
+    qs = takeBoard(deck, rush ? 4 : 6);
+    if (qs.length < 2) return finish();
+    boards++;
+    missed = new Map();
+    done = new Set();
+    let selQ: number | null = null, selA: number | null = null;
+    const order = shuffle(qs.map((_, i) => i));
+    const host = el.querySelector('#mu-board')!;
+    host.innerHTML = `<div class="mu-grid">
       <div class="mu-col">${qs.map((q, i) => `<button class="mu-card mq${ctx.ur(q)}" data-q="${i}" dir="auto">${ctx.esc(q.q)}</button>`).join('')}</div>
       <div class="mu-col">${order.map((i) => `<button class="mu-card ma" data-a="${i}" dir="auto">${ctx.esc(qs[i].options[qs[i].answer])}</button>`).join('')}</div>
-    </div>`, `<div class="ar-meta"><span id="mu-t">0s</span><span id="mu-m">0 mistakes</span></div>`);
-  el.querySelector('#quit')!.addEventListener('click', () => { stopArcade(); ctx.quit(); });
-  every(() => { const t = el.querySelector('#mu-t'); if (t) t.textContent = `${secs()}s`; }, 250);
+    </div>`;
+    const card = (sel: string) => host.querySelector<HTMLButtonElement>(sel)!;
+    const mark = () => {
+      host.querySelectorAll('.mu-card.sel').forEach((c) => c.classList.remove('sel'));
+      if (selQ !== null) card(`[data-q="${selQ}"]`).classList.add('sel');
+      if (selA !== null) card(`[data-a="${selA}"]`).classList.add('sel');
+    };
+    const check = () => {
+      if (selQ === null || selA === null) return mark();
+      const qi = selQ, ai = selA;
+      selQ = selA = null;
+      const qc = card(`[data-q="${qi}"]`), ac = card(`[data-a="${ai}"]`);
+      if (qi === ai) {
+        done.add(qi);
+        pairs++;
+        qc.classList.add('ok'); ac.classList.add('ok');
+        qc.disabled = ac.disabled = true;
+        ctx.answer(qs[qi], !missed.has(qi));
+        answered.push({ q: qs[qi], chosen: qs[qi].answer, correct: !missed.has(qi), chosenText: missed.get(qi) });
+        const p = el.querySelector('#mu-p');
+        if (p) p.textContent = `${pairs} pair${pairs === 1 ? '' : 's'}`;
+        mark();
+        if (done.size === qs.length) later(rush ? board : finish, rush ? 350 : 600);
+      } else {
+        mistakes++;
+        if (!missed.has(qi)) missed.set(qi, qs[ai].options[qs[ai].answer]);
+        el.querySelector('#mu-m')!.textContent = `${mistakes} mistake${mistakes === 1 ? '' : 's'}`;
+        qc.classList.add('bad'); ac.classList.add('bad');
+        later(() => { qc.classList.remove('bad'); ac.classList.remove('bad'); }, 650);
+        mark();
+      }
+    };
+    host.querySelectorAll<HTMLButtonElement>('[data-q]').forEach((b) => b.addEventListener('click', () => {
+      selQ = selQ === Number(b.dataset.q) ? null : Number(b.dataset.q); check();
+    }));
+    host.querySelectorAll<HTMLButtonElement>('[data-a]').forEach((b) => b.addEventListener('click', () => {
+      selA = selA === Number(b.dataset.a) ? null : Number(b.dataset.a); check();
+    }));
+  };
+  board();
 
-  const card = (sel: string) => el.querySelector<HTMLButtonElement>(sel)!;
-  const mark = () => {
-    el.querySelectorAll('.mu-card.sel').forEach((c) => c.classList.remove('sel'));
-    if (selQ !== null) card(`[data-q="${selQ}"]`).classList.add('sel');
-    if (selA !== null) card(`[data-a="${selA}"]`).classList.add('sel');
-  };
-  const check = () => {
-    if (selQ === null || selA === null) return mark();
-    const qi = selQ, ai = selA;
-    selQ = selA = null;
-    const qc = card(`[data-q="${qi}"]`), ac = card(`[data-a="${ai}"]`);
-    if (qi === ai) {
-      done.add(qi);
-      qc.classList.add('ok'); ac.classList.add('ok');
-      qc.disabled = ac.disabled = true;
-      ctx.answer(qs[qi], !missed.has(qi));
-      mark();
-      if (done.size === qs.length) later(finish, 600);
-    } else {
-      mistakes++;
-      if (!missed.has(qi)) missed.set(qi, qs[ai].options[qs[ai].answer]);
-      el.querySelector('#mu-m')!.textContent = `${mistakes} mistake${mistakes === 1 ? '' : 's'}`;
-      qc.classList.add('bad'); ac.classList.add('bad');
-      later(() => { qc.classList.remove('bad'); ac.classList.remove('bad'); }, 650);
-      mark();
+  let over = false;
+  function finish() {
+    if (over) return;
+    over = true;
+    const t = Math.min(secs(), rush ? RUSH_T : Infinity);
+    stopArcade();
+    // A question you got wrong but hadn't matched when time ran out still goes into revision and the review.
+    missed.forEach((wrong, i) => {
+      if (!done.has(i)) { ctx.answer(qs[i], false); answered.push({ q: qs[i], chosen: -1, correct: false, chosenText: wrong }); }
+    });
+    const firstTry = answered.filter((a) => a.correct).length;
+    if (rush) {
+      const score = Math.max(0, pairs * 100 - mistakes * 25);
+      return ctx.done({
+        kind: 'match', headline: `${pairs} pair${pairs === 1 ? '' : 's'} in ${RUSH_T} seconds`, score,
+        stats: [[`${pairs}`, 'pairs'], [`${boards}`, 'boards'], [`${mistakes}`, 'mistakes'], [`${score}`, 'score']],
+        xp: Math.round(score / 6), answered,
+        best: { key: 'match-rush', value: pairs, text: (n) => `Best (Rush): ${n} pairs` },
+        again: () => matchUp(ctx, 'rush'),
+      });
     }
-  };
-  el.querySelectorAll<HTMLButtonElement>('[data-q]').forEach((b) => b.addEventListener('click', () => {
-    selQ = selQ === Number(b.dataset.q) ? null : Number(b.dataset.q); check();
-  }));
-  el.querySelectorAll<HTMLButtonElement>('[data-a]').forEach((b) => b.addEventListener('click', () => {
-    selA = selA === Number(b.dataset.a) ? null : Number(b.dataset.a); check();
+    // 100 a pair, up to 600 for speed (5 a second under two minutes), 40 off per mistake.
+    const score = Math.max(0, qs.length * 100 + Math.max(0, 120 - t) * 5 - mistakes * 40);
+    ctx.done({
+      kind: 'match',
+      headline: mistakes === 0 ? 'Perfect match' : `All ${qs.length} matched`,
+      score,
+      stats: [[`${score}`, 'score'], [`${t}s`, 'time'], [`${mistakes}`, 'mistakes'], [`${firstTry}/${qs.length}`, 'first try']],
+      xp: Math.round(score / 6),
+      answered,
+      best: { key: 'match', value: score, text: (n) => `Best: ${n}` },
+      again: () => matchUp(ctx, 'classic'),
+    });
+  }
+}
+
+/** Memory: pairs are only seen when flipped, so finding them is memory, not knowledge.
+ *  Every pair is shown in the review, but this variant doesn't touch spaced repetition. */
+function memoryMatch(ctx: Ctx) {
+  const qs = takeBoard(ctx.pick(80, matchable), 6);
+  if (qs.length < 4) return notEnough(ctx, 'match');
+  const cards = shuffle([...qs.map((_, i) => ({ t: 'q' as const, i })), ...qs.map((_, i) => ({ t: 'a' as const, i }))]);
+  const start = Date.now();
+  const secs = () => Math.floor((Date.now() - start) / 1000);
+  let moves = 0, open: number[] = [], found = 0, busy = false;
+
+  const el = frame(ctx, 'match', `<p class="ar-lead">Flip two cards. A question and its answer make a pair.</p>
+    <div class="mem-grid">${cards.map((c, k) => `<button class="mem-card ${c.t}" data-c="${k}"><span class="back">${c.t === 'q' ? 'Q' : 'A'}</span>
+      <span class="face${c.t === 'q' ? ctx.ur(qs[c.i]) : ''}" dir="auto">${ctx.esc(c.t === 'q' ? qs[c.i].q : qs[c.i].options[qs[c.i].answer])}</span></button>`).join('')}</div>`,
+    `<div class="ar-meta"><span id="mm-t">0s</span><span id="mm-m">0 moves</span></div>`);
+  el.querySelector('#quit')!.addEventListener('click', () => { stopArcade(); ctx.quit(); });
+  every(() => { const t = el.querySelector('#mm-t'); if (t) t.textContent = `${secs()}s`; }, 250);
+  const btn = (k: number) => el.querySelector<HTMLButtonElement>(`[data-c="${k}"]`)!;
+  el.querySelectorAll<HTMLButtonElement>('[data-c]').forEach((b) => b.addEventListener('click', () => {
+    const k = Number(b.dataset.c);
+    if (busy || open.includes(k) || b.classList.contains('ok')) return;
+    b.classList.add('up');
+    open.push(k);
+    if (open.length < 2) return;
+    moves++;
+    el.querySelector('#mm-m')!.textContent = `${moves} moves`;
+    const [x, y] = open.map((n) => cards[n]);
+    if (x.i === y.i && x.t !== y.t) {
+      open.forEach((n) => { btn(n).classList.add('ok'); btn(n).disabled = true; });
+      open = [];
+      if (++found === qs.length) later(finish, 700);
+    } else {
+      busy = true;
+      later(() => { open.forEach((n) => btn(n).classList.remove('up')); open = []; busy = false; }, 1100);
+    }
   }));
 
   function finish() {
     const t = secs();
     stopArcade();
-    // 100 a pair, up to 600 for speed (5 a second under two minutes), 40 off per mistake.
-    const score = Math.max(0, qs.length * 100 + Math.max(0, 120 - t) * 5 - mistakes * 40);
-    const clean = qs.length - missed.size;
+    // A perfect game takes 6 moves; each extra move costs 40, each second 2.
+    const score = Math.max(0, 1000 - Math.max(0, moves - qs.length) * 40 - t * 2);
     ctx.done({
-      kind: 'match',
-      headline: mistakes === 0 ? 'Perfect match' : `All ${qs.length} matched`,
-      score,
-      stats: [[`${score}`, 'score'], [`${t}s`, 'time'], [`${mistakes}`, 'mistakes'], [`${clean}/${qs.length}`, 'first try']],
-      xp: Math.round(score / 6),
-      answered: qs.map((q, i) => ({ q, chosen: q.answer, correct: !missed.has(i), chosenText: missed.get(i) })),
-      best: { key: 'match', value: score, text: (v) => `Best: ${v}` },
-      again: () => matchUp(ctx),
+      kind: 'match', headline: moves <= qs.length + 2 ? 'Photographic memory' : `All ${qs.length} pairs found`, score,
+      stats: [[`${score}`, 'score'], [`${moves}`, 'moves'], [`${t}s`, 'time'], [`${qs.length}`, 'pairs']],
+      xp: Math.round(score / 10),
+      answered: qs.map((q) => ({ q, chosen: q.answer, correct: true })),
+      best: { key: 'match-memory', value: score, text: (n) => `Best (Memory): ${n}` },
+      again: () => matchUp(ctx, 'memory'),
     });
   }
 }
 
 // =====================================================================================
 // 🪢 Tug of War against Ustad Bot. First right answer pulls the rope one step.
+//   single   first to pull the rope 4 steps (15 questions at most)
+//   bo3      best of three rounds, each to 3 steps
+//   sudden   no rope limit: keep scoring until your first wrong answer
 // =====================================================================================
 const LEVELS = {
   easy: { name: 'Easy', acc: 0.55, t: [8, 13] },
@@ -167,32 +293,44 @@ const LEVELS = {
   hard: { name: 'Hard', acc: 0.85, t: [4, 7] },
 } as const;
 type Level = keyof typeof LEVELS;
-const WIN = 4, MAX_Q = 15, LIMIT = 20;
+const LIMIT = 20;
+type TugV = 'single' | 'bo3' | 'sudden';
+const TUG_V: Record<TugV, { name: string; blurb: string; key: string; best: (n: number) => string }> = {
+  single: { name: '🪢 Single', blurb: 'Pull the rope 4 steps your way to win.', key: 'tug', best: (n) => `won ${n}×` },
+  bo3: { name: '🏆 Best of 3', blurb: 'Three rounds, each to 3 steps. Win two to take the series.', key: 'tug3', best: (n) => `${n} series won` },
+  sudden: { name: '💀 Sudden death', blurb: 'One wrong answer and it\'s over. How many points can you take off Ustad first?', key: 'tugsd', best: (n) => `best ${n}` },
+};
 
-export function tugOfWar(ctx: Ctx, level?: Level) {
+export function tugOfWar(ctx: Ctx, level?: Level, v: TugV = 'single') {
   stopArcade();
   if (!level) {
     const el = frame(ctx, 'tug', `
       <div class="tug-intro">
         <div class="tug-faces"><span>🧑‍🎓</span><b>vs</b><span>🤖</span></div>
         <p>Each question goes to whoever answers it right <b>first</b>: you or Ustad Bot. Every point pulls the rope one step.
-          Pull it ${WIN} steps your way to win. A wrong answer hands Ustad the question.</p>
+          A wrong answer hands Ustad the question.</p>
+        <div class="seg tug-v">${(Object.keys(TUG_V) as TugV[]).map((k) => `<button data-tv="${k}" class="${k === v ? 'on' : ''}">${TUG_V[k].name}</button>`).join('')}</div>
+        <p class="tug-vb">${TUG_V[v].blurb}</p>
         <div class="tug-levels">${(Object.keys(LEVELS) as Level[]).map((k) => {
-          const wins = ctx.best(`tug-${k}`);
+          const n = ctx.best(`${TUG_V[v].key}-${k}`);
           return `<button class="mode" data-level="${k}"><b>${LEVELS[k].name}</b>
-            <span>Ustad gets about ${Math.round(LEVELS[k].acc * 100)}% right${wins ? ` · you've won ${wins}×` : ''}</span></button>`;
+            <span>Ustad gets about ${Math.round(LEVELS[k].acc * 100)}% right${n ? ` · ${TUG_V[v].best(n)}` : ''}</span></button>`;
         }).join('')}</div>
       </div>`);
     el.querySelector('#quit')!.addEventListener('click', ctx.quit);
-    el.querySelectorAll<HTMLButtonElement>('[data-level]').forEach((b) => b.addEventListener('click', () => tugOfWar(ctx, b.dataset.level as Level)));
+    el.querySelectorAll<HTMLButtonElement>('[data-tv]').forEach((b) => b.addEventListener('click', () => tugOfWar(ctx, undefined, b.dataset.tv as TugV)));
+    el.querySelectorAll<HTMLButtonElement>('[data-level]').forEach((b) => b.addEventListener('click', () => tugOfWar(ctx, b.dataset.level as Level, v)));
     return;
   }
 
   const L = LEVELS[level];
-  const queue = ctx.pick(MAX_Q);
+  const WIN = v === 'bo3' ? 3 : 4;
+  const PER_ROUND = v === 'bo3' ? 8 : 15;
+  const queue = ctx.pick(v === 'single' ? 15 : v === 'bo3' ? 24 : 80);
   if (queue.length < 5) return notEnough(ctx, 'tug');
   const answered: Answered[] = [];
-  let rope = 0, mine = 0, theirs = 0, qn = 0;
+  let rope = 0, mine = 0, theirs = 0, qn = 0, roundQ = 0, round = 1, roundsMe = 0, roundsBot = 0, dead = false, counted = false;
+  const sideLabel = v === 'bo3' ? '<span id="tg-r">Round 1 · 0–0</span>' : v === 'sudden' ? '<span>💀</span>' : '';
 
   const el = frame(ctx, 'tug', `
     <div class="tug-field">
@@ -204,12 +342,12 @@ export function tugOfWar(ctx: Ctx, level?: Level) {
     <div class="ar-q" id="tg-q"></div>
     <div class="ar-opts" id="tg-opts"></div>
     <div class="tug-status" id="tg-st"></div>`,
-    `<div class="ar-meta"><span>${L.name}</span><span id="tg-n">1/${MAX_Q}</span><span id="tg-t"></span></div>`);
+    `<div class="ar-meta"><span>${L.name}</span>${sideLabel}<span id="tg-n">${v === 'sudden' ? '#1' : `1/${PER_ROUND}`}</span><span id="tg-t"></span></div>`);
   el.querySelector('#quit')!.addEventListener('click', () => { stopArcade(); ctx.quit(); });
   const $ = (s: string) => el.querySelector<HTMLElement>(s)!;
 
   const draw = () => {
-    $('#tg-knot').style.left = `${50 - (rope / WIN) * 42}%`;
+    $('#tg-knot').style.left = `${50 - (Math.max(-WIN, Math.min(WIN, rope)) / WIN) * 42}%`;
     $('#tg-me').textContent = String(mine);
     $('#tg-bot').textContent = String(theirs);
     el.querySelector('.tug-field')!.classList.toggle('winning', rope > 0);
@@ -217,11 +355,33 @@ export function tugOfWar(ctx: Ctx, level?: Level) {
   };
   draw();
 
+  /** Best of 3: bank the round that just ended. */
+  const bankRound = () => {
+    if (counted) return;
+    counted = true;
+    if (rope > 0) roundsMe++; else if (rope < 0) roundsBot++;
+  };
+
   const next = () => {
     stopArcade(); // the last question's bot and clock
-    if (rope >= WIN || rope <= -WIN || qn >= queue.length) return finish();
+    if (dead) return finish();
+    if (v !== 'sudden' && (rope >= WIN || rope <= -WIN || roundQ >= PER_ROUND)) {
+      if (v === 'single') return finish();
+      bankRound();
+      if (roundsMe === 2 || roundsBot === 2 || round === 3 || qn >= queue.length) return finish();
+      $('#tg-st').innerHTML = `${rope > 0 ? `💪 <b>You take round ${round}.</b>` : rope < 0 ? `🤖 <b>Ustad takes round ${round}.</b>` : `🤝 <b>Round ${round} is a draw.</b>`} Round ${round + 1} next.`;
+      round++; rope = 0; roundQ = 0; counted = false;
+      $('#tg-r').textContent = `Round ${round} · ${roundsMe}–${roundsBot}`;
+      $('#tg-q').textContent = '';
+      $('#tg-opts').innerHTML = '';
+      draw();
+      later(next, 2200);
+      return;
+    }
+    if (qn >= queue.length) return finish();
     const q = queue[qn++];
-    $('#tg-n').textContent = `${qn}/${queue.length}`;
+    roundQ++;
+    $('#tg-n').textContent = v === 'sudden' ? `#${qn}` : `${roundQ}/${PER_ROUND}`;
     $('#tg-q').className = `ar-q${ctx.ur(q)}`;
     $('#tg-q').textContent = q.q;
     $('#tg-st').textContent = '🤖 Ustad is thinking…';
@@ -244,9 +404,10 @@ export function tugOfWar(ctx: Ctx, level?: Level) {
       rope += dir;
       if (dir > 0) mine++; else if (dir < 0) theirs++;
       $('#tg-st').innerHTML = msg;
-      el.querySelector('.tug-rope')!.classList.remove('pull-l', 'pull-r');
-      void (el.querySelector('.tug-rope') as HTMLElement).offsetWidth;
-      if (dir) el.querySelector('.tug-rope')!.classList.add(dir > 0 ? 'pull-l' : 'pull-r');
+      const r = el.querySelector<HTMLElement>('.tug-rope')!;
+      r.classList.remove('pull-l', 'pull-r');
+      void r.offsetWidth;
+      if (dir) r.classList.add(dir > 0 ? 'pull-l' : 'pull-r');
       draw();
       later(next, wait);
     };
@@ -257,6 +418,7 @@ export function tugOfWar(ctx: Ctx, level?: Level) {
       answered.push({ q, chosen: i, correct });
       reveal(i);
       if (correct) return pull(1, '💪 <b>You pulled!</b>', 1300);
+      if (v === 'sudden') { dead = true; return pull(0, `💀 <b>That's the end.</b> <span class="dim">${ctx.esc(q.explain)}</span>`, 3600); }
       if (botOut) return pull(0, `✕ Not quite. Nobody scores. <span class="dim">${ctx.esc(q.explain)}</span>`, 3600);
       pull(-1, `✕ Not quite, so Ustad takes it. <span class="dim">${ctx.esc(q.explain)}</span>`, 3600);
     };
@@ -281,7 +443,8 @@ export function tugOfWar(ctx: Ctx, level?: Level) {
       if (left <= 0 && open) {
         answered.push({ q, chosen: -1, correct: false, chosenText: 'Out of time' });
         reveal();
-        pull(0, `⏱ Time's up. <span class="dim">${ctx.esc(q.explain)}</span>`, 3200);
+        if (v === 'sudden') dead = true;
+        pull(0, `⏱ Time's up${v === 'sudden' ? ', and that\'s the end' : ''}. <span class="dim">${ctx.esc(q.explain)}</span>`, 3200);
       }
     }, 250);
   };
@@ -289,47 +452,77 @@ export function tugOfWar(ctx: Ctx, level?: Level) {
 
   function finish() {
     stopArcade();
-    const won = rope > 0;
-    const tie = rope === 0;
-    const key = `tug-${level}`;
+    if (v === 'bo3') bankRound();
+    const lv = Object.keys(LEVELS).indexOf(level!) + 1;
+    const key = `${TUG_V[v].key}-${level}`;
     const prev = ctx.best(key);
     const right = answered.filter((a) => a.correct).length;
+    const base = { kind: 'tug' as const, answered, again: () => tugOfWar(ctx, level, v) };
+    if (v === 'sudden') {
+      return ctx.done({
+        ...base, headline: `${mine} point${mine === 1 ? '' : 's'} before the end`, score: mine,
+        stats: [[`${mine}–${theirs}`, 'points'], [`${qn}`, 'questions'], ['💀', 'sudden death'], [L.name, 'level']],
+        xp: 20 + mine * 15 * lv,
+        best: { key, value: mine, text: (n) => `Best on ${L.name}: ${n}` },
+      });
+    }
+    const won = v === 'bo3' ? roundsMe > roundsBot : rope > 0;
+    const tie = v === 'bo3' ? roundsMe === roundsBot : rope === 0;
     ctx.done({
-      kind: 'tug',
-      headline: won ? `You beat Ustad (${L.name})` : tie ? 'A draw' : `Ustad wins (${L.name})`,
+      ...base,
+      headline: v === 'bo3'
+        ? won ? `Series won ${roundsMe}–${roundsBot}` : tie ? `Series drawn ${roundsMe}–${roundsBot}` : `Ustad takes the series ${roundsBot}–${roundsMe}`
+        : won ? `You beat Ustad (${L.name})` : tie ? 'A draw' : `Ustad wins (${L.name})`,
       score: mine,
-      stats: [[`${mine}–${theirs}`, 'pulls'], [`${right}`, 'right'], [`${qn}`, 'questions'], [L.name, 'level']],
-      xp: won ? 60 + 60 * (Object.keys(LEVELS).indexOf(level!) + 1) + right * 10 : 20 + right * 10,
-      answered,
-      best: { key, value: won ? prev + 1 : prev, text: (v) => v ? `Wins on ${L.name}: ${v}` : '' },
-      again: () => tugOfWar(ctx, level),
+      stats: v === 'bo3'
+        ? [[`${roundsMe}–${roundsBot}`, 'rounds'], [`${mine}–${theirs}`, 'pulls'], [`${right}`, 'right'], [L.name, 'level']]
+        : [[`${mine}–${theirs}`, 'pulls'], [`${right}`, 'right'], [`${qn}`, 'questions'], [L.name, 'level']],
+      xp: (won ? 60 + 60 * lv * (v === 'bo3' ? 2 : 1) : 20) + right * 10,
+      best: { key, value: won ? prev + 1 : prev, text: (n) => (n ? `${v === 'bo3' ? 'Series' : 'Wins'} on ${L.name}: ${n}` : '') },
     });
   }
 }
 
 // =====================================================================================
 // 🏔️ Climb K2: 12 questions, easiest first (by how other players did), two safe camps.
+//   classic  three lifelines, 45 s a question
+//   alpine   no lifelines (like climbing without fixed ropes or bottled oxygen)
+//   speed    15 s a question, lifelines allowed
 // =====================================================================================
 const STEPS = [3000, 3600, 4300, 5000, 5500, 6000, 6500, 7000, 7400, 7800, 8200, 8611];
 const CAMPS: Record<number, string> = { 3: 'Base Camp', 7: 'Camp 3', 11: 'Summit' };
-const Q_TIME = 45;
 const fmtM = (m: number) => `${m.toLocaleString('en-US')} m`;
+type K2V = 'classic' | 'alpine' | 'speed';
+const K2_V: Record<K2V, { name: string; short: string; blurb: string; key: string; time: number; life: boolean }> = {
+  classic: { name: '🏔️ Classic', short: 'Classic', blurb: '45 s a question. 50:50, Hint and Swap, once each.', key: 'ladder', time: 45, life: true },
+  alpine: { name: '🧗 Alpine style', short: 'Alpine', blurb: 'No lifelines at all. Just you and the mountain.', key: 'ladder-alpine', time: 45, life: false },
+  speed: { name: '⚡ Speed climb', short: 'Speed', blurb: 'Only 15 s a question. Lifelines allowed.', key: 'ladder-speed', time: 15, life: true },
+};
 
-export async function climbK2(ctx: Ctx) {
+export async function climbK2(ctx: Ctx, v?: K2V) {
   stopArcade();
+  if (!v) {
+    return chooser(ctx, 'ladder', (Object.keys(K2_V) as K2V[]).map((k) => {
+      const n = ctx.best(K2_V[k].key);
+      return { id: k, name: K2_V[k].name, blurb: K2_V[k].blurb, best: n ? `Best ${fmtM(n)}` : undefined };
+    }), (id) => void climbK2(ctx, id as K2V),
+    '<p class="ar-lead">12 questions from 3,000 m to the 8,611 m summit, harder each step. Base Camp (5,000 m) and Camp 3 (7,000 m) are safe: slip above one and you fall back to it.</p>');
+  }
+  const V = K2_V[v];
+  const Q_TIME = V.time;
   const cand = ctx.pick(40);
   if (cand.length < 14) return notEnough(ctx, 'ladder');
   const el0 = frame(ctx, 'ladder', '<p class="ar-lead">Packing ropes…</p>');
   el0.querySelector('#quit')!.addEventListener('click', ctx.quit);
   // Order by how other players did, so the climb gets harder. Unknown questions sit in the middle.
   const st = await ctx.stats(cand.map((q) => q.id)).catch(() => ({} as Record<string, { seen: number; correct: number }>));
-  if (!el0.isConnected) return;
+  if (!el0.isConnected || !el0.querySelector('.ladder')) return;
   const ease = (q: Question) => { const s = st[q.id]; return s && s.seen >= 5 ? s.correct / s.seen : 0.6 + Math.random() * 0.1; };
   const sorted = [...cand].sort((a, b) => ease(b) - ease(a));
   const climb = sorted.slice(0, STEPS.length);
   const spares = sorted.slice(STEPS.length);
   const answered: Answered[] = [];
-  const life = { half: true, hint: true, swap: true };
+  const life = { half: V.life, hint: V.life, swap: V.life };
   let step = 0;
 
   const el = frame(ctx, 'ladder', `
@@ -342,13 +535,15 @@ export async function climbK2(ctx: Ctx) {
         <div class="ar-opts" id="k2-opts"></div>
         <div class="k2-help" id="k2-help"></div>
         <div class="k2-life">
-          <button id="lf-half">✂️ 50:50</button><button id="lf-hint">💡 Hint</button><button id="lf-swap">🔄 Swap</button>
+          ${V.life ? '<button id="lf-half">✂️ 50:50</button><button id="lf-hint">💡 Hint</button><button id="lf-swap">🔄 Swap</button>'
+            : '<span class="dim">🧗 Alpine style: no lifelines</span>'}
           <button id="lf-stop" class="k2-stop">⛺ Camp here</button>
         </div>
       </div>
-    </div>`, `<div class="ar-meta"><span id="k2-t"></span></div>`);
+    </div>`, `<div class="ar-meta">${v === 'classic' ? '' : `<span>${V.short}</span>`}<span id="k2-t"></span></div>`);
   el.querySelector('#quit')!.addEventListener('click', () => { stopArcade(); ctx.quit(); });
   const $ = (s: string) => el.querySelector<HTMLElement>(s)!;
+  const lb = (id: string) => el.querySelector<HTMLButtonElement>(id);
   let q: Question;
   let open = false;
   let hidden = new Set<number>();
@@ -368,15 +563,15 @@ export async function climbK2(ctx: Ctx) {
     $('#k2-q').textContent = q.q;
     $('#k2-help').innerHTML = '';
     drawOpts();
-    ($('#lf-half') as HTMLButtonElement).disabled = !life.half;
-    ($('#lf-hint') as HTMLButtonElement).disabled = !life.hint;
-    ($('#lf-swap') as HTMLButtonElement).disabled = !life.swap || !spares.length;
-    ($('#lf-stop') as HTMLButtonElement).disabled = step === 0;
+    if (lb('#lf-half')) lb('#lf-half')!.disabled = !life.half;
+    if (lb('#lf-hint')) lb('#lf-hint')!.disabled = !life.hint;
+    if (lb('#lf-swap')) lb('#lf-swap')!.disabled = !life.swap || !spares.length;
+    lb('#lf-stop')!.disabled = step === 0;
     const startAt = Date.now();
     every(() => {
       const left = Q_TIME - Math.floor((Date.now() - startAt) / 1000);
       const t = el.querySelector('#k2-t');
-      if (t) { t.textContent = `⏱ ${Math.max(0, left)}s`; t.classList.toggle('low', left <= 10); }
+      if (t) { t.textContent = `⏱ ${Math.max(0, left)}s`; t.classList.toggle('low', left <= Math.min(10, Q_TIME / 3)); }
       if (left <= 0 && open) choose(-1);
     }, 250);
     onKey((e) => { if (e.key >= '1' && e.key <= String(q.options.length)) choose(Number(e.key) - 1); });
@@ -390,23 +585,23 @@ export async function climbK2(ctx: Ctx) {
     wrong.slice(0, n).forEach((i) => hidden.add(i));
     drawOpts();
   };
-  $('#lf-half').addEventListener('click', () => { if (!open || !life.half) return; life.half = false; ($('#lf-half') as HTMLButtonElement).disabled = true; removeWrong(2); });
-  $('#lf-hint').addEventListener('click', () => {
+  lb('#lf-half')?.addEventListener('click', () => { if (!open || !life.half) return; life.half = false; lb('#lf-half')!.disabled = true; removeWrong(2); });
+  lb('#lf-hint')?.addEventListener('click', () => {
     if (!open || !life.hint) return;
     life.hint = false;
-    ($('#lf-hint') as HTMLButtonElement).disabled = true;
+    lb('#lf-hint')!.disabled = true;
     // The memory hook often gives the answer away, so it's used only when it doesn't name it outright.
     const ans = q.options[q.answer].toLowerCase();
     if (q.hook && !q.hook.toLowerCase().includes(ans)) $('#k2-help').innerHTML = `💡 ${ctx.esc(q.hook)}`;
     else { removeWrong(1); $('#k2-help').textContent = '💡 One wrong answer removed.'; }
   });
-  $('#lf-swap').addEventListener('click', () => {
+  lb('#lf-swap')?.addEventListener('click', () => {
     if (!open || !life.swap || !spares.length) return;
     life.swap = false;
     q = spares.shift()!;
     show();
   });
-  $('#lf-stop').addEventListener('click', () => { if (open && step > 0) { open = false; end('camp'); } });
+  lb('#lf-stop')!.addEventListener('click', () => { if (open && step > 0) { open = false; end('camp'); } });
 
   const choose = (i: number) => {
     if (!open) return;
@@ -439,13 +634,15 @@ export async function climbK2(ctx: Ctx) {
     const right = answered.filter((a) => a.correct).length;
     ctx.done({
       kind: 'ladder',
-      headline: how === 'summit' ? 'You summited K2' : how === 'camp' ? `Camped at ${fmtM(height)}` : height ? `Slipped back to ${fmtM(height)}` : 'Slipped at the start',
+      headline: how === 'summit' ? (v === 'alpine' ? 'Summited K2, alpine style' : 'You summited K2')
+        : how === 'camp' ? `Camped at ${fmtM(height)}` : height ? `Slipped back to ${fmtM(height)}` : 'Slipped at the start',
       score: height,
-      stats: [[height ? fmtM(height) : '0 m', 'height'], [`${right}/${STEPS.length}`, 'right'], [`${3 - Object.values(life).filter(Boolean).length}`, 'lifelines used'], [how === 'summit' ? '🏔️' : how === 'camp' ? '⛺' : '🧗', 'finish']],
-      xp: Math.round(height / 25) + right * 10,
+      stats: [[height ? fmtM(height) : '0 m', 'height'], [`${right}/${STEPS.length}`, 'right'],
+        V.life ? [`${3 - Object.values(life).filter(Boolean).length}`, 'lifelines used'] : ['none', 'lifelines'], [V.short, 'variant']],
+      xp: Math.round((height / 25) * (v === 'classic' ? 1 : 1.3)) + right * 10,
       answered,
-      best: { key: 'ladder', value: height, text: (v) => (v ? `Best: ${fmtM(v)}` : '') },
-      again: () => void climbK2(ctx),
+      best: { key: V.key, value: height, text: (n) => (n ? `Best (${V.short}): ${fmtM(n)}` : '') },
+      again: () => void climbK2(ctx, v),
     });
   }
 

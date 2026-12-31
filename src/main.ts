@@ -204,6 +204,14 @@ function header() {
   </header>`;
 }
 
+/** The exam card's tag: your progress there, never the size of the question bank. */
+function examTag(e: ExamDef) {
+  const packs = packsOf(e);
+  const total = packs.reduce((n, p) => n + p.questions.length, 0);
+  const pct = total ? Math.round(packs.reduce((n, p) => n + mastery(profile, p) * p.questions.length, 0) / total * 100) : 0;
+  return pct > 0 ? `${pct}% mastered` : `${packs.length} subjects`;
+}
+
 function home() {
   runner.stop();
   runner.setAccent('#38e1ff');
@@ -216,7 +224,7 @@ function home() {
           <button class="exam ${e.status}" data-exam="${e.id}" ${e.status === 'soon' ? 'disabled' : ''}>
             <div class="et">${esc(e.title)}</div>
             <div class="es">${esc(e.subtitle)}</div>
-            ${e.status === 'soon' ? '<span class="tag">Coming soon</span>' : `<span class="tag live">${packsOf(e).reduce((n, p) => n + p.questions.length, 0)} questions</span>`}
+            ${e.status === 'soon' ? '<span class="tag">Coming soon</span>' : `<span class="tag live">${examTag(e)}</span>`}
           </button>`).join('')}
       </div>
       <p class="fine">Content ${esc(content.manifest.updated)} · v${content.manifest.version} · ${content.origin === 'remote' ? 'synced online' : content.origin === 'cache' ? 'offline copy' : 'built-in'}</p>
@@ -269,7 +277,7 @@ function examScreen() {
           <button class="planet" data-pack="${p.id}" style="--c:${p.color}">
             <div class="pi">${p.icon}</div>
             <div class="pt">${esc(p.title)}</div>
-            <div class="ps">${p.questions.length} Qs · checked ${esc(p.reviewed)}</div>
+            <div class="ps">Checked ${esc(p.reviewed)}</div>
             ${ring(mastery(profile, p), p.color)}
           </button>`).join('')}
       </div>
