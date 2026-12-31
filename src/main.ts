@@ -785,7 +785,7 @@ function resultsBoard(kind: BoardKind, st: RunStats, day?: string) {
   el.innerHTML = `<form class="join">
       <b>Put this score on the ${esc(e.title)} ${kind === 'daily' ? 'Daily Gauntlet ' : ''}leaderboard?</b>
       <span>Pick a nickname. It's shown publicly next to your scores, so don't use your full name or phone number.</span>
-      <div class="row"><input name="nick" maxlength="16" placeholder="Nickname (3–16 letters)" dir="auto" autocomplete="off" />
+      <div class="row"><input name="nick" maxlength="16" placeholder="Nickname" dir="auto" autocomplete="off" />
         <button class="primary">Join</button></div>
       <div class="join-st"></div>
       <button type="button" class="link" id="nothanks">Not now</button>
