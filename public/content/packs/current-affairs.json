@@ -7,8 +7,8 @@
   "questions": [
     { "id": "ca-001", "q": "Pakistan became a full member of the Shanghai Cooperation Organisation (SCO) in:", "options": ["2017", "2001", "2005", "2021"], "answer": 0,
       "explain": "Pakistan and India both became full members at the Astana summit in June 2017. Pakistan had been an observer since 2005. The SCO secretariat is in Beijing." },
-    { "id": "ca-002", "q": "Pakistan's current two-year term as a non-permanent member of the UN Security Council is:", "options": ["2025–2026", "2023–2024", "2012–2013", "2027–2028"], "answer": 0,
-      "explain": "Pakistan was elected in June 2024 with 182 votes for the 2025–26 term. It is Pakistan's eighth term on the Council. Its previous term was 2012–13." },
+    { "id": "ca-002", "q": "In June 2024, Pakistan was elected as a non-permanent member of the UN Security Council for the term:", "options": ["2025–2026", "2023–2024", "2012–2013", "2027–2028"], "answer": 0,
+      "explain": "Pakistan won 182 votes for the 2025–26 term, its eighth on the Council. Its previous term was 2012–13. Non-permanent members serve two years and cannot be re-elected straight away." },
     { "id": "ca-003", "q": "The 26th Constitutional Amendment (October 2024) changed the appointment of the Chief Justice of Pakistan so that:", "options": ["A parliamentary committee picks from the three most senior judges", "The senior-most judge automatically becomes CJP", "The President appoints anyone from the High Courts", "The Supreme Court elects its own CJP"], "answer": 0,
       "explain": "Before it, the senior-most Supreme Court judge became CJP automatically. The amendment created a Special Parliamentary Committee that nominates from the three most senior judges, fixed the CJP's term at three years, and created constitutional benches." },
     { "id": "ca-004", "q": "Pakistan was removed from the FATF 'grey list' in:", "options": ["October 2022", "June 2018", "February 2020", "June 2024"], "answer": 0,

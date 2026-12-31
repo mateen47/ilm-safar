@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · Ilm Safar</title>
+<style>
+  body { margin: 0; background: #050816; color: #eef2ff; font: 16px/1.65 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 32px 0 8px; color: #38e1ff; }
+  .muted { color: #9aa6d6; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid rgba(140,160,255,.18); }
+  th { color: #9aa6d6; font-weight: 600; font-size: 14px; }
+  a { color: #38e1ff; }
+  code { background: rgba(140,160,255,.12); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Privacy Policy</h1>
+  <p class="muted">Ilm Safar (Android app <code>com.ilmsafar.app</code> and the website at mateen47.github.io/ilm-safar) · Last updated 31 December 2026</p>
+
+  <p><strong>In short:</strong> Ilm Safar has no accounts, no ads and no trackers. Your progress stays on your device. The app sends only anonymous counts of how many players answer each question correctly, plus any question report you choose to send.</p>
+
+  <h2>What stays on your device</h2>
+  <p>Your XP, rank, streak, spaced-repetition history and settings are saved in the app's local storage on your phone or browser. They are never uploaded. You can erase them at any time with <em>Settings → Reset all progress</em>, or by clearing the app's data or uninstalling it.</p>
+
+  <h2>What is sent to our server</h2>
+  <table>
+    <tr><th>Data</th><th>When</th><th>What we keep</th></tr>
+    <tr><td>Answer results</td><td>After you answer a question</td><td>Only a running total per question (times seen, times answered correctly). Nothing about who answered, and no device ID.</td></tr>
+    <tr><td>Question reports</td><td>Only if you tap <em>Report</em> and send</td><td>The question ID, the reason you picked, the answer you chose, the content version, the date, and the note you type (up to 500 characters). Please don't put personal details in the note.</td></tr>
+    <tr><td>IP address (for abuse limits)</td><td>With each request</td><td>Not stored as is. We keep a one-way hash of it, mixed with a secret and the date, only to limit spam, and older days' hashes are cleared out regularly.</td></tr>
+  </table>
+  <p>The server is a Cloudflare Worker with a Cloudflare D1 database. Cloudflare processes requests on our behalf and may keep short technical logs (days, not months) to run the service. See <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare's privacy policy</a>.</p>
+
+  <h2>Content downloads</h2>
+  <p>To get new and corrected questions, the app downloads question packs from GitHub Pages. GitHub may log these requests like any website visit. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>. When you tap a question's source link (for example Wikipedia), that page opens in your browser and follows its own policy.</p>
+
+  <h2>What we don't do</h2>
+  <ul>
+    <li>No sign-in, name, email, phone number, contacts, location, camera or microphone.</li>
+    <li>No advertising or analytics SDKs, and no tracking across apps or websites.</li>
+    <li>We don't sell or share data. The per-question totals may be shown in the app (for example "71% of players got this right").</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>Ilm Safar is made for students preparing for entry tests and public service exams, and is not directed at children under 13.</p>
+
+  <h2>Your choices and deletion</h2>
+  <p>Because nothing we store is linked to you, we can't look up "your" data. To have a report you sent removed, open an issue on <a href="https://github.com/mateen47/ilm-safar/issues" rel="noopener">github.com/mateen47/ilm-safar/issues</a> and tell us the question and roughly what your note said.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, we'll update this page and its date.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about privacy: <a href="https://github.com/mateen47/ilm-safar/issues" rel="noopener">github.com/mateen47/ilm-safar/issues</a>.</p>
+</main>
+</body>
+</html>

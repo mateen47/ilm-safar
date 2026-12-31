@@ -1,7 +1,7 @@
 {
   "name": "ilm-safar",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "Ilm Safar - a 3D knowledge-runner for Pakistani competitive exams (PMS, CSS, ECAT, MDCAT).",
   "scripts": {
@@ -15,6 +15,7 @@
     "reports": "tsx scripts/reports.ts",
     "icon": "node scripts/make-icon.mjs",
     "android:build": "bash scripts/build-android.sh",
+    "android:release": "bash scripts/build-android.sh release",
     "android:open": "npx cap open android",
     "facts": "tsx scripts/update-facts.ts"
   },

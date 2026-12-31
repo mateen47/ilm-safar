@@ -93,7 +93,23 @@ function sourceLine(q: Question): string {
 const RUN_LEN = 10;
 
 const ui = $('#ui');
-const runner = new Runner($<HTMLCanvasElement>('#view'), $('#flash'));
+/** Some old phones and outdated Android System WebViews have no WebGL; without this check they'd see a blank screen. */
+function webglOk(): boolean {
+  try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); }
+  catch { return false; }
+}
+let runner!: Runner;
+let noGl = !webglOk();
+if (!noGl) {
+  try { runner = new Runner($<HTMLCanvasElement>('#view'), $('#flash')); }
+  catch { noGl = true; }
+}
+// The GPU can drop the 3D context (memory pressure, driver reset). Offer a reload instead of a frozen screen.
+$('#view').addEventListener('webglcontextlost', (e) => {
+  e.preventDefault();
+  show(`<div class="loading">The 3D view stopped. Your progress is saved.<br><button class="primary" id="reload">Restart</button></div>`, 'menu');
+  $('#reload').addEventListener('click', () => location.reload());
+});
 let content: LoadedContent;
 let profile: Profile = loadProfile();
 let exam: ExamDef | null = null;
@@ -384,6 +400,12 @@ function settings() {
         <p>${Object.keys(profile.cards).length} questions seen · best score ${profile.bestScore}</p>
         <button class="danger" id="reset">Reset all progress</button>
       </section>
+      <section>
+        <h2>About</h2>
+        <p>No accounts, ads or trackers. Your progress stays on this device; only anonymous per-question totals and reports you send leave it.
+          <a href="https://mateen47.github.io/ilm-safar/privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
+        <p><small>Urdu font: Noto Nastaliq Urdu (SIL Open Font License). Who's Who facts from Wikipedia (CC BY-SA), linked on each question. Content ${esc(content.manifest.updated)} · v${content.manifest.version}.</small></p>
+      </section>
     </main>`, 'menu');
   $('#back').addEventListener('click', () => (exam ? examScreen() : home()));
   $('#save').addEventListener('click', async () => {
@@ -441,6 +463,11 @@ if (Capacitor.isNativePlatform()) {
 
 // ---------------- boot ----------------
 (async () => {
+  if (noGl) {
+    show(`<div class="loading">This device can't show Ilm Safar's 3D graphics.<br>
+      <small>On Android, update <b>Android System WebView</b> and <b>Chrome</b> from the Play Store, then open the app again.</small></div>`, 'menu');
+    return;
+  }
   show('<div class="loading">Loading knowledge packs…</div>', 'menu');
   try {
     content = await loadContent();

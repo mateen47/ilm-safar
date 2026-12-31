@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "updated": "2026-12-31",
   "exams": [
     {
@@ -83,7 +83,7 @@
     {
       "id": "current-affairs",
       "file": "packs/current-affairs.json",
-      "version": 1
+      "version": 2
     },
     {
       "id": "islamiat",

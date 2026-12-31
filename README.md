@@ -120,6 +120,34 @@ Install on a phone: copy the APK across and open it (allow "install unknown apps
 
 Icon and splash: `npm run icon` redraws `assets/`, then run `npx capacitor-assets generate --android --assetPath assets`.
 
+### Play Store release
+
+**One time: create your upload key.** Run this yourself; it asks for a password, so pick a strong one and keep it in your password manager. `keytool` comes with the JDK (here `~/tools/jdk-21/bin/keytool` if it is not on your PATH):
+
+```bash
+mkdir -p ~/.config/ilm-safar && chmod 700 ~/.config/ilm-safar
+keytool -genkeypair -keystore ~/.config/ilm-safar/upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
+```
+
+Then create `~/.config/ilm-safar/keystore.properties` (`chmod 600` it) with:
+
+```
+storeFile=/home/YOU/.config/ilm-safar/upload.jks
+storePassword=...
+keyAlias=upload
+keyPassword=...
+```
+
+Back up `upload.jks` and the password somewhere safe (not in this repo). Enrol in **Play App Signing** when you create the app, so Google holds the real signing key and a lost upload key can be reset.
+
+**Each release:**
+
+1. Bump `version` in `package.json` (e.g. `1.0.0` → `1.0.1`). `versionCode` is derived from it (`1.0.1` → `10001`), and Play rejects a code it has already seen.
+2. `npm run android:release` → `ilm-safar-release.aab`.
+3. Upload it in Play Console. Use **Closed testing** first: new personal developer accounts need 12+ testers for 14 days before Production.
+
+Privacy policy URL for the listing: https://mateen47.github.io/ilm-safar/privacy.html. Data safety form: no data shared; "app activity" (answers, as anonymous counts) and "app feedback" (question reports with an optional note) are collected, not linked to the user, used for app functionality; data is encrypted in transit; users can't request deletion of what can't be tied to them, but can ask via GitHub issues.
+
 ## Roadmap
 
 - **More exams**: province-specific GK for job tests. Grow ECAT and MDCAT towards the full syllabus. Also numeric questions where the gates hold computed values.

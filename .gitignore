@@ -3,3 +3,8 @@ dist
 *.apk
 *.aab
 scripts/facts/.last-changes.md
+
+# Signing keys never belong in the repo
+*.jks
+*.keystore
+keystore.properties
