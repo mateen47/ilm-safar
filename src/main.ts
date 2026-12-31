@@ -2,6 +2,7 @@ import './style.css';
 import { Runner, NORMAL_MODE, type RunStats, type RunMode } from './game/runner';
 import { loadContent, getSource, setSource, type LoadedContent } from './content/loader';
 import type { ExamDef, Pack, Question } from './content/types';
+import { STUDY, matchUp, tugOfWar, climbK2, stopArcade, type StudyKind, type GameResult, type Answered as ArcadeAnswered } from './games/arcade';
 import { Capacitor } from '@capacitor/core';
 import { App as NativeApp } from '@capacitor/app';
 import {
@@ -119,7 +120,7 @@ if (import.meta.env.DEV) Object.assign(window, { __ilm: { get runner() { return 
 let profile: Profile = loadProfile();
 let exam: ExamDef | null = null;
 
-interface Answered { q: Question; chosen: number; correct: boolean }
+type Answered = ArcadeAnswered;
 interface RunCtx { title: string; color: string; answered: Answered[]; daily: boolean; day?: string; kind: Kind; mode: RunMode; again: () => void }
 
 // ---------------- game variants ----------------
@@ -135,7 +136,7 @@ const VARIANTS: Record<Exclude<Kind, 'normal'>, Variant> = {
   boss: { title: 'Boss Battle', icon: '👾', color: '#ff4dd2', blurb: 'Every right answer strikes the Guardian. 8 hits to win.',
     mode: { hearts: 3, freezeOnWrong: true, readK: 1, ramp: 0.6, bossHp: 8 } },
 };
-const bestKey = (kind: Kind, examId?: string) => `${kind}:${examId ?? 'all'}`;
+const bestKey = (kind: string, examId?: string) => `${kind}:${examId ?? 'all'}`;
 
 /** Endless question supply: weakest and unseen first, reshuffled each time the pool runs out. */
 function endless(pool: Question[]): { next: () => Question | undefined; first: Question[] } {
@@ -177,6 +178,7 @@ function packOfQuestion(qid: string): Pack | undefined {
 
 // ---------------- screens ----------------
 function show(html: string, cls = '') {
+  stopArcade();
   ui.className = cls;
   ui.innerHTML = html;
 }
@@ -251,6 +253,16 @@ function examScreen() {
             <b><i>${v.icon}</i> ${v.title}</b><span>${v.blurb}</span>${best ? `<em>Best ${best}</em>` : ''}</button>`;
         }).join('')}
       </div>
+      <h2>Study games</h2>
+      <div class="modes variants study">
+        ${(Object.keys(STUDY) as StudyKind[]).map((k) => {
+          const v = STUDY[k];
+          const b = k === 'tug' ? profile.best[bestKey('tug-hard', e.id)] : profile.best[bestKey(k, e.id)];
+          const label = !b ? '' : k === 'ladder' ? `Best ${b.toLocaleString('en-US')} m` : k === 'tug' ? `Beat Hard ${b}×` : `Best ${b}`;
+          return `<button class="mode variant" data-study="${k}" style="--c:${v.color}">
+            <b><i>${v.icon}</i> ${v.title}</b><span>${v.blurb}</span>${label ? `<em>${label}</em>` : ''}</button>`;
+        }).join('')}
+      </div>
       <h2>Subjects</h2>
       <div class="planets">
         ${packs.map((p) => `
@@ -277,6 +289,8 @@ function examScreen() {
     const v = VARIANTS[kind];
     b.addEventListener('click', () => startRun({ title: `${e.title} · ${v.title}`, color: v.color, pool: all, kind }));
   });
+  ui.querySelectorAll<HTMLButtonElement>('[data-study]').forEach((b) =>
+    b.addEventListener('click', () => startStudy(b.dataset.study as StudyKind)));
   ui.querySelectorAll<HTMLButtonElement>('[data-pack]').forEach((b) =>
     b.addEventListener('click', () => {
       const p = content.packs.get(b.dataset.pack!)!;
@@ -432,6 +446,85 @@ function hud(st: RunStats) {
   document.querySelector('.hud')?.classList.toggle('focusing', st.focusing);
 }
 
+function reviewHtml(list: Answered[]) {
+  return list.map((a) => {
+    const you = a.chosenText ?? a.q.options[a.chosen] ?? '';
+    return `
+          <details class="rv ${a.correct ? 'ok' : 'no'}${ur(a.q)}" ${a.correct ? '' : 'open'}>
+            <summary><span>${a.correct ? '✓' : '✕'}</span>${esc(a.q.q)}</summary>
+            ${a.correct || !you ? '' : `<div class="ins-row bad">You: ${esc(you)}</div>`}
+            <div class="ins-row good">Answer: ${esc(a.q.options[a.q.answer])}</div>
+            <p>${esc(a.q.explain)}</p>
+            ${a.q.hook ? `<p class="ins-hook">💡 ${esc(a.q.hook)}</p>` : ''}
+            ${sourceLine(a.q)}
+            ${statLine(a.q)}
+            <div class="rv-foot"><small>${esc(packOfQuestion(a.q.id)?.title ?? '')}</small>${reportBtn(a.q, a.chosen >= 0 ? a.chosen : undefined)}</div>
+          </details>`;
+  }).join('');
+}
+
+// ---------------- study games (2D) ----------------
+function startStudy(kind: StudyKind) {
+  const e = exam!;
+  const s = STUDY[kind];
+  const pool = packsOf(e).flatMap((p) => p.questions);
+  runner.stop();
+  runner.setAccent(s.color);
+  stats = {};
+  const ctx = {
+    pool, title: e.title, color: s.color,
+    render(html: string) { ui.className = 'menu arcade-on'; ui.innerHTML = html; ui.scrollTop = 0; return ui; },
+    quit: () => examScreen(),
+    answer(q: Question, correct: boolean) { record(profile, q.id, correct); queueAnswer(q.id, correct); saveProfile(profile); },
+    done: studyResults,
+    esc, ur,
+    pick: (n: number, keep?: (q: Question) => boolean) => pickRun(profile, keep ? pool.filter(keep) : pool, n).map(shuffleOptions),
+    stats: fetchStats,
+    best: (key: string) => profile.best[bestKey(key, e.id)] ?? 0,
+  };
+  if (kind === 'match') matchUp(ctx);
+  else if (kind === 'tug') tugOfWar(ctx);
+  else void climbK2(ctx);
+}
+
+function studyResults(r: GameResult) {
+  const s = STUDY[r.kind];
+  const key = bestKey(r.best.key, exam?.id);
+  const prev = profile.best[key] ?? 0;
+  const newBest = r.best.value > prev;
+  if (newBest) profile.best[key] = r.best.value;
+  const prevRank = rankFor(profile.xp, ladderFor(exam?.id)).name;
+  profile.xp += r.xp;
+  saveProfile(profile);
+  const newRank = rankFor(profile.xp, ladderFor(exam?.id)).name;
+  void flushAnswers();
+  stats = {};
+  void fetchStats(r.answered.map((a) => a.q.id)).then((x) => (stats = x));
+  const bestLine = newBest ? `<div class="promo">🏆 ${esc(r.best.text(r.best.value))}${r.kind === 'tug' ? '' : ' · new personal best'}</div>`
+    : prev && r.best.text(prev) ? `<div class="promo dim">${esc(r.best.text(prev))}</div>` : '';
+  show(`
+    <main class="results" style="--c:${s.color}">
+      <div class="res-card">
+        <div class="res-icon">${s.icon}</div>
+        <h1>${esc(r.headline)}</h1>
+        <div class="res-sub">${esc(exam?.title ?? '')} · ${esc(s.title)}</div>
+        <div class="res-stats">
+          ${r.stats.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}
+        </div>
+        <div class="promo">+${r.xp} XP</div>
+        ${bestLine}
+        ${newRank !== prevRank ? `<div class="promo">Promoted to <b>${esc(newRank)}</b></div>` : ''}
+        <div class="res-actions">
+          <button class="primary" id="again">Play again</button>
+          <button id="menu">Back to subjects</button>
+        </div>
+      </div>
+      ${r.answered.length ? `<h2>Review</h2><div class="review">${reviewHtml(r.answered)}</div>` : ''}
+    </main>`, 'menu');
+  $('#again').addEventListener('click', r.again);
+  $('#menu').addEventListener('click', () => (exam ? examScreen() : home()));
+}
+
 function results(st: RunStats, cleared: boolean) {
   const r = run!;
   const acc = st.index ? st.correct / st.index : 0;
@@ -476,17 +569,7 @@ function results(st: RunStats, cleared: boolean) {
       </div>
       <h2>Review</h2>
       <div class="review">
-        ${r.answered.map((a) => `
-          <details class="rv ${a.correct ? 'ok' : 'no'}${ur(a.q)}" ${a.correct ? '' : 'open'}>
-            <summary><span>${a.correct ? '✓' : '✕'}</span>${esc(a.q.q)}</summary>
-            ${a.correct ? '' : `<div class="ins-row bad">You: ${esc(a.q.options[a.chosen])}</div>`}
-            <div class="ins-row good">Answer: ${esc(a.q.options[a.q.answer])}</div>
-            <p>${esc(a.q.explain)}</p>
-            ${a.q.hook ? `<p class="ins-hook">💡 ${esc(a.q.hook)}</p>` : ''}
-            ${sourceLine(a.q)}
-            ${statLine(a.q)}
-            <div class="rv-foot"><small>${esc(packOfQuestion(a.q.id)?.title ?? '')}</small>${reportBtn(a.q, a.chosen)}</div>
-          </details>`).join('')}
+        ${reviewHtml(r.answered)}
       </div>
     </main>`, 'menu');
   document.getElementById('again')?.addEventListener('click', r.again);
