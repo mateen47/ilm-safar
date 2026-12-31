@@ -207,7 +207,7 @@ function header() {
 
 /** How each exam looks on the home screen. Titles and subtitles stay short for phones. */
 const EXAM_LOOK: Record<string, { icon: string; color: string; name?: string; short: string }> = {
-  pms: { icon: '🏛️', color: '#38e1ff', short: 'Provincial civil service · PPSC, SPSC…' },
+  pms: { icon: '🏛️', color: '#38e1ff', short: 'Provincial service · PPSC, SPSC, KPPSC, BPSC' },
   css: { icon: '🎖️', color: '#b388ff', short: 'Federal civil service · FPSC' },
   mdcat: { icon: '🩺', color: '#5cff9d', short: 'Medical & dental entry test' },
   ecat: { icon: '⚙️', color: '#ffa94d', short: 'UET engineering entry test' },
