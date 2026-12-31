@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "updated": "2026-12-30",
+  "version": 4,
+  "updated": "2026-12-31",
   "exams": [
     {
       "id": "pms",
@@ -10,6 +10,7 @@
       "packs": [
         "pak-affairs",
         "current-affairs",
+        "whos-who",
         "islamiat",
         "everyday-science",
         "english"
@@ -23,6 +24,7 @@
       "packs": [
         "pak-affairs",
         "current-affairs",
+        "whos-who",
         "islamiat",
         "everyday-science",
         "english"
@@ -101,6 +103,11 @@
       "id": "mdcat-reasoning",
       "file": "packs/mdcat-reasoning.json",
       "version": 1
+    },
+    {
+      "id": "whos-who",
+      "file": "packs/whos-who.json",
+      "version": 2
     }
   ]
 }
