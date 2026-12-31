@@ -39,7 +39,7 @@ export interface Ctx {
 export const STUDY: Record<StudyKind, { title: string; icon: string; color: string; blurb: string }> = {
   match: { title: 'Match Up', icon: '🧩', color: '#7c9cff', blurb: 'Link questions to answers. Classic, 90-second Rush or face-down Memory.' },
   tug: { title: 'Tug of War', icon: '🪢', color: '#ffa94d', blurb: 'Race Ustad Bot to the right answer. Single match, Best of 3 or Sudden death.' },
-  mock: { title: 'Mock Paper', icon: '📝', color: '#e0b973', blurb: 'A timed paper in exam format, past-paper style questions mixed with the rest. Marked at the end.' },
+  mock: { title: 'Mock Paper', icon: '📝', color: '#e0b973', blurb: 'Timed papers marked at the end, from a short 25-minute set to a full 2- or 3-hour sitting.' },
   ladder: { title: 'Climb K2', icon: '🏔️', color: '#5cff9d', blurb: '12 questions to 8,611 m, harder each step. Classic, Alpine style or Speed climb.' },
 };
 

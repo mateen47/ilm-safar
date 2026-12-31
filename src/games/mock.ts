@@ -4,10 +4,22 @@
 //   full    the exam's scaled-down format, about a minute a question
 //   half    half the length, same pace
 //   pp      past-paper style questions only
+//   long    full length: 1, 2 or 3 hours at 72 seconds a question
+// A paper in progress is saved after every answer, so a long one survives the app closing.
 import type { Question } from '../content/types';
 import { type Answered, type Ctx, chooser, every, frame, LETTERS, later, notEnough, onKey, shuffle, stopArcade } from './arcade';
 
-type MockV = 'full' | 'half' | 'pp';
+type MockV = 'full' | 'half' | 'pp' | 'long';
+/** Full-length papers give 72 seconds a question: 100 questions in 2 hours. */
+const LONG_PACE = 72;
+interface Saved { v: MockV; mins: number; qs: Question[]; chosen: number[]; flagged: number[]; deadline: number; startedAt: number; at: number; bestStreak: number }
+const saveKey = (exam: string) => `ilm.mock.${exam}`;
+function loadSaved(exam: string): Saved | null {
+  try { const s = JSON.parse(localStorage.getItem(saveKey(exam)) ?? 'null') as Saved | null; return s && Array.isArray(s.qs) && s.qs.length ? s : null; }
+  catch { return null; }
+}
+const clearSaved = (exam: string) => localStorage.removeItem(saveKey(exam));
+const bestId = (v: MockV, mins: number) => (v === 'long' ? `mock-long${mins}` : `mock-${v}`);
 /** Questions and minutes for a full mock of each exam: a scaled-down version of the real paper's pace. */
 const FORMAT: Record<string, { n: number; min: number }> = {
   css: { n: 40, min: 40 },
@@ -17,50 +29,88 @@ const FORMAT: Record<string, { n: number; min: number }> = {
   ecat: { n: 50, min: 50 },
 };
 const isPP = (q: Question) => q.id.startsWith('pp');
-const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, Math.floor(s % 60))).padStart(2, '0')}`;
+const pad = (n: number) => String(Math.max(0, Math.floor(n))).padStart(2, '0');
+/** m:ss, or h:mm:ss from an hour up. */
+const mmss = (s: number) => (s >= 3600 ? `${Math.floor(s / 3600)}:${pad((s % 3600) / 60)}:${pad(s % 60)}` : `${Math.floor(s / 60)}:${pad(s % 60)}`);
+const dur = (secs: number) => { const m = Math.round(secs / 60); return m >= 60 && m % 60 === 0 ? `${m / 60} hour${m === 60 ? '' : 's'}` : m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} minutes`; };
 
-function plan(ctx: Ctx, v: MockV) {
+function plan(ctx: Ctx, v: MockV, mins = 120) {
   const f = FORMAT[ctx.exam] ?? { n: 40, min: 40 };
+  if (v === 'long') {
+    const want = Math.round((mins * 60) / LONG_PACE);
+    const n = Math.min(want, ctx.pool.length);
+    return { n, secs: n === want ? mins * 60 : n * LONG_PACE }; // a smaller bank keeps the pace, not the clock
+  }
   const ppCount = ctx.pool.filter(isPP).length;
   if (v === 'pp') { const n = Math.min(25, ppCount); return { n, secs: Math.round(n * f.min / f.n * 60) }; }
   const n = Math.min(v === 'half' ? Math.round(f.n / 2) : f.n, ctx.pool.length);
   return { n, secs: Math.round(n * f.min / f.n * 60) };
 }
 
-export function mockPaper(ctx: Ctx, v?: MockV) {
+export function mockPaper(ctx: Ctx, v?: MockV, mins = 120, resume?: Saved) {
   stopArcade();
   if (!v) {
     const card = (id: MockV, name: string, blurb: string) => {
       const p = plan(ctx, id);
       const b = ctx.best(`mock-${id}`);
-      return { id, name, blurb: `${p.n} questions · ${Math.round(p.secs / 60)} minutes. ${blurb}`, best: b ? `Best ${b}%` : undefined };
+      return { id, name, blurb: `${p.n} questions · ${dur(p.secs)}. ${blurb}`, best: b ? `Best ${b}%` : undefined };
     };
-    return chooser(ctx, 'mock', [
-      card('full', '📝 Full paper', 'Past-paper style and the rest of the bank, mixed.'),
+    const saved = loadSaved(ctx.exam);
+    const list = [];
+    if (saved) {
+      const left = (saved.deadline - Date.now()) / 1000;
+      const done = saved.chosen.filter((c) => c >= 0).length;
+      list.push({ id: 'resume', name: '▶ Resume your paper',
+        blurb: left > 0 ? `${done} of ${saved.qs.length} answered · ${mmss(left)} left. The clock kept running while you were away, as in a real exam.`
+          : `Time ran out while you were away. Open it to see your marks for the ${done} you answered.` });
+    }
+    const lb = Math.max(ctx.best('mock-long60'), ctx.best('mock-long120'), ctx.best('mock-long180'));
+    list.push(
+      { id: 'long', name: '🕑 Full length', blurb: 'The real sitting: 1, 2 or 3 hours, about 100 questions in 2 hours. Saved as you go, so you can come back to it.', best: lb ? `Best ${lb}%` : undefined },
+      card('full', '📝 Short paper', 'Past-paper style and the rest of the bank, mixed.'),
       card('half', '⏳ Half paper', 'Same pace, half the length.'),
       card('pp', '📜 Past-paper set', 'Only past-paper style questions.'),
-    ], (id) => mockPaper(ctx, id as MockV),
-    '<p class="ar-lead">Answers are marked when you submit, like the real exam. Skip, flag and come back any time before the clock runs out.</p>');
+    );
+    return chooser(ctx, 'mock', list, (id) => {
+      if (id === 'resume') { const sv = loadSaved(ctx.exam); return sv ? mockPaper(ctx, sv.v, sv.mins, sv) : mockPaper(ctx); }
+      if (id === 'long') return longChooser(ctx);
+      mockPaper(ctx, id as MockV);
+    },
+    `<p class="ar-lead">Answers are marked when you submit, like the real exam. Skip, flag and come back any time before the clock runs out.${saved ? ' Starting a new paper replaces the one you left.' : ''}</p>`);
   }
 
-  const { n, secs } = plan(ctx, v);
   let qs: Question[];
-  if (v === 'pp') qs = ctx.pick(n, isPP);
-  else {
-    // About 40% past-paper style, the rest from the subject banks (weak and due questions first).
-    const pp = ctx.pick(Math.round(n * 0.4), isPP);
-    const ids = new Set(pp.map((q) => q.id));
-    qs = shuffle([...pp, ...ctx.pick(n - pp.length, (q) => !ids.has(q.id))]);
+  let secs: number;
+  if (resume) {
+    qs = resume.qs;
+    secs = Math.round((resume.deadline - resume.startedAt) / 1000);
+  } else {
+    const p = plan(ctx, v, mins);
+    secs = p.secs;
+    const n = p.n;
+    if (v === 'pp') qs = ctx.pick(n, isPP);
+    else {
+      // About 40% past-paper style, the rest from the subject banks (weak and due questions first).
+      const pp = ctx.pick(Math.round(n * 0.4), isPP);
+      const ids = new Set(pp.map((q) => q.id));
+      qs = shuffle([...pp, ...ctx.pick(n - pp.length, (q) => !ids.has(q.id))]);
+    }
   }
   if (qs.length < 5) return notEnough(ctx, 'mock');
   const N = qs.length;
   const pace = secs / N; // seconds a question at the paper's pace
-  const chosen: number[] = qs.map(() => -1);
-  const flagged = new Set<number>();
-  const deadline = Date.now() + secs * 1000;
-  const startedAt = Date.now();
-  let at = 0, shownAt = Date.now(), streak = 0, bestStreak = 0, over = false;
+  const chosen: number[] = resume ? resume.chosen.slice() : qs.map(() => -1);
+  const flagged = new Set<number>(resume?.flagged ?? []);
+  const startedAt = resume?.startedAt ?? Date.now();
+  const deadline = resume?.deadline ?? startedAt + secs * 1000;
+  let at = resume?.at ?? 0, shownAt = Date.now(), streak = 0, bestStreak = resume?.bestStreak ?? 0, over = false;
   const hit = new Set<number>(); // milestones already celebrated
+  if (resume) for (const m of [0.25, 0.5, 0.75, 1]) if (chosen.filter((c) => c >= 0).length / N >= m) hit.add(m);
+  const save = () => {
+    if (over) return;
+    const st: Saved = { v, mins, qs, chosen, flagged: [...flagged], deadline, startedAt, at, bestStreak };
+    try { localStorage.setItem(saveKey(ctx.exam), JSON.stringify(st)); } catch { /* storage full: the paper still runs */ }
+  };
 
   const el = frame(ctx, 'mock', `
     <div class="mk">
@@ -77,7 +127,7 @@ export function mockPaper(ctx: Ctx, v?: MockV) {
       <div class="mk-toast" id="mk-toast"></div>
       <div class="mk-fx" id="mk-fx"></div>
     </div>`,
-  `<div class="ar-meta"><span class="mk-streak" id="mk-s"></span><span id="mk-t">${mmss(secs)}</span><button class="primary mk-submit" id="mk-submit">Submit</button></div>`);
+  `<div class="ar-meta"><span class="mk-streak" id="mk-s"></span><span id="mk-t">${mmss(Math.max(0, (deadline - Date.now()) / 1000))}</span><button class="primary mk-submit" id="mk-submit">Submit</button></div>`);
   const $ = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
 
   const toast = (msg: string, big = false) => {
@@ -113,6 +163,7 @@ export function mockPaper(ctx: Ctx, v?: MockV) {
     s.textContent = streak >= 3 ? `🔥 On pace ×${streak}` : '';
     el.querySelector('.mk')!.classList.toggle('glow', streak >= 3);
     $('#mk-submit').classList.toggle('pulse', done === N);
+    save();
   }
 
   function go(i: number) {
@@ -182,6 +233,7 @@ export function mockPaper(ctx: Ctx, v?: MockV) {
     if (over) return;
     over = true;
     stopArcade();
+    clearSaved(ctx.exam);
     const answered: Answered[] = qs.map((q, i) => ({ q, chosen: chosen[i], correct: chosen[i] === q.answer }));
     for (const a of answered) if (a.chosen >= 0) ctx.answer(a.q, a.correct);
     const right = answered.filter((a) => a.correct).length;
@@ -202,14 +254,15 @@ export function mockPaper(ctx: Ctx, v?: MockV) {
           <b data-count="${pct}">0</b><small>%</small>
         </div>
         <div class="mk-fx end" data-burst="${pct >= 60 ? 90 : pct >= 40 ? 50 : 25}"></div>`,
-      best: { key: `mock-${v}`, value: pct, text: (x) => `Best ${x}%` },
-      again: () => mockPaper(ctx, v),
+      best: { key: bestId(v!, mins), value: pct, text: (x) => `Best ${x}%` },
+      again: () => mockPaper(ctx, v, mins),
     });
   }
 
   function leave() {
-    if (answeredCount() === 0) { stopArcade(); ctx.quit(); return; }
-    confirmBox(`Leave this paper? ${answeredCount() === 1 ? 'Your answer' : `Your ${answeredCount()} answers`} won't be marked.`, 'Leave', () => { over = true; stopArcade(); ctx.quit(); });
+    if (answeredCount() === 0) { over = true; clearSaved(ctx.exam); stopArcade(); ctx.quit(); return; }
+    // Leaving keeps the paper: Resume picks it up, and the clock keeps running as in a real exam.
+    confirmBox('Leave for now? Your paper is saved and the clock keeps running. Resume it from Mock Paper.', 'Leave', () => { save(); over = true; stopArcade(); ctx.quit(); });
   }
 
   function confirmBox(msg: string, yes: string, ok: () => void) {
@@ -248,11 +301,27 @@ export function mockPaper(ctx: Ctx, v?: MockV) {
     t.textContent = mmss(Math.max(0, left));
     t.classList.toggle('warn', left <= 300 && left > 60);
     t.classList.toggle('low', left <= 60);
+    if (left <= 1800 && secs > 3600 && !hit.has(-1800)) { hit.add(-1800); toast('30 minutes left'); }
     if (left <= 300 && secs > 600 && !hit.has(-300)) { hit.add(-300); toast('5 minutes left'); }
     if (left <= 60 && !hit.has(-60)) { hit.add(-60); toast('1 minute left'); }
     if (left <= 0) submit(true);
   }, 500);
   draw();
+}
+
+/** Full length: pick the sitting's length. */
+function longChooser(ctx: Ctx) {
+  const opt = (m: number, note: string) => {
+    const p = plan(ctx, 'long', m);
+    const b = ctx.best(`mock-long${m}`);
+    return { id: String(m), name: `🕑 ${dur(m * 60)}`, blurb: `${p.n} questions in ${dur(p.secs)}.${note}`, best: b ? `Best ${b}%` : undefined };
+  };
+  chooser(ctx, 'mock', [
+    opt(120, ''),
+    opt(60, ''),
+    opt(180, ''),
+  ], (id) => mockPaper(ctx, 'long', Number(id)),
+  '<p class="ar-lead">72 seconds a question. The clock keeps running if you leave, so pick a time when you can sit through it. Your answers are saved as you go.</p>');
 }
 
 /** Animates a results card's Mock Paper hero: counts the score up and fires the finish burst. */

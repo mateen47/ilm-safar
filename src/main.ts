@@ -241,7 +241,7 @@ function gameBest(k: StudyKind | 'run', examId: string): string {
   if (k === 'run') { const n = Math.max(0, ...(Object.keys(VARIANTS) as string[]).map(b)); return n ? `Best ${n}` : ''; }
   if (k === 'ladder') { const n = Math.max(b('ladder'), b('ladder-alpine'), b('ladder-speed')); return n ? `Best ${n.toLocaleString('en-US')} m` : ''; }
   if (k === 'tug') { const n = b('tug-hard'); return n ? `Beat Hard ${n}×` : ''; }
-  if (k === 'mock') { const n = Math.max(b('mock-full'), b('mock-half'), b('mock-pp')); return n ? `Best ${n}%` : ''; }
+  if (k === 'mock') { const n = Math.max(b('mock-full'), b('mock-half'), b('mock-pp'), b('mock-long60'), b('mock-long120'), b('mock-long180')); return n ? `Best ${n}%` : ''; }
   const n = b('match'); return n ? `Best ${n}` : '';
 }
 
