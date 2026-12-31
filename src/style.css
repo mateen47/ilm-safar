@@ -146,7 +146,13 @@ button { -webkit-tap-highlight-color: transparent; }
 .hint { text-align: center; color: var(--dim); font-size: 12px; opacity: .7; }
 @media (pointer: coarse) { .hint { display: none; } }
 
-.insight { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(3,5,15,.55); backdrop-filter: blur(3px); padding: 16px; }
+.insight { position: absolute; inset: 0; display: flex; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+  background: rgba(3,5,15,.55); backdrop-filter: blur(3px); padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); }
+/* margin:auto centres the card when it fits and lets it start at the top (and scroll) when it doesn't. */
+.insight .ins-card { margin: auto; }
+/* Continue stays on screen even when a long explanation makes the card taller than the phone. */
+.ins-card #cont { position: sticky; bottom: 0; box-shadow: 0 -10px 18px 6px var(--panel); }
+@media (pointer: coarse) { .ins-card #cont small { display: none; } }
 .insight.hidden { display: none; }
 .ins-card { max-width: 560px; width: 100%; background: var(--panel); border: 1px solid var(--gold); border-radius: 22px; padding: 24px;
   box-shadow: 0 0 80px rgba(255,209,102,.25); animation: pop .3s ease-out; }

@@ -51,19 +51,35 @@ export function gateTexture(i: number, text: string, color: string): THREE.Canva
   const rtl = /[\u0600-\u06FF]/.test(text);
   ctx.direction = rtl ? 'rtl' : 'ltr';
   const lhK = rtl ? 1.7 : 1.15;
+  // Shrink until the lines fit both the height and the width of the panel. Checking height alone let a short
+  // answer with one long word ("Khaliquzzaman") pass at full size and run off both edges.
+  const maxW = W - 70, maxH = H - 165;
   let size = 132;
   let lines: string[] = [];
+  let widest = 0;
   for (; size >= 34; size -= 2) {
     ctx.font = `700 ${size}px Urdu, system-ui, sans-serif`;
-    lines = wrap(ctx, text, W - 70);
-    if (lines.length * size * lhK <= H - 165) break;
+    lines = wrap(ctx, text, maxW);
+    widest = Math.max(...lines.map((l) => ctx.measureText(l).width));
+    if (lines.length * size * lhK <= maxH && widest <= maxW) break;
   }
+  if (size < 34) size = 34;
   const lh = size * lhK;
-  const top = 145 + (H - 165 - lines.length * lh) / 2 + lh / 2;
+  const top = 145 + (maxH - lines.length * lh) / 2 + lh / 2;
   ctx.lineWidth = 6;
   ctx.strokeStyle = 'rgba(0,0,0,0.8)';
   ctx.lineJoin = 'round';
-  lines.forEach((l, k) => { ctx.strokeText(l, W / 2, top + k * lh); ctx.fillText(l, W / 2, top + k * lh); });
+  lines.forEach((l, k) => {
+    // Last resort for a single word too long even at the smallest size: squeeze that line sideways to fit.
+    const lw = ctx.measureText(l).width;
+    const sx = lw > maxW ? maxW / lw : 1;
+    ctx.save();
+    ctx.translate(W / 2, top + k * lh);
+    ctx.scale(sx, 1);
+    ctx.strokeText(l, 0, 0);
+    ctx.fillText(l, 0, 0);
+    ctx.restore();
+  });
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
