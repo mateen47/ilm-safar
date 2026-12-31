@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "updated": "2026-12-31",
   "exams": [
     {
@@ -57,8 +57,8 @@
     },
     {
       "id": "nts",
-      "title": "NTS / PPSC GK",
-      "subtitle": "General knowledge for one-paper jobs tests",
+      "title": "PPSC / FPSC / NTS Job Tests",
+      "subtitle": "One-paper general knowledge MCQ tests for government jobs (Naib Tehsildar, Sub-Inspector, Assistant, Lecturer…)",
       "status": "soon",
       "packs": []
     }

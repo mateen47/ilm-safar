@@ -121,7 +121,7 @@ Icon and splash: `npm run icon` redraws `assets/`, then run `npx capacitor-asset
 
 ## Roadmap
 
-- **More exams**: NTS/PPSC GK. Grow ECAT and MDCAT towards the full syllabus. Also numeric questions where the gates hold computed values.
+- **More exams**: PPSC / FPSC / NTS job tests (one-paper GK). Grow ECAT and MDCAT towards the full syllabus. Also numeric questions where the gates hold computed values.
 - **Concept scenes**: short interactive 3D models shown in the Insight card (cell organelles, projectile motion, a map of 1947 boundaries).
 - **Essay practice** (needs a backend and an AI model): a timed outline builder (thesis, arguments, counter-arguments, conclusion), then rubric feedback in the style of the CSS/PMS examiner reports. Covers structure, argument, evidence, language and relevance.
 - **Interview practice** (needs a backend):
