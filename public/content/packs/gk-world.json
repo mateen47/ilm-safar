@@ -1,0 +1,273 @@
+{
+  "id": "gk-world",
+  "title": "World GK",
+  "icon": "🗺️",
+  "color": "#ff8a65",
+  "reviewed": "2026-12-31",
+  "questions": [
+    {
+      "id": "gk-001",
+      "q": "The largest ocean in the world is the:",
+      "options": [
+        "Pacific Ocean",
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Arctic Ocean"
+      ],
+      "answer": 0,
+      "explain": "The Pacific covers about a third of Earth's surface, more than all land combined. The Atlantic is second."
+    },
+    {
+      "id": "gk-002",
+      "q": "The largest country in the world by area is:",
+      "options": [
+        "Russia",
+        "Canada",
+        "China",
+        "United States"
+      ],
+      "answer": 0,
+      "explain": "Russia spans about 17.1 million km² across Europe and Asia, nearly twice the size of Canada, which is second."
+    },
+    {
+      "id": "gk-003",
+      "q": "The smallest country in the world is:",
+      "options": [
+        "Vatican City",
+        "Monaco",
+        "San Marino",
+        "Maldives"
+      ],
+      "answer": 0,
+      "explain": "Vatican City, inside Rome, covers about 0.44 km². Monaco is the second smallest."
+    },
+    {
+      "id": "gk-004",
+      "q": "The capital of Australia is:",
+      "options": [
+        "Canberra",
+        "Sydney",
+        "Melbourne",
+        "Perth"
+      ],
+      "answer": 0,
+      "explain": "Canberra was purpose-built as a compromise between rivals Sydney and Melbourne, the two largest cities."
+    },
+    {
+      "id": "gk-005",
+      "q": "The capital of Canada is:",
+      "options": [
+        "Ottawa",
+        "Toronto",
+        "Montreal",
+        "Vancouver"
+      ],
+      "answer": 0,
+      "explain": "Ottawa, in Ontario. Toronto is the largest city, a common trap."
+    },
+    {
+      "id": "gk-006",
+      "q": "The capital of Turkey (Türkiye) is:",
+      "options": [
+        "Ankara",
+        "Istanbul",
+        "Izmir",
+        "Konya"
+      ],
+      "answer": 0,
+      "explain": "Atatürk made Ankara the capital in 1923. Istanbul is the largest city and was the Ottoman capital."
+    },
+    {
+      "id": "gk-007",
+      "q": "The currency of Japan is the:",
+      "options": [
+        "Yen",
+        "Yuan",
+        "Won",
+        "Ringgit"
+      ],
+      "answer": 0,
+      "explain": "Yen: Japan. Yuan (renminbi): China. Won: South and North Korea. Ringgit: Malaysia."
+    },
+    {
+      "id": "gk-008",
+      "q": "The United Nations was founded in:",
+      "options": [
+        "1945",
+        "1919",
+        "1948",
+        "1939"
+      ],
+      "answer": 0,
+      "explain": "The UN Charter came into force on 24 October 1945, now UN Day. 1919 is the League of Nations; 1948 the Universal Declaration of Human Rights."
+    },
+    {
+      "id": "gk-009",
+      "q": "The International Court of Justice is located in:",
+      "options": [
+        "The Hague",
+        "Geneva",
+        "New York",
+        "Vienna"
+      ],
+      "answer": 0,
+      "explain": "The ICJ, the UN's main court, sits in the Peace Palace in The Hague, Netherlands. It is the only main UN organ not in New York."
+    },
+    {
+      "id": "gk-010",
+      "q": "The Suez Canal connects the:",
+      "options": [
+        "Mediterranean Sea and Red Sea",
+        "Atlantic and Pacific Oceans",
+        "Black Sea and Mediterranean Sea",
+        "Red Sea and Arabian Sea"
+      ],
+      "answer": 0,
+      "explain": "The Suez Canal in Egypt (opened 1869) links the Mediterranean to the Red Sea. The Panama Canal links the Atlantic and Pacific."
+    },
+    {
+      "id": "gk-011",
+      "q": "The Strait of Gibraltar separates:",
+      "options": [
+        "Europe and Africa",
+        "Asia and Europe",
+        "Asia and Africa",
+        "North and South America"
+      ],
+      "answer": 0,
+      "explain": "It lies between Spain and Morocco, joining the Atlantic to the Mediterranean. The Bosporus separates Europe and Asia."
+    },
+    {
+      "id": "gk-012",
+      "q": "The largest hot desert in the world is the:",
+      "options": [
+        "Sahara",
+        "Thar",
+        "Gobi",
+        "Kalahari"
+      ],
+      "answer": 0,
+      "explain": "The Sahara in North Africa covers about 9 million km². Counting cold deserts, Antarctica is the largest. The Thar lies in Pakistan and India."
+    },
+    {
+      "id": "gk-013",
+      "q": "The largest lake in the world by area is the:",
+      "options": [
+        "Caspian Sea",
+        "Lake Superior",
+        "Lake Victoria",
+        "Lake Baikal"
+      ],
+      "answer": 0,
+      "explain": "The Caspian Sea, bordered by Russia, Kazakhstan, Turkmenistan, Iran and Azerbaijan. Baikal is the deepest lake."
+    },
+    {
+      "id": "gk-014",
+      "q": "The deepest known point in the oceans is the:",
+      "options": [
+        "Mariana Trench",
+        "Java Trench",
+        "Puerto Rico Trench",
+        "Tonga Trench"
+      ],
+      "answer": 0,
+      "explain": "The Challenger Deep in the Mariana Trench (western Pacific) is nearly 11,000 m deep, deeper than Everest is tall."
+    },
+    {
+      "id": "gk-015",
+      "q": "The largest continent by area is:",
+      "options": [
+        "Asia",
+        "Africa",
+        "North America",
+        "Europe"
+      ],
+      "answer": 0,
+      "explain": "Asia covers about 30% of Earth's land and holds about 60% of its people. Africa is second."
+    },
+    {
+      "id": "gk-016",
+      "q": "Which country is called the \"Land of the Rising Sun\"?",
+      "options": [
+        "Japan",
+        "China",
+        "South Korea",
+        "Thailand"
+      ],
+      "answer": 0,
+      "explain": "Japan's own name, Nihon, means \"origin of the sun\", as it lies east of mainland Asia."
+    },
+    {
+      "id": "gk-017",
+      "q": "The longest river in Asia is the:",
+      "options": [
+        "Yangtze",
+        "Indus",
+        "Ganges",
+        "Mekong"
+      ],
+      "answer": 0,
+      "explain": "The Yangtze in China, about 6,300 km, is the third longest in the world after the Nile and the Amazon."
+    },
+    {
+      "id": "gk-018",
+      "q": "The world's second-highest mountain, K2, lies in the:",
+      "options": [
+        "Karakoram range",
+        "Himalaya range",
+        "Hindu Kush range",
+        "Pamir range"
+      ],
+      "answer": 0,
+      "explain": "K2 (8,611 m) is on the Pakistan-China border in the Karakoram, in Gilgit-Baltistan. Everest is in the Himalaya."
+    },
+    {
+      "id": "gk-019",
+      "q": "The headquarters of the International Committee of the Red Cross is in:",
+      "options": [
+        "Geneva",
+        "Paris",
+        "London",
+        "Brussels"
+      ],
+      "answer": 0,
+      "explain": "The ICRC was founded in Geneva in 1863. Many UN agencies, such as WHO, are also based in Geneva."
+    },
+    {
+      "id": "gk-020",
+      "q": "The European Union's main institutions are based in:",
+      "options": [
+        "Brussels",
+        "Paris",
+        "Berlin",
+        "Rome"
+      ],
+      "answer": 0,
+      "explain": "The European Commission and Council sit in Brussels, Belgium. NATO's headquarters is also in Brussels."
+    },
+    {
+      "id": "gk-021",
+      "q": "The Great Barrier Reef lies off the coast of:",
+      "options": [
+        "Australia",
+        "Indonesia",
+        "Brazil",
+        "South Africa"
+      ],
+      "answer": 0,
+      "explain": "Off Queensland, Australia: the world's largest coral reef system, over 2,000 km long."
+    },
+    {
+      "id": "gk-022",
+      "q": "The Olympic Games are held every:",
+      "options": [
+        "4 years",
+        "2 years",
+        "3 years",
+        "5 years"
+      ],
+      "answer": 0,
+      "explain": "Summer and Winter Games each come every 4 years, staggered so one of them is held every 2 years."
+    }
+  ]
+}

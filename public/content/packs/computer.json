@@ -1,0 +1,249 @@
+{
+  "id": "computer",
+  "title": "Computer Basics",
+  "icon": "💻",
+  "color": "#64b5f6",
+  "reviewed": "2026-12-31",
+  "questions": [
+    {
+      "id": "cs-001",
+      "q": "CPU stands for:",
+      "options": [
+        "Central Processing Unit",
+        "Central Program Unit",
+        "Computer Personal Unit",
+        "Control Processing Utility"
+      ],
+      "answer": 0,
+      "explain": "The CPU carries out program instructions. It is often called the brain of the computer."
+    },
+    {
+      "id": "cs-002",
+      "q": "One byte is equal to:",
+      "options": [
+        "8 bits",
+        "4 bits",
+        "16 bits",
+        "1024 bits"
+      ],
+      "answer": 0,
+      "explain": "A bit is a single 0 or 1. Eight bits make a byte, enough to store one English character."
+    },
+    {
+      "id": "cs-003",
+      "q": "Which memory loses its data when the power is switched off?",
+      "options": [
+        "RAM",
+        "ROM",
+        "Hard disk",
+        "USB flash drive"
+      ],
+      "answer": 0,
+      "explain": "RAM is volatile: working memory that empties at shutdown. ROM, hard disks and flash drives keep their data."
+    },
+    {
+      "id": "cs-004",
+      "q": "The keyboard shortcut Ctrl + Z is used to:",
+      "options": [
+        "Undo",
+        "Paste",
+        "Save",
+        "Select all"
+      ],
+      "answer": 0,
+      "explain": "Ctrl + Z undoes the last action. Ctrl + V pastes, Ctrl + S saves, and Ctrl + A selects all."
+    },
+    {
+      "id": "cs-005",
+      "q": "Which of these is an operating system?",
+      "options": [
+        "Windows",
+        "MS Word",
+        "Google Chrome",
+        "MS Excel"
+      ],
+      "answer": 0,
+      "explain": "An operating system runs the computer and other programs. Windows, Linux, macOS and Android are examples; the rest are applications."
+    },
+    {
+      "id": "cs-006",
+      "q": "Which of these is an input device?",
+      "options": [
+        "Keyboard",
+        "Monitor",
+        "Printer",
+        "Speaker"
+      ],
+      "answer": 0,
+      "explain": "Input devices send data into the computer (keyboard, mouse, scanner). Monitors, printers and speakers are output devices."
+    },
+    {
+      "id": "cs-007",
+      "q": "URL stands for:",
+      "options": [
+        "Uniform Resource Locator",
+        "Universal Reference Link",
+        "Uniform Routing Line",
+        "User Resource Locator"
+      ],
+      "answer": 0,
+      "explain": "A URL is a web address, such as https://www.example.com."
+    },
+    {
+      "id": "cs-008",
+      "q": "HTTP stands for:",
+      "options": [
+        "HyperText Transfer Protocol",
+        "High Transfer Text Protocol",
+        "HyperText Transmission Program",
+        "Home Tool Transfer Protocol"
+      ],
+      "answer": 0,
+      "explain": "HTTP is the protocol web pages are sent with. HTTPS is its encrypted (secure) version."
+    },
+    {
+      "id": "cs-009",
+      "q": "MS Excel is mainly used for:",
+      "options": [
+        "Spreadsheets",
+        "Presentations",
+        "Word processing",
+        "Sending email"
+      ],
+      "answer": 0,
+      "explain": "Excel: spreadsheets (rows, columns, formulas). PowerPoint: presentations. Word: documents. Outlook: email."
+    },
+    {
+      "id": "cs-010",
+      "q": "In email, BCC stands for:",
+      "options": [
+        "Blind Carbon Copy",
+        "Basic Carbon Copy",
+        "Blind Common Copy",
+        "Back Copy Code"
+      ],
+      "answer": 0,
+      "explain": "BCC recipients get the email but are hidden from the other recipients. CC recipients are visible to all."
+    },
+    {
+      "id": "cs-011",
+      "q": "A computer virus is:",
+      "options": [
+        "A harmful program",
+        "A hardware fault",
+        "A type of cable",
+        "A dust problem"
+      ],
+      "answer": 0,
+      "explain": "A virus is malicious software that copies itself and damages files or steals data. Antivirus software detects and removes it."
+    },
+    {
+      "id": "cs-012",
+      "q": "The file extension .pdf stands for:",
+      "options": [
+        "Portable Document Format",
+        "Printed Document File",
+        "Public Data Format",
+        "Personal Document File"
+      ],
+      "answer": 0,
+      "explain": "Adobe created the PDF format so a document looks the same on any device or printer."
+    },
+    {
+      "id": "cs-013",
+      "q": "Which of these is NOT a web browser?",
+      "options": [
+        "MS Excel",
+        "Google Chrome",
+        "Mozilla Firefox",
+        "Microsoft Edge"
+      ],
+      "answer": 0,
+      "explain": "Chrome, Firefox and Edge open websites. Excel is a spreadsheet program."
+    },
+    {
+      "id": "cs-014",
+      "q": "Who is known as the \"father of the computer\"?",
+      "options": [
+        "Charles Babbage",
+        "Bill Gates",
+        "Alan Turing",
+        "Tim Berners-Lee"
+      ],
+      "answer": 0,
+      "explain": "Babbage designed the Analytical Engine in the 1830s, a mechanical general-purpose computer. Tim Berners-Lee invented the World Wide Web."
+    },
+    {
+      "id": "cs-015",
+      "q": "Which is the largest unit of storage?",
+      "options": [
+        "Terabyte (TB)",
+        "Gigabyte (GB)",
+        "Megabyte (MB)",
+        "Kilobyte (KB)"
+      ],
+      "answer": 0,
+      "explain": "KB < MB < GB < TB, each about 1024 times the one before."
+    },
+    {
+      "id": "cs-016",
+      "q": "The binary number system uses the digits:",
+      "options": [
+        "0 and 1",
+        "0 to 9",
+        "1 and 2",
+        "0 to 7"
+      ],
+      "answer": 0,
+      "explain": "Binary is base 2, matching the off/on states of electronic circuits. 0 to 7 is octal and 0 to 9 is decimal."
+    },
+    {
+      "id": "cs-017",
+      "q": "Which of these is software?",
+      "options": [
+        "MS Word",
+        "Mouse",
+        "RAM",
+        "Hard disk"
+      ],
+      "answer": 0,
+      "explain": "Software is programs and instructions. The mouse, RAM and hard disk are physical parts: hardware."
+    },
+    {
+      "id": "cs-018",
+      "q": "LAN stands for:",
+      "options": [
+        "Local Area Network",
+        "Large Area Network",
+        "Long Access Network",
+        "Linked Area Node"
+      ],
+      "answer": 0,
+      "explain": "A LAN connects computers in one building or campus. A WAN (Wide Area Network) covers cities or countries; the internet is the biggest."
+    },
+    {
+      "id": "cs-019",
+      "q": "The keyboard shortcut Ctrl + C is used to:",
+      "options": [
+        "Copy",
+        "Cut",
+        "Close",
+        "Centre text"
+      ],
+      "answer": 0,
+      "explain": "Ctrl + C copies the selection; Ctrl + X cuts it; Ctrl + V pastes it."
+    },
+    {
+      "id": "cs-020",
+      "q": "Which device connects a home network to the internet and shares Wi-Fi?",
+      "options": [
+        "Router",
+        "Monitor",
+        "Scanner",
+        "Projector"
+      ],
+      "answer": 0,
+      "explain": "A router directs data between your devices and the internet service provider, often providing Wi-Fi too."
+    }
+  ]
+}

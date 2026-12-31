@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "updated": "2026-12-31",
   "exams": [
     {
@@ -59,8 +59,18 @@
       "id": "nts",
       "title": "PPSC / FPSC / NTS Job Tests",
       "subtitle": "One-paper general knowledge MCQ tests for government jobs (Naib Tehsildar, Sub-Inspector, Assistant, Lecturer…)",
-      "status": "soon",
-      "packs": []
+      "status": "live",
+      "packs": [
+        "gk-world",
+        "pak-affairs",
+        "current-affairs",
+        "whos-who",
+        "islamiat",
+        "everyday-science",
+        "basic-maths",
+        "computer",
+        "english"
+      ]
     }
   ],
   "packs": [
@@ -127,6 +137,21 @@
     {
       "id": "ecat-chemistry",
       "file": "packs/ecat-chemistry.json",
+      "version": 1
+    },
+    {
+      "id": "gk-world",
+      "file": "packs/gk-world.json",
+      "version": 1
+    },
+    {
+      "id": "basic-maths",
+      "file": "packs/basic-maths.json",
+      "version": 1
+    },
+    {
+      "id": "computer",
+      "file": "packs/computer.json",
       "version": 1
     }
   ]

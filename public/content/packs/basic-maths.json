@@ -1,0 +1,249 @@
+{
+  "id": "basic-maths",
+  "title": "Basic Maths & Reasoning",
+  "icon": "🧮",
+  "color": "#c6ff00",
+  "reviewed": "2026-12-31",
+  "questions": [
+    {
+      "id": "bm-001",
+      "q": "15% of 200 is:",
+      "options": [
+        "30",
+        "15",
+        "20",
+        "35"
+      ],
+      "answer": 0,
+      "explain": "15/100 × 200 = 30. Shortcut: 10% is 20 and 5% is 10."
+    },
+    {
+      "id": "bm-002",
+      "q": "The average of 10, 20, 30 and 40 is:",
+      "options": [
+        "25",
+        "20",
+        "30",
+        "100"
+      ],
+      "answer": 0,
+      "explain": "Sum ÷ count = 100 ÷ 4 = 25."
+    },
+    {
+      "id": "bm-003",
+      "q": "A shirt costs Rs 800. Sold at 25% profit, its selling price is:",
+      "options": [
+        "Rs 1,000",
+        "Rs 825",
+        "Rs 900",
+        "Rs 1,025"
+      ],
+      "answer": 0,
+      "explain": "Profit = 25% of 800 = 200, so the selling price is 800 + 200 = Rs 1,000."
+    },
+    {
+      "id": "bm-004",
+      "q": "Simple interest on Rs 5,000 at 10% per year for 2 years is:",
+      "options": [
+        "Rs 1,000",
+        "Rs 500",
+        "Rs 1,050",
+        "Rs 2,000"
+      ],
+      "answer": 0,
+      "explain": "SI = P × R × T / 100 = 5000 × 10 × 2 / 100 = Rs 1,000. (Compound interest would be Rs 1,050.)"
+    },
+    {
+      "id": "bm-005",
+      "q": "6 workers finish a job in 10 days. How long will 12 workers take?",
+      "options": [
+        "5 days",
+        "20 days",
+        "8 days",
+        "12 days"
+      ],
+      "answer": 0,
+      "explain": "Inverse proportion: total work = 6 × 10 = 60 worker-days. 60 ÷ 12 = 5 days."
+    },
+    {
+      "id": "bm-006",
+      "q": "What comes next: 2, 6, 12, 20, 30, …?",
+      "options": [
+        "42",
+        "40",
+        "36",
+        "44"
+      ],
+      "answer": 0,
+      "explain": "The gaps are 4, 6, 8, 10, so the next gap is 12: 30 + 12 = 42. (These are 1×2, 2×3, 3×4… and 6×7 = 42.)"
+    },
+    {
+      "id": "bm-007",
+      "q": "The LCM of 12 and 18 is:",
+      "options": [
+        "36",
+        "6",
+        "72",
+        "216"
+      ],
+      "answer": 0,
+      "explain": "12 = 2² × 3 and 18 = 2 × 3². LCM takes the highest powers: 2² × 3² = 36. 6 is the HCF."
+    },
+    {
+      "id": "bm-008",
+      "q": "The HCF of 24 and 36 is:",
+      "options": [
+        "12",
+        "6",
+        "72",
+        "4"
+      ],
+      "answer": 0,
+      "explain": "24 = 2³ × 3 and 36 = 2² × 3². HCF takes the lowest powers: 2² × 3 = 12."
+    },
+    {
+      "id": "bm-009",
+      "q": "Rs 900 is divided in the ratio 2 : 3. The larger share is:",
+      "options": [
+        "Rs 540",
+        "Rs 360",
+        "Rs 450",
+        "Rs 600"
+      ],
+      "answer": 0,
+      "explain": "Total parts = 5, so one part = 180. The larger share is 3 × 180 = Rs 540."
+    },
+    {
+      "id": "bm-010",
+      "q": "A car covers 120 km in 2 hours 30 minutes. Its average speed is:",
+      "options": [
+        "48 km/h",
+        "60 km/h",
+        "50 km/h",
+        "40 km/h"
+      ],
+      "answer": 0,
+      "explain": "2 h 30 min = 2.5 h. 120 ÷ 2.5 = 48 km/h."
+    },
+    {
+      "id": "bm-011",
+      "q": "A 200 m long train runs at 72 km/h. How long does it take to pass a pole?",
+      "options": [
+        "10 seconds",
+        "20 seconds",
+        "2.8 seconds",
+        "15 seconds"
+      ],
+      "answer": 0,
+      "explain": "72 km/h × 5/18 = 20 m/s. To pass a pole it covers its own length: 200 ÷ 20 = 10 s."
+    },
+    {
+      "id": "bm-012",
+      "q": "What comes next: 3, 9, 27, 81, …?",
+      "options": [
+        "243",
+        "162",
+        "108",
+        "324"
+      ],
+      "answer": 0,
+      "explain": "Each term is multiplied by 3: 81 × 3 = 243."
+    },
+    {
+      "id": "bm-013",
+      "q": "A price rises by 20% and then falls by 20%. The net change is:",
+      "options": [
+        "4% decrease",
+        "No change",
+        "4% increase",
+        "2% decrease"
+      ],
+      "answer": 0,
+      "explain": "Rs 100 → 120 → 120 − 24 = 96, a 4% fall. The 20% fall is taken from a bigger amount."
+    },
+    {
+      "id": "bm-014",
+      "q": "Ali is 5 years older than Sara. Their ages add up to 35. Ali's age is:",
+      "options": [
+        "20",
+        "15",
+        "17.5",
+        "25"
+      ],
+      "answer": 0,
+      "explain": "Sara = x, Ali = x + 5. 2x + 5 = 35, so x = 15 and Ali is 20."
+    },
+    {
+      "id": "bm-015",
+      "q": "Two angles of a triangle are 50° and 60°. The third angle is:",
+      "options": [
+        "70°",
+        "90°",
+        "110°",
+        "80°"
+      ],
+      "answer": 0,
+      "explain": "The angles of a triangle add to 180°: 180 − 50 − 60 = 70°."
+    },
+    {
+      "id": "bm-016",
+      "q": "The area of a rectangle 12 m long and 5 m wide is:",
+      "options": [
+        "60 m²",
+        "34 m²",
+        "17 m²",
+        "120 m²"
+      ],
+      "answer": 0,
+      "explain": "Area = length × width = 60 m². 34 m is its perimeter, 2 × (12 + 5)."
+    },
+    {
+      "id": "bm-017",
+      "q": "Which is the odd one out: 2, 3, 5, 9, 11?",
+      "options": [
+        "9",
+        "2",
+        "11",
+        "5"
+      ],
+      "answer": 0,
+      "explain": "All the others are prime. 9 = 3 × 3. (2 is the only even prime.)"
+    },
+    {
+      "id": "bm-018",
+      "q": "0.25 written as a fraction is:",
+      "options": [
+        "1/4",
+        "1/25",
+        "2/5",
+        "1/2"
+      ],
+      "answer": 0,
+      "explain": "0.25 = 25/100 = 1/4."
+    },
+    {
+      "id": "bm-019",
+      "q": "If 5 pens cost Rs 150, how much do 8 pens cost?",
+      "options": [
+        "Rs 240",
+        "Rs 200",
+        "Rs 230",
+        "Rs 300"
+      ],
+      "answer": 0,
+      "explain": "One pen = 150 ÷ 5 = Rs 30. 8 × 30 = Rs 240."
+    },
+    {
+      "id": "bm-020",
+      "q": "If today is Monday, what day will it be after 10 days?",
+      "options": [
+        "Thursday",
+        "Wednesday",
+        "Friday",
+        "Tuesday"
+      ],
+      "answer": 0,
+      "explain": "Days repeat every 7. 10 = 7 + 3, so count 3 days on from Monday: Thursday."
+    }
+  ]
+}
