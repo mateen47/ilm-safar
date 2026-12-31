@@ -314,7 +314,6 @@ ol.lb b { text-align: right; font-variant-numeric: tabular-nums; }
 .k2-life { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .k2-life button { background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; }
 .k2-life button:disabled { opacity: .35; cursor: default; text-decoration: line-through; }
-.k2-life .k2-stop { margin-left: auto; text-decoration: none !important; }
 @media (max-width: 640px) {
   .k2 { grid-template-columns: 1fr; gap: 10px; }
   .k2-steps { display: flex; flex-direction: row-reverse; gap: 3px; }

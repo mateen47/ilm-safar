@@ -511,7 +511,7 @@ export async function climbK2(ctx: Ctx, v?: K2V) {
       const n = ctx.best(K2_V[k].key);
       return { id: k, name: K2_V[k].name, blurb: K2_V[k].blurb, best: n ? `Best ${fmtM(n)}` : undefined };
     }), (id) => void climbK2(ctx, id as K2V),
-    '<p class="ar-lead">12 questions from 3,000 m to the 8,611 m summit, harder each step. Base Camp (5,000 m) and Camp 3 (7,000 m) are safe: slip above one and you fall back to it.</p>');
+    '<p class="ar-lead">12 questions from 3,000 m to the 8,611 m summit, harder each step. A wrong answer ends the climb, but every metre you climbed counts. Base Camp (5,000 m) and Camp 3 (7,000 m) give bonus XP.</p>');
   }
   const V = K2_V[v];
   const Q_TIME = V.time;
@@ -542,7 +542,6 @@ export async function climbK2(ctx: Ctx, v?: K2V) {
         <div class="k2-life">
           ${V.life ? '<button id="lf-half">✂️ 50:50</button><button id="lf-hint">💡 Hint</button><button id="lf-swap">🔄 Swap</button>'
             : '<span class="dim">🧗 Alpine style: no lifelines</span>'}
-          <button id="lf-stop" class="k2-stop">⛺ Camp here</button>
         </div>
       </div>
     </div>`, `<div class="ar-meta">${v === 'classic' ? '' : `<span>${V.short}</span>`}<span id="k2-t"></span></div>`);
@@ -553,7 +552,8 @@ export async function climbK2(ctx: Ctx, v?: K2V) {
   let open = false;
   let hidden = new Set<number>();
 
-  const safe = () => { let m = 0; for (const i of [3, 7]) if (step > i) m = STEPS[i]; return m; };
+  const reached = () => (step > 0 ? STEPS[step - 1] : 0);
+  const campsPassed = () => [3, 7].filter((i) => step > i).length;
   const show = () => {
     stopArcade();
     hidden = new Set();
@@ -563,7 +563,7 @@ export async function climbK2(ctx: Ctx, v?: K2V) {
       li.classList.toggle('done', i < step);
       li.classList.toggle('now', i === step);
     });
-    $('#k2-now').innerHTML = `Question ${step + 1} of ${STEPS.length} · for <b>${fmtM(STEPS[step])}</b>${safe() ? ` · safe at ${fmtM(safe())}` : ''}`;
+    $('#k2-now').innerHTML = `Question ${step + 1} of ${STEPS.length} · for <b>${fmtM(STEPS[step])}</b>${reached() ? ` · you're at ${fmtM(reached())}` : ''}`;
     $('#k2-q').className = `ar-q${ctx.ur(q)}`;
     $('#k2-q').textContent = q.q;
     $('#k2-help').innerHTML = '';
@@ -571,7 +571,6 @@ export async function climbK2(ctx: Ctx, v?: K2V) {
     if (lb('#lf-half')) lb('#lf-half')!.disabled = !life.half;
     if (lb('#lf-hint')) lb('#lf-hint')!.disabled = !life.hint;
     if (lb('#lf-swap')) lb('#lf-swap')!.disabled = !life.swap || !spares.length;
-    lb('#lf-stop')!.disabled = step === 0;
     const startAt = Date.now();
     every(() => {
       const left = Q_TIME - Math.floor((Date.now() - startAt) / 1000);
@@ -606,7 +605,6 @@ export async function climbK2(ctx: Ctx, v?: K2V) {
     q = spares.shift()!;
     show();
   });
-  lb('#lf-stop')!.addEventListener('click', () => { if (open && step > 0) { open = false; end('camp'); } });
 
   const choose = (i: number) => {
     if (!open) return;
@@ -624,27 +622,27 @@ export async function climbK2(ctx: Ctx, v?: K2V) {
     });
     if (correct) {
       step++;
-      $('#k2-help').innerHTML = step === STEPS.length ? '🏔️ <b>Summit!</b>' : CAMPS[step - 1] ? `⛺ <b>${CAMPS[step - 1]} reached.</b> You can't fall below ${fmtM(STEPS[step - 1])} now.` : '✓ Up you go.';
+      $('#k2-help').innerHTML = step === STEPS.length ? '🏔️ <b>Summit!</b>' : CAMPS[step - 1] ? `⛺ <b>${CAMPS[step - 1]} reached!</b> +30 XP bonus.` : `✓ Up you go: ${fmtM(STEPS[step - 1])}.`;
       later(() => (step === STEPS.length ? end('summit') : (q = climb[step], show())), CAMPS[step - 1] ? 1800 : 1000);
     } else {
       $('#k2-help').innerHTML = `✕ ${i < 0 ? 'Out of time.' : 'You slipped.'} <span class="dim">${ctx.esc(q.explain)}</span>
-        <button class="primary" id="k2-end">See where you landed</button>`;
+        <button class="primary" id="k2-end">${reached() ? `See your climb · ${fmtM(reached())}` : 'See your climb'}</button>`;
       $('#k2-end').addEventListener('click', () => end('fall'));
     }
   };
 
-  function end(how: 'summit' | 'camp' | 'fall') {
+  function end(how: 'summit' | 'fall') {
     stopArcade();
-    const height = how === 'fall' ? safe() : STEPS[step - 1] ?? 0;
+    const height = reached(); // the height of your last right answer always counts
     const right = answered.filter((a) => a.correct).length;
     ctx.done({
       kind: 'ladder',
       headline: how === 'summit' ? (v === 'alpine' ? 'Summited K2, alpine style' : 'You summited K2')
-        : how === 'camp' ? `Camped at ${fmtM(height)}` : height ? `Slipped back to ${fmtM(height)}` : 'Slipped at the start',
+        : height ? `You climbed to ${fmtM(height)}` : 'Slipped on the first step',
       score: height,
       stats: [[height ? fmtM(height) : '0 m', 'height'], [`${right}/${STEPS.length}`, 'right'],
         V.life ? [`${3 - Object.values(life).filter(Boolean).length}`, 'lifelines used'] : ['none', 'lifelines'], [V.short, 'variant']],
-      xp: Math.round((height / 25) * (v === 'classic' ? 1 : 1.3)) + right * 10,
+      xp: Math.round((height / 25) * (v === 'classic' ? 1 : 1.3)) + right * 10 + campsPassed() * 30,
       answered,
       best: { key: V.key, value: height, text: (n) => (n ? `Best (${V.short}): ${fmtM(n)}` : '') },
       again: () => void climbK2(ctx, v),
