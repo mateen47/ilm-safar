@@ -5,91 +5,136 @@
       "id": "pk-pm",
       "group": "pk-federal",
       "office": "Prime Minister of Pakistan",
-      "page": "Prime Minister of Pakistan"
+      "page": "Prime Minister of Pakistan",
+      "holder": "Shehbaz Sharif",
+      "since": "2024-03-04",
+      "checked": "2026-12-31"
     },
     {
       "id": "pk-president",
       "group": "pk-federal",
       "office": "President of Pakistan",
-      "page": "President of Pakistan"
+      "page": "President of Pakistan",
+      "holder": "Asif Ali Zardari",
+      "since": "2024-03-10",
+      "checked": "2026-12-31"
     },
     {
       "id": "pk-dpm",
       "group": "pk-federal",
       "office": "Deputy Prime Minister of Pakistan",
-      "page": "Deputy Prime Minister of Pakistan"
+      "page": "Deputy Prime Minister of Pakistan",
+      "holder": "Ishaq Dar",
+      "since": "2024-04-28",
+      "checked": "2026-12-31"
     },
     {
       "id": "pk-cj",
       "group": "pk-judiciary",
       "office": "Chief Justice of Pakistan",
-      "page": "Chief Justice of Pakistan"
+      "page": "Chief Justice of Pakistan",
+      "holder": "Yahya Afridi",
+      "since": "2024-10-26",
+      "checked": "2026-12-31"
     },
     {
       "id": "pk-senate",
       "group": "pk-federal",
       "office": "Chairman of the Senate of Pakistan",
-      "page": "Chairman of the Senate of Pakistan"
+      "page": "Chairman of the Senate of Pakistan",
+      "holder": "Yusuf Raza Gilani",
+      "since": "2024-04-09",
+      "checked": "2026-12-31"
     },
     {
       "id": "pk-speaker",
       "group": "pk-federal",
       "office": "Speaker of the National Assembly of Pakistan",
-      "page": "Speaker of the National Assembly of Pakistan"
+      "page": "Speaker of the National Assembly of Pakistan",
+      "holder": "Ayaz Sadiq",
+      "since": "2024-03-01",
+      "checked": "2026-12-31"
     },
     {
       "id": "pk-cec",
       "group": "pk-federal",
       "office": "Chief Election Commissioner of Pakistan",
-      "page": "Chief Election Commissioner of Pakistan"
+      "page": "Chief Election Commissioner of Pakistan",
+      "holder": "Sikander Sultan Raja",
+      "since": "2020-01-27",
+      "checked": "2026-12-31"
     },
     {
       "id": "pk-ag",
       "group": "pk-judiciary",
       "office": "Attorney General for Pakistan",
-      "page": "Attorney General for Pakistan"
+      "page": "Attorney General for Pakistan",
+      "holder": "Mansoor Usman Awan",
+      "since": "2023-03-27",
+      "checked": "2026-12-31"
     },
     {
       "id": "pk-fm",
       "group": "pk-cabinet",
       "office": "Foreign Minister of Pakistan",
-      "page": "Minister of Foreign Affairs (Pakistan)"
+      "page": "Minister of Foreign Affairs (Pakistan)",
+      "holder": "Ishaq Dar",
+      "since": "2024-03-11",
+      "checked": "2026-12-31"
     },
     {
       "id": "pk-finance",
       "group": "pk-cabinet",
       "office": "Finance Minister of Pakistan",
-      "page": "Minister of Finance (Pakistan)"
+      "page": "Minister of Finance (Pakistan)",
+      "holder": "Muhammad Aurangzeb",
+      "since": "2024-03-11",
+      "checked": "2026-12-31"
     },
     {
       "id": "pk-defence",
       "group": "pk-cabinet",
       "office": "Defence Minister of Pakistan",
-      "page": "Minister of Defence (Pakistan)"
+      "page": "Minister of Defence (Pakistan)",
+      "holder": "Khawaja Asif",
+      "since": "2024-03-11",
+      "checked": "2026-12-31"
     },
     {
       "id": "pk-cdf",
       "group": "pk-military",
       "office": "Chief of Defence Forces of Pakistan",
-      "page": "Chief of Defence Forces (Pakistan)"
+      "page": "Chief of Defence Forces (Pakistan)",
+      "holder": "Asim Munir",
+      "since": "2025-12-04",
+      "checked": "2026-12-31"
     },
     {
       "id": "pk-cas",
       "group": "pk-military",
       "office": "Chief of the Air Staff of Pakistan",
-      "page": "Chief of the Air Staff (Pakistan)"
+      "page": "Chief of the Air Staff (Pakistan)",
+      "holder": "Zaheer Ahmad Babar",
+      "since": "2021-03-19",
+      "checked": "2026-12-31"
     },
     {
       "id": "pk-cns",
       "group": "pk-military",
       "office": "Chief of the Naval Staff of Pakistan",
-      "page": "Chief of the Naval Staff (Pakistan)"
+      "page": "Chief of the Naval Staff (Pakistan)",
+      "holder": "Naveed Ashraf",
+      "since": "2023-10-07",
+      "checked": "2026-12-31"
     },
     {
       "id": "pb-cm",
       "group": "pk-province",
       "office": "Chief Minister of Punjab",
-      "page": "Chief Minister of Punjab (Pakistan)"
+      "page": "Chief Minister of Punjab (Pakistan)",
+      "holder": "Maryam Nawaz",
+      "since": "2024-02-26",
+      "checked": "2026-12-31"
     },
     {
       "id": "sd-cm",
@@ -101,127 +146,190 @@
       "id": "kp-cm",
       "group": "pk-province",
       "office": "Chief Minister of Khyber Pakhtunkhwa",
-      "page": "Chief Minister of Khyber Pakhtunkhwa"
+      "page": "Chief Minister of Khyber Pakhtunkhwa",
+      "holder": "Pir Sabir Shah",
+      "since": "2026-12-10",
+      "checked": "2026-12-31"
     },
     {
       "id": "bl-cm",
       "group": "pk-province",
       "office": "Chief Minister of Balochistan",
-      "page": "Chief Minister of Balochistan"
+      "page": "Chief Minister of Balochistan",
+      "holder": "Sarfraz Bugti",
+      "since": "2024-03-02",
+      "checked": "2026-12-31"
     },
     {
       "id": "gb-cm",
       "group": "pk-province",
       "office": "Chief Minister of Gilgit-Baltistan",
-      "page": "Chief Minister of Gilgit-Baltistan"
+      "page": "Chief Minister of Gilgit-Baltistan",
+      "holder": "Amjad Hussain Azar",
+      "since": "2026-07-06",
+      "checked": "2026-12-31"
     },
     {
       "id": "ajk-pm",
       "group": "pk-province",
       "office": "Prime Minister of Azad Jammu and Kashmir",
-      "page": "Prime Minister of Azad Kashmir"
+      "page": "Prime Minister of Azad Kashmir",
+      "holder": "Iftikhar Gilani",
+      "since": "2026-08-28",
+      "checked": "2026-12-31"
     },
     {
       "id": "pb-gov",
       "group": "pk-governor",
       "office": "Governor of Punjab",
-      "page": "Governor of Punjab (Pakistan)"
+      "page": "Governor of Punjab (Pakistan)",
+      "holder": "Sardar Saleem Haider Khan",
+      "since": "2024-05-10",
+      "checked": "2026-12-31"
     },
     {
       "id": "sd-gov",
       "group": "pk-governor",
       "office": "Governor of Sindh",
-      "page": "Governor of Sindh"
+      "page": "Governor of Sindh",
+      "holder": "Nehal Hashmi",
+      "since": "2026-03-13",
+      "checked": "2026-12-31"
     },
     {
       "id": "kp-gov",
       "group": "pk-governor",
       "office": "Governor of Khyber Pakhtunkhwa",
-      "page": "Governor of Khyber Pakhtunkhwa"
+      "page": "Governor of Khyber Pakhtunkhwa",
+      "holder": "Faisal Karim Kundi",
+      "since": "2024-05-04",
+      "checked": "2026-12-31"
     },
     {
       "id": "bl-gov",
       "group": "pk-governor",
       "office": "Governor of Balochistan",
-      "page": "Governor of Balochistan"
+      "page": "Governor of Balochistan",
+      "holder": "Sheikh Jaffar Khan Mandokhail",
+      "since": "2024-05-06",
+      "checked": "2026-12-31"
     },
     {
       "id": "un-sg",
       "group": "world-org",
       "office": "Secretary-General of the United Nations",
-      "page": "Secretary-General of the United Nations"
+      "page": "Secretary-General of the United Nations",
+      "holder": "António Guterres",
+      "since": "2017-01-01",
+      "checked": "2026-12-31"
     },
     {
       "id": "wb-pres",
       "group": "world-org",
       "office": "President of the World Bank Group",
-      "page": "President of the World Bank Group"
+      "page": "President of the World Bank Group",
+      "holder": "Ajay Banga",
+      "since": "2023-06-02",
+      "checked": "2026-12-31"
     },
     {
       "id": "who-dg",
       "group": "world-org",
       "office": "Director-General of the World Health Organization",
-      "page": "Director-General of the World Health Organization"
+      "page": "Director-General of the World Health Organization",
+      "holder": "Tedros Adhanom Ghebreyesus",
+      "since": "2017-07-01",
+      "checked": "2026-12-31"
     },
     {
       "id": "us-pres",
       "group": "world-leader",
       "office": "President of the United States",
-      "page": "President of the United States"
+      "page": "President of the United States",
+      "holder": "Donald Trump",
+      "since": "2025-01-20",
+      "checked": "2026-12-31"
     },
     {
       "id": "cn-pres",
       "group": "world-leader",
       "office": "President of China",
-      "page": "President of China"
+      "page": "President of China",
+      "holder": "Xi Jinping",
+      "since": "2013-03-14",
+      "checked": "2026-12-31"
     },
     {
       "id": "in-pm",
       "group": "world-leader",
       "office": "Prime Minister of India",
-      "page": "Prime Minister of India"
+      "page": "Prime Minister of India",
+      "holder": "Narendra Modi",
+      "since": "2014-05-26",
+      "checked": "2026-12-31"
     },
     {
       "id": "uk-pm",
       "group": "world-leader",
       "office": "Prime Minister of the United Kingdom",
-      "page": "Prime Minister of the United Kingdom"
+      "page": "Prime Minister of the United Kingdom",
+      "holder": "Andy Burnham",
+      "since": "2026-07-20",
+      "checked": "2026-12-31"
     },
     {
       "id": "ru-pres",
       "group": "world-leader",
       "office": "President of Russia",
-      "page": "President of Russia"
+      "page": "President of Russia",
+      "holder": "Vladimir Putin",
+      "since": "2012-05-07",
+      "checked": "2026-12-31"
     },
     {
       "id": "ir-pres",
       "group": "world-leader",
       "office": "President of Iran",
-      "page": "President of Iran"
+      "page": "President of Iran",
+      "holder": "Masoud Pezeshkian",
+      "since": "2024-07-28",
+      "checked": "2026-12-31"
     },
     {
       "id": "tr-pres",
       "group": "world-leader",
       "office": "President of Turkey",
-      "page": "President of Turkey"
+      "page": "President of Turkey",
+      "holder": "Recep Tayyip Erdoğan",
+      "since": "2014-08-28",
+      "checked": "2026-12-31"
     },
     {
       "id": "bd-pm",
       "group": "world-leader",
       "office": "Prime Minister of Bangladesh",
-      "page": "Prime Minister of Bangladesh"
+      "page": "Prime Minister of Bangladesh",
+      "holder": "Tarique Rahman",
+      "since": "2026-02-17",
+      "checked": "2026-12-31"
     },
     {
       "id": "sa-pm",
       "group": "world-leader",
       "office": "Prime Minister of Saudi Arabia",
-      "page": "Prime Minister of Saudi Arabia"
+      "page": "Prime Minister of Saudi Arabia",
+      "holder": "Mohammed bin Salman",
+      "since": "2022-09-27",
+      "checked": "2026-12-31"
     },
     {
       "id": "af-pm",
       "group": "world-leader",
       "office": "Prime Minister of Afghanistan",
-      "page": "Prime Minister of Afghanistan"
+      "page": "Prime Minister of Afghanistan",
+      "holder": "Hasan Akhund",
+      "since": "2021-09-07",
+      "checked": "2026-12-31"
     }
   ]
 }
