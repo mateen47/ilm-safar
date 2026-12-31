@@ -5,7 +5,7 @@
  * Places you miss come back sooner (a small Leitner box per place, kept in localStorage).
  */
 import { MapView, type Shape, type Line } from './map';
-import { riversScreen, passesScreen, flagsScreen, orgHistory, historyHome, flagImg } from './more';
+import { riversScreen, passesScreen, flagsScreen, orgHistory, historyHome, islamHome, flagImg } from './more';
 import { later, every, shuffle, onKey } from '../games/arcade';
 
 export interface AtlasEnv {
@@ -107,6 +107,8 @@ export async function openAtlas(e: AtlasEnv) {
       <div class="at-blocs">${blocs.blocs.filter((b) => b.timeline).map((b) => `
         <button class="at-bloc" data-hist="${b.id}" style="--bc:${b.color}"><b>${E(b.name)}</b><span>${b.timeline![0].y} → today</span></button>`).join('')}
       </div>
+      <h2>Islamic history</h2>
+      <button class="at-quizall isl" id="islam">🕌 <b>Islamic history on the map</b><span>The Hijrah, Badr, Uhud and Khandaq, the caliphates, Muhammad bin Qasim, the Mughals and the Ottomans</span></button>
       <h2>History and wars</h2>
       <button class="at-quizall" id="history">⚔️ <b>History and wars on the map</b><span>Partition, 1965, 1971, the world wars, the Cold War pacts and more: see who was on which side</span></button>
       <p class="fine">Maps: Natural Earth (public domain), Pakistan's official view of borders. Flags: flag-icons (MIT). Organisations reviewed ${E(blocs.reviewed)}.</p>
@@ -122,6 +124,7 @@ export async function openAtlas(e: AtlasEnv) {
     else if (k === 'passes') void passesScreen(); else void flagsScreen();
   }));
   document.getElementById('history')!.onclick = () => historyHome();
+  document.getElementById('islam')!.onclick = () => islamHome();
 }
 
 // ---------------- shared screen bits ----------------

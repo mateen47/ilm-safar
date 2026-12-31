@@ -681,3 +681,15 @@ ol.lb b { text-align: right; font-variant-numeric: tabular-nums; }
   .res-card { padding: 22px 16px; }
   .join { padding: 12px; }
 }
+.am-pins .am-route { stroke: #ffd166; stroke-width: 2.5; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; fill: none; }
+.am-pins .pin.site circle { r: 6; fill: #2fbf71; stroke: #04140b; stroke-width: 1.5; }
+.am-pins .pin.site.main circle { r: 8; fill: #ffd166; }
+.am-pins .pin.site.sel circle { fill: #4dd0e1; r: 9; }
+.am-pins .pin.site.ok circle { fill: #5cff9d; r: 9; }
+.am-pins .pin.site.bad circle { fill: #ff4d6d; }
+.am-pins .pin.site.miss circle { fill: #ff8c42; r: 9; }
+.at-step.story { grid-template-columns: 52px 1fr 52px; align-items: center; margin-top: 12px; }
+.at-step.story span { text-align: center; color: var(--dim); font-size: 13px; }
+.at-step button:disabled { opacity: .35; }
+.at-quizall.isl { border-color: rgba(47,191,113,.5); }
+.saw { font-size: .78em; line-height: 1; display: inline-block; vertical-align: -.1em; }

@@ -10,6 +10,8 @@ import {
 } from './atlas';
 
 const base = import.meta.env.BASE_URL;
+/** Escape, and keep the ﷺ ligature the size of the text around it (some fonts draw it very tall). */
+const EI = (t: string) => E(t).replace(/ﷺ/g, '<span class="saw">ﷺ</span>');
 export const flagImg = (id: string, cls = 'at-flag') => `<img class="${cls}" src="${base}atlas/flags/${id}.svg" alt="" loading="lazy" draggable="false">`;
 const pick = <T>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 /** Shuffled options with the right one somewhere among them. */
@@ -56,9 +58,9 @@ async function mcq(o: { title: string; color: string; make: (host: HTMLElement) 
     $names.innerHTML = '';
     q.setup?.(m);
     document.getElementById('at-n')!.textContent = `${i + 1} / ${o.qs.length}`;
-    $q.innerHTML = `${q.qHtml ?? ''}<span>${E(q.q)}</span>`;
+    $q.innerHTML = `${q.qHtml ?? ''}<span>${EI(q.q)}</span>`;
     $o.className = `at-opts${q.optHtml ? ' flags' : ''}${q.opts.length < 4 ? ' few' : ''}`;
-    $o.innerHTML = q.opts.map((t, k) => `<button data-k="${k}" aria-label="${E(t)}"><b>${'ABCD'[k]}</b>${q.optHtml ? q.optHtml[k] : E(t)}</button>`).join('');
+    $o.innerHTML = q.opts.map((t, k) => `<button data-k="${k}" aria-label="${EI(t)}"><b>${'ABCD'[k]}</b>${q.optHtml ? q.optHtml[k] : EI(t)}</button>`).join('');
     $o.querySelectorAll<HTMLButtonElement>('button').forEach((b) => (b.onclick = () => answer(Number(b.dataset.k))));
     onKey((e) => { const k = '1234'.indexOf(e.key); if (k >= 0) $o.querySelectorAll<HTMLButtonElement>('button')[k]?.click(); });
   };
@@ -71,7 +73,7 @@ async function mcq(o: { title: string; color: string; make: (host: HTMLElement) 
     const btns = $o.querySelectorAll<HTMLButtonElement>('button');
     btns[k].classList.add(ok ? 'good' : 'bad');
     btns[q.ans].classList.add('good');
-    if (q.optHtml) btns.forEach((b, j) => b.insertAdjacentHTML('beforeend', `<i>${E(q.opts[j])}</i>`)); // name each flag once answered
+    if (q.optHtml) btns.forEach((b, j) => b.insertAdjacentHTML('beforeend', `<i>${EI(q.opts[j])}</i>`)); // name each flag once answered
     document.getElementById('at-score')!.textContent = String(right * 100);
     toast(ok ? '✓ Right' : `✕ It's ${q.opts[q.ans]}`, ok ? 'good' : 'bad');
     $names.innerHTML = (q.after?.(m, ok) ?? '') + `<button class="primary at-next" id="next">${i + 1 >= o.qs.length ? 'See results' : 'Next →'}</button>`;
@@ -102,7 +104,7 @@ function featureHome(k: Kit) {
   frame(`${k.icon} ${k.title}`, COLOR, `
     <div class="at-mapbox tall" id="mapbox"><div class="at-toast" id="at-toast"></div></div>
     <div class="at-info" id="info"><p class="dim">Tap a ${k.noun} on the map, or pick one below.</p></div>
-    <div class="at-chips" id="list">${[...k.items].sort((a, b) => a.n.localeCompare(b.n)).map((f) => `<button data-f="${E(f.id)}">${E(f.n)}</button>`).join('')}</div>
+    <div class="at-chips" id="list">${[...k.items].sort((a, b) => a.n.localeCompare(b.n)).map((f) => `<button data-f="${EI(f.id)}">${EI(f.n)}</button>`).join('')}</div>
     <div class="at-modes two">
       <button class="mode" id="find"><b>🎯 Find it</b><span>Tap the ${k.noun} named</span></button>
       <button class="mode" id="name"><b>❓ Name it</b><span>Which ${k.noun} is lit up?</span></button>
@@ -115,7 +117,7 @@ function featureHome(k: Kit) {
       for (const x of k.items) k.mark(m, x.id, 'sel', false);
       k.mark(m, id, 'sel'); m.clearLabels(); k.label(m, id, 'top');
       if (zoom) k.focus?.(m, id);
-      info.innerHTML = `<h3>${E(f.n)}</h3>${f.sub ? `<p><b>${E(f.sub)}</b></p>` : ''}<p>${E(f.fact)}</p>`;
+      info.innerHTML = `<h3>${EI(f.n)}</h3>${f.sub ? `<p><b>${EI(f.sub)}</b></p>` : ''}<p>${EI(f.fact)}</p>`;
       document.querySelectorAll('#list .lit').forEach((x) => x.classList.remove('lit'));
       document.querySelector(`#list [data-f="${CSS.escape(id)}"]`)?.classList.add('lit');
       learn(`${k.prefix}:${id}`, true);
@@ -145,7 +147,7 @@ async function featureFind(k: Kit) {
     const f = round[i];
     // passes are sometimes asked by what they link, which is how exams ask
     const byLinks = f.sub && Math.random() < 0.5;
-    tray.innerHTML = `<div class="at-ask"><small>${byLinks ? `Tap the ${k.noun} that links` : `Tap the ${k.noun}`}</small><b>${E(byLinks ? f.sub! : f.n)}</b></div>`;
+    tray.innerHTML = `<div class="at-ask"><small>${byLinks ? `Tap the ${k.noun} that links` : `Tap the ${k.noun}`}</small><b>${EI(byLinks ? f.sub! : f.n)}</b></div>`;
   };
   m.onTap = (_id, _pt, scr) => {
     if (busy || i >= round.length) return;
@@ -191,7 +193,7 @@ function featureName(k: Kit) {
       return {
         q: `Which ${k.noun} is lit up?`, opts, ans, key: `${k.prefix}:${f.id}`, miss: f.n,
         setup: (m) => { k.mark(m, f.id, 'sel'); k.focus?.(m, f.id); },
-        after: (m, ok) => { k.mark(m, f.id, 'sel', false); k.mark(m, f.id, ok ? 'ok' : 'miss'); k.label(m, f.id, ok ? 'ok' : 'miss'); return `<p class="at-fact"><b>${E(f.n)}</b>${f.sub ? ` · ${E(f.sub)}` : ''}. ${E(f.fact)}</p>`; },
+        after: (m, ok) => { k.mark(m, f.id, 'sel', false); k.mark(m, f.id, ok ? 'ok' : 'miss'); k.label(m, f.id, ok ? 'ok' : 'miss'); return `<p class="at-fact"><b>${EI(f.n)}</b>${f.sub ? ` · ${EI(f.sub)}` : ''}. ${EI(f.fact)}</p>`; },
       };
     }),
     again: () => featureName(k), back: () => featureHome(k),
@@ -251,14 +253,14 @@ export async function flagsScreen(setId = 'world') {
   const def = MAPS.find((m) => m.id === setId)!;
   const set = w.countries.filter((c) => !c.x && def.set!(c)).sort((a, b) => a.n.localeCompare(b.n));
   frame('🏳️ Flags', COLOR, `
-    <div class="at-tabs" id="sets">${FLAG_SETS.map((id) => { const d = MAPS.find((m) => m.id === id)!; return `<button data-s="${id}" class="${id === setId ? 'on' : ''}">${id === 'world' ? 'All' : E(d.title)}</button>`; }).join('')}</div>
+    <div class="at-tabs" id="sets">${FLAG_SETS.map((id) => { const d = MAPS.find((m) => m.id === id)!; return `<button data-s="${id}" class="${id === setId ? 'on' : ''}">${id === 'world' ? 'All' : EI(d.title)}</button>`; }).join('')}</div>
     <div class="at-modes two">
       <button class="mode" id="nameit"><b>❓ Name the flag</b><span>See a flag, pick the country</span></button>
       <button class="mode" id="findit"><b>🔎 Find the flag</b><span>See the country, pick its flag</span></button>
     </div>
     <div class="at-mapbox short" id="mapbox"></div>
     <div class="at-info" id="info"><p class="dim">Tap a flag to see where the country is.</p></div>
-    <div class="at-flaggrid" id="grid">${set.map((c) => `<button data-c="${c.id}">${flagImg(c.id)}<span>${E(c.n)}</span></button>`).join('')}</div>`);
+    <div class="at-flaggrid" id="grid">${set.map((c) => `<button data-c="${c.id}">${flagImg(c.id)}<span>${EI(c.n)}</span></button>`).join('')}</div>`);
   document.getElementById('quit')!.onclick = () => openAtlas(env);
   document.querySelectorAll<HTMLButtonElement>('#sets [data-s]').forEach((b) => (b.onclick = () => flagsScreen(b.dataset.s)));
   document.getElementById('nameit')!.onclick = () => flagQuiz(setId, 'name');
@@ -271,7 +273,7 @@ export async function flagsScreen(setId = 'world') {
     const c = w.countries.find((x) => x.id === id); if (!c || c.x) return;
     m.clearMarks('sel'); m.mark(id, 'sel'); m.clearLabels(); m.labelPlace(id, 'top', undefined, 1e9);
     if (!fromMap) { m.reset(home); m.fit([id], 1.2, 120); }
-    info.innerHTML = `<h3>${flagImg(id, 'at-flag-s')}${E(c.n)}</h3><p>${c.cap ? `Capital: <b>${E(c.cap)}</b> · ` : ''}${E(c.sub)}</p>`;
+    info.innerHTML = `<h3>${flagImg(id, 'at-flag-s')}${EI(c.n)}</h3><p>${c.cap ? `Capital: <b>${EI(c.cap)}</b> · ` : ''}${EI(c.sub)}</p>`;
     learn(`fl:${id}`, true);
   };
   m.onTap = (id) => { if (id) select(id, true); };
@@ -290,7 +292,7 @@ async function flagQuiz(setId: string, mode: 'name' | 'find') {
     make: async (h) => (await worldMap(h, setId === 'world' ? undefined : set.filter((c) => !(setId === 'europe' && c.id === 'RUS')).map((c) => c.id), new Set(set.map((c) => c.id)))).m,
     qs: round.map((c) => {
       const { opts, ans } = options(c, near(c));
-      const after = (m: MapView, ok: boolean) => { m.mark(c.id, ok ? 'ok' : 'miss'); m.labelPlace(c.id, ok ? 'ok' : 'miss', undefined, 1e9); m.fit([c.id], 1.2, 120); return `<p class="at-fact">${flagImg(c.id, 'at-flag-s')}<b>${E(c.n)}</b>${c.cap ? ` · capital ${E(c.cap)}` : ''}</p>`; };
+      const after = (m: MapView, ok: boolean) => { m.mark(c.id, ok ? 'ok' : 'miss'); m.labelPlace(c.id, ok ? 'ok' : 'miss', undefined, 1e9); m.fit([c.id], 1.2, 120); return `<p class="at-fact">${flagImg(c.id, 'at-flag-s')}<b>${EI(c.n)}</b>${c.cap ? ` · capital ${EI(c.cap)}` : ''}</p>`; };
       return mode === 'name'
         ? { q: 'Which country has this flag?', qHtml: flagImg(c.id, 'at-bigflag'), opts: opts.map((x) => x.n), ans, key: `fl:${c.id}`, miss: c.n, after }
         : { q: `Which is the flag of ${c.n}?`, opts: opts.map((x) => x.n), optHtml: opts.map((x) => flagImg(x.id)), ans, key: `fl:${c.id}`, miss: c.n,
@@ -305,7 +307,7 @@ export async function orgHistory(b: Bloc) {
   const w = await load<World>('world.json');
   const name = (id: string) => w.countries.find((c) => c.id === id)?.n ?? id;
   const ever = [...new Set(steps.flatMap((s) => [...s.add, ...s.left]))];
-  frame(`📜 ${E(b.name)} history`, b.color, `
+  frame(`📜 ${EI(b.name)} history`, b.color, `
     <div class="at-year"><b id="yr"></b><span id="cnt"></span></div>
     <div class="at-mapbox" id="mapbox"><div class="at-toast" id="at-toast"></div></div>
     <input class="at-slide" type="range" id="slide" min="0" max="${steps.length - 1}" value="0" aria-label="Year">
@@ -313,7 +315,7 @@ export async function orgHistory(b: Bloc) {
     <div class="at-info" id="info"></div>
     <div class="at-modes two">
       <button class="mode" id="quiz"><b>❓ Who joined when?</b><span>Years and members</span></button>
-      <button class="mode" id="today"><b>🗺️ ${E(b.name)} today</b><span>Members, facts and games</span></button>
+      <button class="mode" id="today"><b>🗺️ ${EI(b.name)} today</b><span>Members, facts and games</span></button>
     </div>`);
   document.getElementById('quit')!.onclick = () => openAtlas(env);
   document.getElementById('today')!.onclick = () => blocScreen(b);
@@ -334,7 +336,7 @@ export async function orgHistory(b: Bloc) {
     document.getElementById('yr')!.textContent = String(s.y);
     document.getElementById('cnt')!.textContent = `${now.size} member${now.size === 1 ? '' : 's'}`;
     slide.value = String(k);
-    info.innerHTML = `${s.note ? `<p>${E(s.note)}</p>` : ''}
+    info.innerHTML = `${s.note ? `<p>${EI(s.note)}</p>` : ''}
       ${s.add.length ? `<p><b>${k === 0 ? 'Founders' : 'Joined'}:</b> ${s.add.map(name).map(E).join(', ')}</p>` : ''}
       ${s.left.length ? `<p class="bad"><b>Left:</b> ${s.left.map(name).map(E).join(', ')}</p>` : ''}`;
   };
@@ -382,7 +384,7 @@ function orgQuiz(b: Bloc) {
       const useYear = years.length >= 3 && Math.random() < 0.5;
       const reveal = (m: MapView, ok: boolean) => {
         m.mark(j.id, ok ? 'ok' : 'miss'); m.labelPlace(j.id, ok ? 'ok' : 'miss', `${name(j.id)} · ${j.y}`, 1e9);
-        return `<p class="at-fact"><b>${E(name(j.id))}</b> ${j.first ? `was a founding member (${j.y})` : `joined in ${j.y}`}.</p>`;
+        return `<p class="at-fact"><b>${EI(name(j.id))}</b> ${j.first ? `was a founding member (${j.y})` : `joined in ${j.y}`}.</p>`;
       };
       if (useYear) {
         const { opts, ans } = options(String(j.y), years.filter((y) => y !== j.y).map(String));
@@ -414,8 +416,8 @@ export async function historyHome() {
       <section class="at-hero"><h1>⚔️ History and wars</h1>
         <p class="lead">See each event on the map: who fought, who allied, who became independent. Then sort countries onto the right side.</p></section>
       <button class="at-quizall" id="hq">❓ <b>History quiz</b><span>Which war does the map show? When did it start? Which side was Turkey on?</span></button>
-      ${eras.map((era) => `<h2>${E(era)}</h2><div class="at-events">${events.filter((e) => e.era === era).map((e) => `
-        <button class="at-event" data-e="${e.id}"><i>${KIND_ICON[e.kind]}</i><div><b>${E(e.title)}</b><span>${E(e.years)}</span></div>
+      ${eras.map((era) => `<h2>${EI(era)}</h2><div class="at-events">${events.filter((e) => e.era === era).map((e) => `
+        <button class="at-event" data-e="${e.id}"><i>${KIND_ICON[e.kind]}</i><div><b>${EI(e.title)}</b><span>${EI(e.years)}</span></div>
           <u>${e.sides.map((s) => `<s style="background:${s.color}"></s>`).join('')}</u></button>`).join('')}</div>`).join('')}
       <p class="fine">Countries are drawn on today's borders, so old empires and states are shown roughly.</p>
     </main>`, 'menu');
@@ -432,13 +434,13 @@ async function eventScreen(e: HEvent) {
   const w = await load<World>('world.json');
   const name = (id: string) => w.countries.find((c) => c.id === id)?.n ?? id;
   const all = e.sides.flatMap((s) => s.members);
-  frame(`${KIND_ICON[e.kind]} ${E(e.title)}`, e.sides[0].color, `
-    <p class="at-lead"><b>${E(e.years)}</b> · ${E(e.summary)}</p>
+  frame(`${KIND_ICON[e.kind]} ${EI(e.title)}`, e.sides[0].color, `
+    <p class="at-lead"><b>${EI(e.years)}</b> · ${EI(e.summary)}</p>
     <div class="at-mapbox" id="mapbox"><div class="at-toast" id="at-toast"></div></div>
-    <div class="at-legend" id="legend">${e.sides.map((s, k) => `<button data-s="${k}"><s style="background:${s.color}"></s><b>${E(s.name)}</b><span>${s.members.length}</span></button>`).join('')}</div>
+    <div class="at-legend" id="legend">${e.sides.map((s, k) => `<button data-s="${k}"><s style="background:${s.color}"></s><b>${EI(s.name)}</b><span>${s.members.length}</span></button>`).join('')}</div>
     <div class="at-info" id="info"><p class="dim">Tap a country, or a side above to list its countries.</p></div>
-    <ul class="at-factlist">${e.facts.map((f) => `<li>${E(f)}</li>`).join('')}</ul>
-    ${e.note ? `<p class="fine">${E(e.note)}</p>` : ''}
+    <ul class="at-factlist">${e.facts.map((f) => `<li>${EI(f)}</li>`).join('')}</ul>
+    ${e.note ? `<p class="fine">${EI(e.note)}</p>` : ''}
     ${e.kind !== 'history' && e.sides.length > 1 && all.length >= 6 ? `<div class="at-modes two"><button class="mode" id="sides"><b>🧩 Pick the side</b><span>Each country lights up: which side was it on?</span></button></div>` : ''}`);
   document.getElementById('quit')!.onclick = () => historyHome();
   const { m } = await worldMap(document.getElementById('mapbox')!, all, new Set());
@@ -449,13 +451,13 @@ async function eventScreen(e: HEvent) {
     if (!id) return;
     const s = sideOf(id);
     m.clearLabels(); paintEvent(m, e); m.labelPlace(id, 'top', undefined, 1e9);
-    info.innerHTML = s ? `<h3>${E(name(id))}</h3><p><s class="sw" style="background:${s.color}"></s>${E(s.name)}</p>` : `<h3>${E(name(id))}</h3><p class="dim">Not shown as taking part.</p>`;
+    info.innerHTML = s ? `<h3>${EI(name(id))}</h3><p><s class="sw" style="background:${s.color}"></s>${EI(s.name)}</p>` : `<h3>${EI(name(id))}</h3><p class="dim">Not shown as taking part.</p>`;
   };
   document.querySelectorAll<HTMLButtonElement>('#legend [data-s]').forEach((b) => (b.onclick = () => {
     const s = e.sides[Number(b.dataset.s)];
     m.clearLabels();
     for (const id of s.members) { m.labelPlace(id, 'top'); m.flash(id, 'pulse', 1400); }
-    info.innerHTML = `<h3><s class="sw" style="background:${s.color}"></s>${E(s.name)}</h3><div class="at-namelist">${s.members.map(name).sort().map((n) => `<span>${E(n)}</span>`).join('')}</div>`;
+    info.innerHTML = `<h3><s class="sw" style="background:${s.color}"></s>${EI(s.name)}</h3><div class="at-namelist">${s.members.map(name).sort().map((n) => `<span>${EI(n)}</span>`).join('')}</div>`;
   }));
   document.getElementById('sides')?.addEventListener('click', () => pickSide(e));
 }
@@ -472,7 +474,7 @@ async function pickSide(e: HEvent) {
     qs: round.map((x) => ({
       q: `${name(x.id)} was on which side?`, opts: e.sides.map((s) => s.name), ans: e.sides.indexOf(x.s), key: `hs:${e.id}:${x.id}`, miss: `${name(x.id)} (${x.s.name})`,
       setup: (m: MapView) => { m.mark(x.id, 'sel'); m.labelPlace(x.id, 'top', undefined, 1e9); },
-      after: (m: MapView) => { m.mark(x.id, 'sel', false); m.paint(x.id, x.s.color); return `<p class="at-fact"><s class="sw" style="background:${x.s.color}"></s><b>${E(name(x.id))}</b>: ${E(x.s.name)}</p>`; },
+      after: (m: MapView) => { m.mark(x.id, 'sel', false); m.paint(x.id, x.s.color); return `<p class="at-fact"><s class="sw" style="background:${x.s.color}"></s><b>${EI(name(x.id))}</b>: ${EI(x.s.name)}</p>`; },
     })),
     again: () => pickSide(e), back: () => eventScreen(e),
   });
@@ -488,7 +490,7 @@ function historyQuiz(events: HEvent[]) {
       const key = `hq:${e.id}:${kind}`;
       if (used.has(key)) continue;
       const shown = (m: MapView) => { paintEvent(m, e, false); m.fit(e.sides.flatMap((s) => s.members)); };
-      const after = (m: MapView) => { paintEvent(m, e); m.fit(e.sides.flatMap((s) => s.members)); return `<p class="at-fact"><b>${E(e.title)}</b> (${E(e.years)}). ${E(e.summary)}</p>`; };
+      const after = (m: MapView) => { paintEvent(m, e); m.fit(e.sides.flatMap((s) => s.members)); return `<p class="at-fact"><b>${EI(e.title)}</b> (${EI(e.years)}). ${EI(e.summary)}</p>`; };
       if (kind === 0) {
         // events that colour the same countries (the Indo-Pakistan wars) can't be told apart on the map, so never offer them together
         const look = (x: HEvent) => x.sides.flatMap((s) => s.members).sort().join();
@@ -511,4 +513,131 @@ function historyQuiz(events: HEvent[]) {
     }
     void mcq({ title: '❓ History quiz', color: COLOR, make: async (h) => (await worldMap(h, undefined, new Set())).m, qs, again: () => historyQuiz(events), back: () => historyHome() });
   });
+}
+
+// ---------------- Islamic history ----------------
+interface Site { n: string; ll: [number, number]; xy: [number, number] }
+interface IEvent { id: string; era: string; title: string; when: string; y: number; sites: string[]; route?: string[]; paint?: Side[]; summary: string; facts: string[]; note?: string }
+interface Islam { reviewed: string; sites: Site[]; events: IEvent[] }
+const GREEN = '#2fbf71';
+
+/** A box around some map points, at least `min` units wide so a single city still shows its region. */
+function boxAround(pts: [number, number][], min = 70): [number, number, number, number] {
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const w = Math.max(min, (x1 - x0) * 1.5), h = Math.max(min * 0.75, (y1 - y0) * 1.5);
+  return [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h];
+}
+
+/** Draw one event: territory, places and the route between them. */
+function drawIslamEvent(m: MapView, isl: Islam, e: IEvent, labels = true) {
+  const site = (n: string) => isl.sites.find((s) => s.n === n)!;
+  m.clearPins(); m.clearMarks('paint'); m.clearLabels();
+  for (const s of e.paint ?? []) for (const id of s.members) m.paint(id, s.color);
+  const r = e.route ?? [];
+  for (let k = 1; k < r.length; k++) m.line(site(r[k - 1]).xy, site(r[k]).xy, 'am-route');
+  e.sites.forEach((n, k) => m.pin({ id: n, xy: site(n).xy, label: labels ? n : undefined }, `site tap${k === 0 ? ' main' : ''}`));
+  const pts = e.sites.map((n) => site(n).xy);
+  if (e.paint?.length) m.fit(e.paint.flatMap((s) => s.members), 0.1);
+  else m.fitBox(boxAround(pts));
+}
+
+export async function islamHome() {
+  const isl = await load<Islam>('islam.json');
+  const eras = [...new Set(isl.events.map((e) => e.era))];
+  env.show(`
+    <main class="atlas" style="--c:${GREEN}">
+      <button class="back" id="back">← Atlas</button>
+      <section class="at-hero"><h1>🕌 Islamic history</h1>
+        <p class="lead">From the life of the Prophet ﷺ to the Mughals and Ottomans: each event on the map, with its places, routes and territory.</p></section>
+      <div class="at-modes two">
+        <button class="mode" id="places"><b>📍 Places</b><span>Makkah, Badr, Karbala, Debal and more</span></button>
+        <button class="mode" id="iq"><b>❓ Islamic history quiz</b><span>Which event, when, and where?</span></button>
+      </div>
+      ${eras.map((era) => `<h2>${EI(era)}</h2><div class="at-events">${isl.events.filter((e) => e.era === era).map((e) => `
+        <button class="at-event" data-e="${e.id}"><i>${e.route ? '🧭' : e.paint ? '🗺️' : '📍'}</i><div><b>${EI(e.title)}</b><span>${EI(e.when)}</span></div></button>`).join('')}</div>`).join('')}
+      <p class="fine">Places are marked at their approximate locations. Old empires are coloured on today's countries, so their extent is approximate.</p>
+    </main>`, 'menu');
+  document.getElementById('back')!.onclick = () => openAtlas(env);
+  document.getElementById('places')!.onclick = () => islamPlaces(isl);
+  document.getElementById('iq')!.onclick = () => islamQuiz(isl);
+  document.querySelectorAll<HTMLButtonElement>('[data-e]').forEach((b) => (b.onclick = () => islamEvent(isl, b.dataset.e!)));
+}
+
+async function islamEvent(isl: Islam, id: string) {
+  const list = isl.events;
+  const k = list.findIndex((e) => e.id === id), e = list[k];
+  const prev = list[k - 1], next = list[k + 1];
+  frame(`🕌 ${EI(e.title)}`, GREEN, `
+    <p class="at-lead"><b>${EI(e.when)}</b> · ${EI(e.summary)}</p>
+    <div class="at-mapbox" id="mapbox"><div class="at-toast" id="at-toast"></div></div>
+    ${e.paint?.length ? `<div class="at-legend">${e.paint.map((s) => `<button><s style="background:${s.color}"></s><b>${EI(s.name)}</b></button>`).join('')}</div>` : ''}
+    <ul class="at-factlist">${e.facts.map((f) => `<li>${EI(f)}</li>`).join('')}</ul>
+    ${e.note ? `<p class="fine">${EI(e.note)}</p>` : ''}
+    <div class="at-step story">
+      <button id="prev" ${prev ? '' : 'disabled'} aria-label="Earlier event">◀</button>
+      <span>${prev && prev.era !== e.era ? `Next era: ${EI(e.era)}` : EI(e.era)}</span>
+      <button id="next" ${next ? '' : 'disabled'} aria-label="Later event">▶</button>
+    </div>`);
+  document.getElementById('quit')!.onclick = () => islamHome();
+  if (prev) document.getElementById('prev')!.onclick = () => islamEvent(isl, prev.id);
+  if (next) document.getElementById('next')!.onclick = () => islamEvent(isl, next.id);
+  const { m } = await worldMap(document.getElementById('mapbox')!, undefined, new Set());
+  drawIslamEvent(m, isl, e);
+  m.onTap = (_id, _pt, [x, y]) => {
+    const n = m.pinAt(x, y); if (!n) return;
+    const others = list.filter((o) => o.sites.includes(n) && o.id !== e.id).map((o) => o.title);
+    toast(others.length ? `${n}: also ${others.slice(0, 2).join(', ')}` : n);
+  };
+  learn(`is:${e.id}`, true);
+}
+
+function islamPlaces(isl: Islam) {
+  const items = isl.sites.map((s) => {
+    const evs = isl.events.filter((e) => e.sites[0] === s.n || (e.sites.includes(s.n) && e.sites.length <= 2));
+    return { id: s.n, n: s.n, fact: evs.length ? evs.map((e) => `${e.title} (${e.when})`).join(' · ') : 'A centre of Islamic history.' };
+  });
+  const xy = (n: string) => isl.sites.find((s) => s.n === n)!.xy;
+  featureHome({
+    title: 'Places of Islamic history', icon: '📍', noun: 'place', prefix: 'isp', items,
+    make: async (host, labelled) => {
+      const { m } = await worldMap(host, undefined, new Set());
+      for (const s of isl.sites) m.pin({ id: s.n, xy: s.xy, label: labelled ? s.n : undefined }, 'site tap');
+      m.fitBox(boxAround(isl.sites.map((s) => s.xy)));
+      return m;
+    },
+    at: (m, [x, y]) => m.pinAt(x, y),
+    mark: (m, id, cls, on = true) => m.pinMark(id, cls, on),
+    label: (m, id) => m.pinText(id, id),
+    focus: (m, id) => m.reset(boxAround([xy(id)], 90)),
+    back: () => islamHome(),
+  });
+}
+
+function islamQuiz(isl: Islam) {
+  const evs = isl.events;
+  const look = (e: IEvent) => `${e.sites.join()}|${e.route?.join() ?? ''}|${(e.paint ?? []).flatMap((s) => s.members).sort().join()}`;
+  const qs: MQ[] = [];
+  const used = new Set<string>();
+  const sitesAll = isl.sites.map((s) => s.n);
+  for (let t = 0; qs.length < 10 && t < 200; t++) {
+    const e = pick(evs), kind = Math.floor(Math.random() * 3), key = `iq:${e.id}:${kind}`;
+    if (used.has(key)) continue;
+    const after = (m: MapView) => { drawIslamEvent(m, isl, e); return `<p class="at-fact"><b>${EI(e.title)}</b> (${EI(e.when)}). ${EI(e.summary)}</p>`; };
+    if (kind === 0) {
+      if (!e.route && !e.paint) continue; // a lone city marker doesn't say which event it is
+      const { opts, ans } = options(e.title, evs.filter((x) => x.id !== e.id && look(x) !== look(e)).map((x) => x.title));
+      qs.push({ q: 'Which event does the map show?', opts, ans, key, miss: e.title, setup: (m) => drawIslamEvent(m, isl, e, false), after });
+    } else if (kind === 1) {
+      const { opts, ans } = options(e.when, evs.filter((x) => x.when !== e.when && Math.abs(x.y - e.y) < 400).map((x) => x.when));
+      qs.push({ q: `When was this: ${e.title}?`, opts, ans, key, miss: e.title, after });
+    } else {
+      const where = e.sites[0];
+      if (where === 'Madinah' || where === 'Makkah') continue; // too many events there to make a fair question
+      const { opts, ans } = options(where, sitesAll.filter((n) => n !== where && !e.sites.includes(n)));
+      qs.push({ q: /^(Battle|Conquest|Expedition|Treaty|Karbala|Journey|Migration)/.test(e.title) ? `Where did this take place: ${e.title}?` : `Which place is linked to this: ${e.title}?`, opts, ans, key, miss: e.title, after });
+    }
+    used.add(key);
+  }
+  void mcq({ title: '❓ Islamic history quiz', color: GREEN, make: async (h) => (await worldMap(h, undefined, new Set())).m, qs, again: () => islamQuiz(isl), back: () => islamHome() });
 }

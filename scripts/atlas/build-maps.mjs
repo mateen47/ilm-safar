@@ -233,3 +233,14 @@ Object.assign(pakOut, { rivers: privers, passes });
 fs.writeFileSync(`${OUT}/pakistan.json`, JSON.stringify(pakOut));
 console.log('world rivers', wrivers.length, wrivers.map((r) => r.n).join(','), '| pk rivers', privers.map((r) => r.n).join(','), '| passes', passes.length,
   '| bytes', fs.statSync(`${OUT}/world.json`).size, fs.statSync(`${OUT}/pakistan.json`).size);
+
+// ---------- Islamic history: project the places (lat, lon) onto the world map ----------
+const islamFile = `${OUT}/islam.json`;
+if (fs.existsSync(islamFile)) {
+  const isl = JSON.parse(fs.readFileSync(islamFile, 'utf8'));
+  const pin = { type: 'FeatureCollection', features: isl.sites.map((s) => ({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [s.ll[1], s.ll[0]] } })) };
+  const pr = read((await run(`-i p.json -proj robinson -o q.json format=geojson geojson-type=FeatureCollection precision=100`, { 'p.json': JSON.stringify(pin) }))['q.json']);
+  isl.sites.forEach((s, k) => (s.xy = F.pt(pr.features[k].geometry.coordinates)));
+  fs.writeFileSync(islamFile, JSON.stringify(isl));
+  console.log('islam sites', isl.sites.length, isl.sites.slice(0, 2));
+}

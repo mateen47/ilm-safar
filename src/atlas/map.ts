@@ -273,8 +273,8 @@ export class MapView {
     this.apply();
     return g;
   }
-  line(a: [number, number], b: [number, number]) {
-    const l = el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], class: 'am-line' });
+  line(a: [number, number], b: [number, number], cls = 'am-line') {
+    const l = el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], class: cls });
     this.pinsG.prepend(l);
   }
   clearPins() { this.pinsG.replaceChildren(); }
@@ -334,6 +334,8 @@ export class MapView {
     const w = Math.max(40, b.width) * (1 + pad * 2), h = Math.max(30, b.height) * (1 + pad * 2);
     this.setView([b.x + b.width / 2 - w / 2, b.y + b.height / 2 - h / 2, w, h]);
   }
+  /** Make this box the starting view (what ⤢ returns to) and zoom to it. */
+  fitBox(b: [number, number, number, number]) { this.home = this.clamp(b); this.setView(this.home); }
   /** Zoom to a box, or back to the starting view; the ⤢ button still returns to the start. */
   reset(box?: [number, number, number, number]) { this.setView(box ?? this.home); }
   get homeBox(): [number, number, number, number] { return [...this.home] as [number, number, number, number]; }
