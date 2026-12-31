@@ -1,6 +1,6 @@
 # Every Monday: draft new Current Affairs questions from the week's news and
 # open a pull request. Nothing reaches students until someone merges it.
-name: Weekly current affairs
+name: Weekly current affairs (AI)
 on:
   schedule:
     - cron: '0 3 * * 1' # Mondays 08:00 Pakistan time
@@ -13,6 +13,9 @@ permissions:
   pull-requests: write
 jobs:
   draft:
+    # Feature flag: off until the repo variable AI_QUESTIONS is 'true'
+    # (gh variable set AI_QUESTIONS --body true). Needs the ANTHROPIC_API_KEY secret.
+    if: vars.AI_QUESTIONS == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

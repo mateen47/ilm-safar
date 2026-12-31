@@ -1,0 +1,227 @@
+{
+  "_about": "Who holds which office. scripts/update-facts.ts refreshes holder/since from each Wikipedia article's infobox every week and opens a PR when something changes. 'office' is how the question names it; 'group' picks plausible wrong answers.",
+  "offices": [
+    {
+      "id": "pk-pm",
+      "group": "pk-federal",
+      "office": "Prime Minister of Pakistan",
+      "page": "Prime Minister of Pakistan"
+    },
+    {
+      "id": "pk-president",
+      "group": "pk-federal",
+      "office": "President of Pakistan",
+      "page": "President of Pakistan"
+    },
+    {
+      "id": "pk-dpm",
+      "group": "pk-federal",
+      "office": "Deputy Prime Minister of Pakistan",
+      "page": "Deputy Prime Minister of Pakistan"
+    },
+    {
+      "id": "pk-cj",
+      "group": "pk-judiciary",
+      "office": "Chief Justice of Pakistan",
+      "page": "Chief Justice of Pakistan"
+    },
+    {
+      "id": "pk-senate",
+      "group": "pk-federal",
+      "office": "Chairman of the Senate of Pakistan",
+      "page": "Chairman of the Senate of Pakistan"
+    },
+    {
+      "id": "pk-speaker",
+      "group": "pk-federal",
+      "office": "Speaker of the National Assembly of Pakistan",
+      "page": "Speaker of the National Assembly of Pakistan"
+    },
+    {
+      "id": "pk-cec",
+      "group": "pk-federal",
+      "office": "Chief Election Commissioner of Pakistan",
+      "page": "Chief Election Commissioner of Pakistan"
+    },
+    {
+      "id": "pk-ag",
+      "group": "pk-judiciary",
+      "office": "Attorney General for Pakistan",
+      "page": "Attorney General for Pakistan"
+    },
+    {
+      "id": "pk-fm",
+      "group": "pk-cabinet",
+      "office": "Foreign Minister of Pakistan",
+      "page": "Minister of Foreign Affairs (Pakistan)"
+    },
+    {
+      "id": "pk-finance",
+      "group": "pk-cabinet",
+      "office": "Finance Minister of Pakistan",
+      "page": "Minister of Finance (Pakistan)"
+    },
+    {
+      "id": "pk-defence",
+      "group": "pk-cabinet",
+      "office": "Defence Minister of Pakistan",
+      "page": "Minister of Defence (Pakistan)"
+    },
+    {
+      "id": "pk-cdf",
+      "group": "pk-military",
+      "office": "Chief of Defence Forces of Pakistan",
+      "page": "Chief of Defence Forces (Pakistan)"
+    },
+    {
+      "id": "pk-cas",
+      "group": "pk-military",
+      "office": "Chief of the Air Staff of Pakistan",
+      "page": "Chief of the Air Staff (Pakistan)"
+    },
+    {
+      "id": "pk-cns",
+      "group": "pk-military",
+      "office": "Chief of the Naval Staff of Pakistan",
+      "page": "Chief of the Naval Staff (Pakistan)"
+    },
+    {
+      "id": "pb-cm",
+      "group": "pk-province",
+      "office": "Chief Minister of Punjab",
+      "page": "Chief Minister of Punjab (Pakistan)"
+    },
+    {
+      "id": "sd-cm",
+      "group": "pk-province",
+      "office": "Chief Minister of Sindh",
+      "page": "Chief Minister of Sindh"
+    },
+    {
+      "id": "kp-cm",
+      "group": "pk-province",
+      "office": "Chief Minister of Khyber Pakhtunkhwa",
+      "page": "Chief Minister of Khyber Pakhtunkhwa"
+    },
+    {
+      "id": "bl-cm",
+      "group": "pk-province",
+      "office": "Chief Minister of Balochistan",
+      "page": "Chief Minister of Balochistan"
+    },
+    {
+      "id": "gb-cm",
+      "group": "pk-province",
+      "office": "Chief Minister of Gilgit-Baltistan",
+      "page": "Chief Minister of Gilgit-Baltistan"
+    },
+    {
+      "id": "ajk-pm",
+      "group": "pk-province",
+      "office": "Prime Minister of Azad Jammu and Kashmir",
+      "page": "Prime Minister of Azad Kashmir"
+    },
+    {
+      "id": "pb-gov",
+      "group": "pk-governor",
+      "office": "Governor of Punjab",
+      "page": "Governor of Punjab (Pakistan)"
+    },
+    {
+      "id": "sd-gov",
+      "group": "pk-governor",
+      "office": "Governor of Sindh",
+      "page": "Governor of Sindh"
+    },
+    {
+      "id": "kp-gov",
+      "group": "pk-governor",
+      "office": "Governor of Khyber Pakhtunkhwa",
+      "page": "Governor of Khyber Pakhtunkhwa"
+    },
+    {
+      "id": "bl-gov",
+      "group": "pk-governor",
+      "office": "Governor of Balochistan",
+      "page": "Governor of Balochistan"
+    },
+    {
+      "id": "un-sg",
+      "group": "world-org",
+      "office": "Secretary-General of the United Nations",
+      "page": "Secretary-General of the United Nations"
+    },
+    {
+      "id": "wb-pres",
+      "group": "world-org",
+      "office": "President of the World Bank Group",
+      "page": "President of the World Bank Group"
+    },
+    {
+      "id": "who-dg",
+      "group": "world-org",
+      "office": "Director-General of the World Health Organization",
+      "page": "Director-General of the World Health Organization"
+    },
+    {
+      "id": "us-pres",
+      "group": "world-leader",
+      "office": "President of the United States",
+      "page": "President of the United States"
+    },
+    {
+      "id": "cn-pres",
+      "group": "world-leader",
+      "office": "President of China",
+      "page": "President of China"
+    },
+    {
+      "id": "in-pm",
+      "group": "world-leader",
+      "office": "Prime Minister of India",
+      "page": "Prime Minister of India"
+    },
+    {
+      "id": "uk-pm",
+      "group": "world-leader",
+      "office": "Prime Minister of the United Kingdom",
+      "page": "Prime Minister of the United Kingdom"
+    },
+    {
+      "id": "ru-pres",
+      "group": "world-leader",
+      "office": "President of Russia",
+      "page": "President of Russia"
+    },
+    {
+      "id": "ir-pres",
+      "group": "world-leader",
+      "office": "President of Iran",
+      "page": "President of Iran"
+    },
+    {
+      "id": "tr-pres",
+      "group": "world-leader",
+      "office": "President of Turkey",
+      "page": "President of Turkey"
+    },
+    {
+      "id": "bd-pm",
+      "group": "world-leader",
+      "office": "Prime Minister of Bangladesh",
+      "page": "Prime Minister of Bangladesh"
+    },
+    {
+      "id": "sa-pm",
+      "group": "world-leader",
+      "office": "Prime Minister of Saudi Arabia",
+      "page": "Prime Minister of Saudi Arabia"
+    },
+    {
+      "id": "af-pm",
+      "group": "world-leader",
+      "office": "Prime Minister of Afghanistan",
+      "page": "Prime Minister of Afghanistan"
+    }
+  ]
+}

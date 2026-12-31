@@ -2,3 +2,4 @@ node_modules
 dist
 *.apk
 *.aab
+scripts/facts/.last-changes.md

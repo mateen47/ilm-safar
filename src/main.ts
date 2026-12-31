@@ -244,6 +244,7 @@ function startRun(o: { title: string; color: string; pool: Question[]; fixed?: Q
 
   runner.start(qs, {
     onQuestion(q) {
+      $('#toast').className = 'toast';
       $('#qtext').textContent = q.q;
       $('#lanes').innerHTML = q.options.map((op, i) => `<button data-lane="${i}"><b>${LETTERS[i]}</b>${esc(op)}</button>`).join('');
       $('#lanes').querySelectorAll<HTMLButtonElement>('button').forEach((b) =>
@@ -259,10 +260,11 @@ function startRun(o: { title: string; color: string; pool: Question[]; fixed?: Q
       $('#lanes').innerHTML = '';
       if (correct) {
         const t = $('#toast');
-        t.innerHTML = `<b>✓ Correct${st.combo > 1 ? ` · ${st.combo}× combo` : ''}</b><span>${esc(q.explain)}</span>`;
+        // Short on purpose: the explanation waits for the results screen so it never covers the next gates.
+        t.innerHTML = `<b>✓ Correct${st.combo > 1 ? ` · ${st.combo}× combo` : ''}</b>`;
         t.className = 'toast show good';
         clearTimeout((t as any)._h);
-        (t as any)._h = setTimeout(() => (t.className = 'toast'), 4200);
+        (t as any)._h = setTimeout(() => (t.className = 'toast'), 1300);
       } else {
         $('#toast').className = 'toast';
         const ins = $('#insight');

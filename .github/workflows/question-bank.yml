@@ -19,6 +19,9 @@ permissions:
   pull-requests: write
 jobs:
   generate:
+    # Feature flag: off until the repo variable AI_QUESTIONS is 'true'
+    # (gh variable set AI_QUESTIONS --body true). Needs the ANTHROPIC_API_KEY secret.
+    if: vars.AI_QUESTIONS == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:

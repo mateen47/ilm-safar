@@ -96,6 +96,16 @@ npm run reports -- --dismiss 14
 
 **Local development:** `cd worker && npm run db:local && npm run dev` starts the API on port 8799. `.env.development` points the dev game at it.
 
+## Current affairs without AI: Who's Who
+
+`scripts/facts/offices.json` lists about 40 offices: Pakistan's federal, provincial and military posts, plus world leaders and heads of international bodies. Every Monday the **Weekly Who's Who** workflow reads each office's Wikipedia infobox ("Incumbent: …"), all in one request. It rebuilds the `whos-who` pack from templates ("Who is the current…?" / "X currently serves as:"), and when anyone changed it opens a pull request listing old → new with links. Free, with no API key.
+
+- Offices whose page can't be read (vacant, unusual layout, mid-edit) are skipped and listed in the PR, never guessed.
+- To add an office: add a line to `offices.json` with the exact Wikipedia page title, then `npm run facts`.
+- `npm run facts -- --dry` shows what would change without writing.
+
+The AI-drafted news questions (`Weekly current affairs (AI)`, `Grow question bank`) are switched off until the repo variable `AI_QUESTIONS` is `true` (`gh variable set AI_QUESTIONS --repo mateen47/ilm-safar --body true`) and a valid `ANTHROPIC_API_KEY` secret is set.
+
 ## Android app
 
 ```bash
