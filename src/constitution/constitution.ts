@@ -5,6 +5,7 @@
  */
 import { shuffle, onKey } from '../games/arcade';
 import { load, learn, pickKeys, frame, toast, results, setEnv, env, E, type AtlasEnv } from '../atlas/atlas';
+import { pictures, figure, wireFigures, type Pic } from '../atlas/more';
 
 type Kind = 'root' | 'enact' | 'amend' | 'abrogate' | 'restore' | 'merge' | 'event';
 interface Commit {
@@ -48,6 +49,7 @@ const ERAS: [number, number, string][] = [
 ];
 
 let data: Data;
+let pics: Record<string, Pic> = {};
 const artKey = (n: string) => n.replace(/^Article\s+/i, '');
 /** Every Article mentioned by a commit, with whether it was added (+). */
 let touched: Map<string, { c: Commit; sign: string }[]>;
@@ -75,7 +77,7 @@ const addedIn = (n: string) => touched.get(n)?.find((x) => x.sign === '+')?.c;
 export async function openConstitution(e: AtlasEnv) {
   setEnv(e);
   env.show(`<main class="atlas" style="--c:${COLOR}"><div class="loading">Loading the Constitution…</div></main>`, 'menu');
-  try { data = await load<Data>('constitution.json'); }
+  try { [data, pics] = await Promise.all([load<Data>('constitution.json'), pictures()]); }
   catch { env.show(`<main class="atlas"><p>Couldn't load the Constitution. <button id="back">Back</button></p></main>`, 'menu'); document.getElementById('back')!.onclick = env.home; return; }
   index();
   home();
@@ -131,6 +133,7 @@ function graph(openId?: string) {
             <div><b>${E(c.title)}</b>
               <span>${fmtDate(c.date)}${c.who ? ` · ${E(c.who)}` : ''}</span>
               <u>${c.tag ? `<em class="cn-tag">🏷 ${E(c.tag)}</em>` : ''}${forked ? `<em class="cn-br">⑂ martial-law-${c.y}</em>` : ''}${c.kind === 'merge' ? '<em class="cn-mg">⤴ merged into main</em>' : ''}
+              ${pics[`constitution/${c.id}`] ? '<em class="cn-pic">📷</em>' : ''}
               ${c.diff.length ? `<em class="cn-n"><ins>+${c.diff.filter((d) => d[0] === '+').length}</ins> <del>−${c.diff.filter((d) => d[0] === '-').length}</del></em>` : ''}</u></div></button>
           <div class="cn-body"></div>
         </div>`;
@@ -169,6 +172,7 @@ function graph(openId?: string) {
     const isOpen = row.classList.toggle('open');
     body.innerHTML = isOpen ? commitView(cs[i]) : '';
     body.querySelectorAll<HTMLButtonElement>('[data-art]').forEach((b) => (b.onclick = () => tree(b.dataset.art)));
+    wireFigures(body);
     draw();
     if (scroll) row.scrollIntoView({ block: 'start', behavior: 'smooth' });
   };
@@ -195,6 +199,7 @@ function fmtDate(d: string) {
 function commitView(c: Commit) {
   const arts = [...touched.entries()].filter(([, l]) => l.some((x) => x.c === c)).map(([n]) => n);
   return `
+    ${figure(pics[`constitution/${c.id}`])}
     <p class="cn-sum">${E(c.summary)}</p>
     ${c.diff.length ? `<div class="cn-diff"><div class="cn-file">📄 constitution${c.y >= 1973 ? '-1973' : ''}.md</div>${c.diff.map(([s, t]) =>
       `<div class="${s === '+' ? 'add' : s === '-' ? 'rem' : 'chg'}"><b>${s === '-' ? '−' : s}</b>${E(t)}</div>`).join('')}</div>` : ''}

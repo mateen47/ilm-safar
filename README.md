@@ -69,6 +69,15 @@ A section of its own (📜 on the home screen), in `src/constitution/constitutio
 
 Data: `public/atlas/constitution.json`, built by `python3 scripts/constitution/build-data.py`. The pack is built by `scripts/constitution/build-pack.py`. Summaries are for study, not the legal text; recent amendments should be checked against the official text.
 
+## Pictures in the history sections
+
+History and wars, Islamic history and the Constitution graph show a captioned picture above the map for 61 events (tap to enlarge). They are in `public/atlas/img/` with captions and credits in `public/atlas/images.json`.
+
+- All are freely licensed files from Wikimedia Commons (public domain, CC0, CC BY, CC BY-SA, GFDL or GODL-India). Each picture shows its author, licence and a link to its Commons page.
+- Islamic history uses photos of places, buildings and manuscripts only, never pictures of people.
+- Photos that told the Indo-Pakistan wars from one side were left out, so the 1948, 1965 and 1971 wars have no picture.
+- To rebuild: `scripts/images/fetch.py` finds each article's lead image and keeps only free licences, `sheet.py` makes a contact sheet to check them by eye, and `build.py` writes the WebP files and captions.
+
 ## Keeping content up to date
 
 All questions are JSON in `public/content/` (`manifest.json` plus `packs/*.json`). The game is published to GitHub Pages, and each copy of the game checks the hosted `manifest.json` on launch. When its version is higher, the game downloads the new packs and caches them for offline play. Students never need an app update.

@@ -1,0 +1,31 @@
+{
+ "history": {
+  "partition": ["Partition of India"], "war-1948": ["Indo-Pakistani war of 1947–1948"], "war-1965": ["Indo-Pakistani war of 1965"],
+  "war-1971": ["Indo-Pakistani war of 1971"], "kargil": ["Kargil War"], "ww1": ["World War I"], "ww2": ["World War II"],
+  "ussr-1991": ["Dissolution of the Soviet Union"], "africa-1960": ["Year of Africa"], "korea": ["Korean War"],
+  "seato-cento": ["Central Treaty Organization", "Southeast Asia Treaty Organization"], "cold-war": ["Warsaw Pact", "NATO"],
+  "afghan": ["Soviet–Afghan War"], "iran-iraq": ["Iran–Iraq War"], "gulf-1991": ["Gulf War"]
+ },
+ "islam": {
+  "birth": ["Masjid al-Haram"], "revelation": ["Hira"], "abyssinia": ["Negash"], "taif": ["Taif"], "hijrah": ["Quba Mosque"],
+  "badr": ["Badr, Saudi Arabia"], "uhud": ["Mount Uhud"], "khandaq": ["Seven Mosques"], "hudaybiyyah": ["Shumaisi"],
+  "khaybar": ["Khaybar"], "makkah": ["Kaaba"], "tabuk": ["Tabuk, Saudi Arabia"], "farewell": ["Mount Arafat"],
+  "abubakr": ["Al-Masjid an-Nabawi"], "umar": ["Mosque of Omar (Jerusalem)"], "uthman": ["Samarkand Kufic Quran"],
+  "ali": ["Great Mosque of Kufa"], "karbala": ["Imam Husayn Shrine"], "umayyad": ["Umayyad Mosque"],
+  "spain": ["Mosque–Cathedral of Córdoba"], "abbasid": ["Great Mosque of Samarra"], "salahuddin": ["Dome of the Rock"],
+  "ainjalut": ["Ein Harod"], "sindh": ["Banbhore"], "ghazni": ["Minarets of Ghazni"], "delhi": ["Qutb Minar"],
+  "mughal": ["Badshahi Mosque"], "manzikert": ["Malazgirt"], "ottoman": ["Süleymaniye Mosque"], "safavid": ["Shah Mosque (Isfahan)"]
+ },
+ "constitution": {
+  "goi1935": ["Government of India Act 1935"], "iia1947": ["Indian Independence Act 1947", "Muhammad Ali Jinnah"],
+  "objres1949": ["Objectives Resolution", "Liaquat Ali Khan"], "bogra1953": ["Muhammad Ali Bogra"],
+  "dissolve1954": ["Malik Ghulam Muhammad"], "oneunit1955": ["One Unit"], "c1956": ["Constitution of Pakistan of 1956", "Iskander Mirza"],
+  "ml1958": ["1958 Pakistani military coup", "Ayub Khan"], "c1962": ["Constitution of Pakistan of 1962", "Ayub Khan"],
+  "ml1969": ["Yahya Khan"], "lfo1970": ["1970 Pakistani general election"], "interim1972": ["Zulfikar Ali Bhutto"],
+  "c1973": ["Constitution of Pakistan"], "ml1977": ["Muhammad Zia-ul-Haq"], "a8-1985": ["Muhammad Khan Junejo"],
+  "a13-1997": ["Nawaz Sharif"], "ml1999": ["Pervez Musharraf"], "lfo2002": ["2002 Pakistani general election"],
+  "em2007": ["Lawyers' Movement"], "lift2007": ["2008 Pakistani general election"],
+  "a18-2010": ["Parliament House (Pakistan)"], "a19-2011": ["Supreme Court of Pakistan"], "a20-2012": ["Election Commission of Pakistan"],
+  "a25-2018": ["Federally Administered Tribal Areas"], "a26-2024": ["Supreme Court of Pakistan"], "a27-2025": ["Federal Constitutional Court of Pakistan"]
+ }
+}

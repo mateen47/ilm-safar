@@ -20,6 +20,28 @@ function options<T>(right: T, wrong: T[], n = 4) {
   return { opts, ans: opts.indexOf(right) };
 }
 
+// ---------------- pictures: a captioned photo beside the map ----------------
+export interface Pic { src: string; caption: string; credit: string; license: string; page: string; ratio?: number }
+let picsP: Promise<Record<string, Pic>> | null = null;
+/** images.json: "history/war-1965" → picture. Missing file or entry just means no picture. */
+export const pictures = () => (picsP ??= load<Record<string, Pic>>('images.json').catch(() => ({} as Record<string, Pic>)));
+export function figure(p: Pic | undefined) {
+  if (!p) return '';
+  return `<figure class="at-fig${(p.ratio ?? 1.5) < 1.25 ? ' tall' : ''}"><button class="at-figimg" aria-label="Enlarge picture"><img src="${base}atlas/${p.src}" alt="${E(p.caption)}" loading="lazy" draggable="false"><i>⤢</i></button>
+    <figcaption><span>${EI(p.caption)}</span><small class="at-credit">${E(p.credit || 'Unknown author')} · ${E(p.license)} · <a href="${E(p.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption></figure>`;
+}
+/** Tap a picture to see it full screen with its caption; tap again to close. */
+export function wireFigures(root: ParentNode = document) {
+  root.querySelectorAll<HTMLButtonElement>('.at-figimg').forEach((b) => (b.onclick = () => {
+    const fig = b.closest('figure')!;
+    const z = document.createElement('div');
+    z.className = 'at-zoom';
+    z.innerHTML = `<img src="${b.querySelector('img')!.src}" alt=""><p>${fig.querySelector('figcaption span')!.innerHTML}</p><button class="icon" aria-label="Close">✕</button>`;
+    z.onclick = () => z.remove();
+    document.body.appendChild(z);
+  }));
+}
+
 // ---------------- a multiple-choice round with a map ----------------
 interface MQ {
   q: string;
@@ -431,11 +453,12 @@ function paintEvent(m: MapView, e: HEvent, labels = true) {
 }
 
 async function eventScreen(e: HEvent) {
-  const w = await load<World>('world.json');
+  const [w, pics] = await Promise.all([load<World>('world.json'), pictures()]);
   const name = (id: string) => w.countries.find((c) => c.id === id)?.n ?? id;
   const all = e.sides.flatMap((s) => s.members);
   frame(`${KIND_ICON[e.kind]} ${EI(e.title)}`, e.sides[0].color, `
     <p class="at-lead"><b>${EI(e.years)}</b> · ${EI(e.summary)}</p>
+    ${figure(pics[`history/${e.id}`])}
     <div class="at-mapbox" id="mapbox"><div class="at-toast" id="at-toast"></div></div>
     <div class="at-legend" id="legend">${e.sides.map((s, k) => `<button data-s="${k}"><s style="background:${s.color}"></s><b>${EI(s.name)}</b><span>${s.members.length}</span></button>`).join('')}</div>
     <div class="at-info" id="info"><p class="dim">Tap a country, or a side above to list its countries.</p></div>
@@ -443,6 +466,7 @@ async function eventScreen(e: HEvent) {
     ${e.note ? `<p class="fine">${EI(e.note)}</p>` : ''}
     ${e.kind !== 'history' && e.sides.length > 1 && all.length >= 6 ? `<div class="at-modes two"><button class="mode" id="sides"><b>🧩 Pick the side</b><span>Each country lights up: which side was it on?</span></button></div>` : ''}`);
   document.getElementById('quit')!.onclick = () => historyHome();
+  wireFigures();
   const { m } = await worldMap(document.getElementById('mapbox')!, all, new Set());
   paintEvent(m, e);
   const info = document.getElementById('info')!;
@@ -568,8 +592,10 @@ async function islamEvent(isl: Islam, id: string) {
   const list = isl.events;
   const k = list.findIndex((e) => e.id === id), e = list[k];
   const prev = list[k - 1], next = list[k + 1];
+  const pics = await pictures();
   frame(`🕌 ${EI(e.title)}`, GREEN, `
     <p class="at-lead"><b>${EI(e.when)}</b> · ${EI(e.summary)}</p>
+    ${figure(pics[`islam/${e.id}`])}
     <div class="at-mapbox" id="mapbox"><div class="at-toast" id="at-toast"></div></div>
     ${e.paint?.length ? `<div class="at-legend">${e.paint.map((s) => `<button><s style="background:${s.color}"></s><b>${EI(s.name)}</b></button>`).join('')}</div>` : ''}
     <ul class="at-factlist">${e.facts.map((f) => `<li>${EI(f)}</li>`).join('')}</ul>
@@ -580,6 +606,7 @@ async function islamEvent(isl: Islam, id: string) {
       <button id="next" ${next ? '' : 'disabled'} aria-label="Later event">▶</button>
     </div>`);
   document.getElementById('quit')!.onclick = () => islamHome();
+  wireFigures();
   if (prev) document.getElementById('prev')!.onclick = () => islamEvent(isl, prev.id);
   if (next) document.getElementById('next')!.onclick = () => islamEvent(isl, next.id);
   const { m } = await worldMap(document.getElementById('mapbox')!, undefined, new Set());
